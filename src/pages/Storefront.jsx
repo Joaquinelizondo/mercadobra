@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
 import { useProducts } from '../context/ProductContext'
 import ProductCard from '../components/ProductCard'
-import OxidaWordmark from '../components/OxidaWordmark'
 import OxidaBrochureSlider from '../components/OxidaBrochureSlider'
 import EditorialProductSlider from '../components/EditorialProductSlider'
 import { FEATURES } from '../config/features'
@@ -11,6 +10,65 @@ import casaImg from '../assets/oxida/casa.jpeg'
 import entradaImg from '../assets/oxida/entrada.jpeg'
 import estanteriaImg from '../assets/oxida/estanteria.jpeg'
 import './Storefront.css'
+
+const METHOD_COMPARISON = [
+  {
+    area: 'Presupuestación y cómputo',
+    traditional: 'Semanas en planillas manuales y estimaciones aproximadas.',
+    oxida: 'Despiece y costeo asistido por IA con rubros y alcance claros.',
+  },
+  {
+    area: 'Control de costos',
+    traditional: 'Sobrecostos y desvíos descubiertos recién al cierre de la obra.',
+    oxida: 'Curva S, Valor Ganado (EVM) y control de margen al día de corte.',
+  },
+  {
+    area: 'Cronograma y clima',
+    traditional: 'Atrasos en cadena sin recalcular fechas ni reasignar cuadrillas.',
+    oxida: 'Gantt dinámico en cascada con recálculo automático por lluvia y feriados.',
+  },
+  {
+    area: 'Mano de obra y BPS',
+    traditional: 'Liquidaciones manuales lentas y expuestas a errores de aporte.',
+    oxida: 'Cálculo automatizado de jornales y leyes sociales SUNCA / BPS (Ley 14.411).',
+  },
+  {
+    area: 'Seguimiento y aprobaciones',
+    traditional: 'Planos, presupuestos y cambios dispersos en chats y correos.',
+    oxida: 'Portal de Obra en vivo con expediente digital, bitácora y aprobación en 1 clic.',
+  },
+]
+
+const AUTOMATION_MODULES = [
+  {
+    num: '01',
+    tag: 'IA & Costeo',
+    title: 'Cotización y relevamiento asistido por IA',
+    description:
+      'Procesamos planos, memorias técnicas, fotos o videos de obra para estructurar partidas, optimizar materiales y emitir presupuestos claros en una fracción del tiempo habitual.',
+  },
+  {
+    num: '02',
+    tag: 'Plazos reales',
+    title: 'Gantt en cascada y control climático',
+    description:
+      'Cada tarea se vincula según su secuencia constructiva. Cuando llueve o cambia un hito, el cronograma y las fechas de entrega se actualizan automáticamente.',
+  },
+  {
+    num: '03',
+    tag: 'Ahorro medible',
+    title: 'Control financiero EVM y nómina BPS',
+    description:
+      'Cruzamos presupuesto planificado, avance físico real y gasto contable para detectar desvíos a tiempo, integrando además la liquidación de aportes sociales.',
+  },
+  {
+    num: '04',
+    tag: 'Trazabilidad',
+    title: 'Portal de Obra en vivo y Copilot IA',
+    description:
+      'Comitentes, arquitectos y equipos de obra comparten un único expediente con presupuestos formales, entregas, comentarios y asistente IA sobre el estado del proyecto.',
+  },
+]
 
 const EXECUTED_PROJECTS = [
   {
@@ -84,7 +142,81 @@ export default function Storefront() {
       <OxidaBrochureSlider id="inicio" />
       {FEATURES.SHOW_ECOMMERCE_PRODUCTS && <EditorialProductSlider products={productList} />}
 
-      {/* 2. Showcase Visual de Proyectos Ejecutados */}
+      {/* 2. Diferencial Óxida: Obra Tradicional vs. Construcción Inteligente */}
+      <section className="store-comparison" id="metodo-oxida">
+        <div className="store-heading">
+          <div>
+            <span>Inteligencia Constructiva · Por qué cuesta menos</span>
+            <h2>Obra tradicional, sin los desvíos de la obra tradicional.</h2>
+            <p className="store-showcase-subtitle">
+              Combinamos ejecución física y dirección técnica con IA y automatización de procesos para eliminar tiempos muertos, desperdicios y sobrecostos.
+            </p>
+          </div>
+          <div className="store-heading-action">
+            <p>Cada peso y cada día hábil quedan trazados desde el presupuesto inicial hasta la entrega.</p>
+            <Link to="/contacto#formulario-contacto">
+              Cotizar con método Óxida <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="store-comparison-table" role="table" aria-label="Comparativa entre obra tradicional y Método Óxida">
+          <div className="store-comparison-head" role="row">
+            <span role="columnheader">Proceso de obra</span>
+            <span role="columnheader">Obra tradicional</span>
+            <span role="columnheader" className="is-oxida">Método Óxida (IA + OxI)</span>
+          </div>
+          {METHOD_COMPARISON.map((row) => (
+            <div key={row.area} className="store-comparison-row" role="row">
+              <div className="store-comparison-cell store-comparison-cell--area" role="cell">
+                <strong>{row.area}</strong>
+              </div>
+              <div className="store-comparison-cell store-comparison-cell--trad" role="cell">
+                <span className="store-comparison-mobile-label">Obra tradicional</span>
+                <p>{row.traditional}</p>
+              </div>
+              <div className="store-comparison-cell store-comparison-cell--oxida" role="cell">
+                <span className="store-comparison-mobile-label">Método Óxida (IA + OxI)</span>
+                <p>{row.oxida}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Motor de Automatización e IA */}
+      <section className="store-automation" id="automatizacion-ia">
+        <div className="store-heading">
+          <div>
+            <span>Automatización en Producción</span>
+            <h2>4 procesos que automatizamos hoy.</h2>
+            <p className="store-showcase-subtitle">
+              No es promesa futura: es la tecnología propia que corre en nuestras obras para dar previsibilidad real de costo y plazo.
+            </p>
+          </div>
+          <div className="store-heading-action">
+            <p>Explorá la suite completa con proyectos modelo cargados y sin registro.</p>
+            <Link to="/partner">
+              Ver demo interactiva OxI Pro <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="store-automation-grid">
+          {AUTOMATION_MODULES.map((mod) => (
+            <article key={mod.num} className="store-automation-card">
+              <div className="store-automation-top">
+                <span className="store-automation-num">{mod.num}</span>
+                <span className="store-automation-tag">{mod.tag}</span>
+              </div>
+              <h3>{mod.title}</h3>
+              <p>{mod.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. Showcase Visual de Proyectos Ejecutados */}
       <section className="store-showcase" id="proyectos-destacados">
         <div className="store-heading">
           <div>
@@ -125,20 +257,20 @@ export default function Storefront() {
         </div>
       </section>
 
-      {/* 4. Teaser del Simulador 3D & OxI Pro */}
+      {/* 5. Teaser de la Plataforma OxI & Demo en Vivo */}
       <section className="store-modeler-teaser">
         <div className="store-modeler-teaser-content">
-          <span className="store-modeler-badge">Tecnología ConstructionTech</span>
-          <h2>Visualizá tu espacio en 3D antes de fabricar.</h2>
+          <span className="store-modeler-badge">Plataforma OxI · by Mercadobra</span>
+          <h2>Probá la tecnología que corre detrás de nuestras obras.</h2>
           <p>
-            Estimá costos, calculá muros, aberturas y estructuras metálicas con nuestro simulador paramétrico conectado al motor de ingeniería OXI Quote.
+            Simulador 3D paramétrico, cronograma Gantt en cascada, Curva S (EVM), liquidación de aportes BPS y seguimiento en vivo para comitentes, arquitectos y constructoras.
           </p>
           <div className="store-modeler-actions">
-            <Link to="/cliente/login" className="store-button store-button--primary">
-              Acceder al Portal de Obra
+            <Link to="/partner" className="store-button store-button--primary">
+              Explorar Demo OxI Pro ⚡
             </Link>
-            <Link to="/partner" className="store-button store-button--secondary" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }}>
-              Para Constructoras & Estudios
+            <Link to="/cliente/login" className="store-button store-button--secondary" style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }}>
+              Ingresar al Portal de Obra
             </Link>
           </div>
         </div>

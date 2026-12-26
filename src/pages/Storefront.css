@@ -8,6 +8,8 @@
   overflow-x: hidden;
 }
 
+.store-comparison,
+.store-automation,
 .store-showcase,
 .store-modeler-teaser,
 .store-section,
@@ -99,6 +101,166 @@
 .store-custom h2 { margin: 18px 0 32px; color: #eee8dd; font: 400 clamp(2.5rem, 5vw, 5rem)/1 Georgia, serif; }
 .store-custom a { color: #eee8dd; padding-bottom: 8px; border-bottom: 1px solid #c5764e; text-decoration: none; font-weight: 700; }
 .store-custom a span { color: #c5764e; margin-left: 12px; }
+
+/* Comparativa Obra Tradicional vs. Método Óxida */
+.store-comparison,
+.store-automation {
+  padding: clamp(38px, 5vw, 70px);
+  border-radius: 28px;
+  background: #111318;
+  border: 1px solid rgba(234, 88, 12, 0.22);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.store-comparison-table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #161820;
+}
+
+.store-comparison-head {
+  display: grid;
+  grid-template-columns: 0.9fr 1.05fr 1.15fr;
+  gap: 18px;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.store-comparison-head .is-oxida {
+  color: #f97316;
+}
+
+.store-comparison-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.05fr 1.15fr;
+  gap: 18px;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  align-items: center;
+  transition: background 0.2s ease;
+}
+
+.store-comparison-row:last-child {
+  border-bottom: 0;
+}
+
+.store-comparison-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.store-comparison-cell strong {
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.store-comparison-cell p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.store-comparison-cell--trad p {
+  color: #94a3b8;
+}
+
+.store-comparison-cell--oxida {
+  position: relative;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(234, 88, 12, 0.1);
+  border: 1px solid rgba(234, 88, 12, 0.28);
+}
+
+.store-comparison-cell--oxida p {
+  color: #fff7ed;
+  font-weight: 600;
+}
+
+.store-comparison-mobile-label {
+  display: none;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Motor de Automatización (4 cards) */
+.store-automation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.store-automation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px;
+  border-radius: 20px;
+  background: #181a22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.store-automation-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(234, 88, 12, 0.4);
+  box-shadow: 0 16px 40px rgba(234, 88, 12, 0.12);
+}
+
+.store-automation-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.store-automation-num {
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ea580c;
+  letter-spacing: 0.08em;
+}
+
+.store-automation-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(234, 88, 12, 0.14);
+  border: 1px solid rgba(234, 88, 12, 0.35);
+  color: #fdba74;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.store-automation-card h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.store-automation-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
 
 /* Showcase de Proyectos Ejecutados */
 .store-showcase {
@@ -323,6 +485,8 @@
 
 @media (max-width: 900px) {
   .storefront { gap: 20px; }
+  .store-comparison,
+  .store-automation,
   .store-showcase,
   .store-modeler-teaser,
   .store-section,
@@ -331,6 +495,20 @@
     margin-left: auto;
     margin-right: auto;
   }
+  .store-comparison-head { display: none; }
+  .store-comparison-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 20px 18px;
+  }
+  .store-comparison-mobile-label {
+    display: block;
+    color: #64748b;
+  }
+  .store-comparison-cell--oxida .store-comparison-mobile-label {
+    color: #fb923c;
+  }
+  .store-automation-grid { grid-template-columns: 1fr; }
   .store-quote-first { grid-template-columns:1fr; }
   .store-quote-intro { position:static; }
   .store-quote-first .oxida-builder { order:-1; }
@@ -343,6 +521,8 @@
 }
 @media (max-width: 560px) {
   .storefront { gap: 16px; }
+  .store-comparison,
+  .store-automation,
   .store-showcase,
   .store-modeler-teaser,
   .store-section,
@@ -351,6 +531,13 @@
     margin-left: auto;
     margin-right: auto;
     border-radius: 18px;
+  }
+  .store-comparison,
+  .store-automation {
+    padding: 28px 18px;
+  }
+  .store-automation-card {
+    padding: 20px;
   }
   .store-quote-first { padding:42px 16px 16px; border-radius:18px; }
   .store-quote-intro { padding:0 8px; }
