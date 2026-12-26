@@ -8,9 +8,25 @@ import './InfoPage.css'
 export default function Contact() {
   const location = useLocation()
   const whatsappLink = createWhatsAppLink({ intent: 'consulta', source: 'pagina-contacto' })
-  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', subject: 'Desarrollo / Obra nueva', message: '' })
+  const [form, setForm] = useState(() => ({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    subject: location.state?.prefillSubject || 'Desarrollo / Obra nueva',
+    message: location.state?.prefillMessage || '',
+  }))
   const [sending, setSending] = useState(false)
   const [feedback, setFeedback] = useState({ type: '', message: '' })
+
+  useEffect(() => {
+    if (!location.state?.prefillSubject && !location.state?.prefillMessage) return
+    setForm((previous) => ({
+      ...previous,
+      subject: location.state.prefillSubject || previous.subject,
+      message: location.state.prefillMessage || previous.message,
+    }))
+  }, [location.state])
 
   useEffect(() => {
     if (location.hash !== '#formulario-contacto') return

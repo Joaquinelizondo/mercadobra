@@ -4,6 +4,7 @@ import { useProducts } from '../context/ProductContext'
 import ProductCard from '../components/ProductCard'
 import OxidaBrochureSlider from '../components/OxidaBrochureSlider'
 import EditorialProductSlider from '../components/EditorialProductSlider'
+import ConstructionAiSimulator from '../components/ConstructionAiSimulator'
 import { FEATURES } from '../config/features'
 import heroImage from '../assets/oxida/escalera.jpeg'
 import casaImg from '../assets/oxida/casa.jpeg'
@@ -28,9 +29,9 @@ const METHOD_COMPARISON = [
     oxida: 'Gantt dinámico en cascada con recálculo automático por lluvia y feriados.',
   },
   {
-    area: 'Mano de obra y BPS',
-    traditional: 'Liquidaciones manuales lentas y expuestas a errores de aporte.',
-    oxida: 'Cálculo automatizado de jornales y leyes sociales SUNCA / BPS (Ley 14.411).',
+    area: 'Mano de obra y jornales',
+    traditional: 'Control manual de jornales, cuadrillas y cargas sociales con alto margen de error.',
+    oxida: 'Cálculo automatizado de jornales, mano de obra y cargas sociales por rubro.',
   },
   {
     area: 'Seguimiento y aprobaciones',
@@ -57,9 +58,9 @@ const AUTOMATION_MODULES = [
   {
     num: '03',
     tag: 'Ahorro medible',
-    title: 'Control financiero EVM y nómina BPS',
+    title: 'Control financiero EVM y cálculo de jornales',
     description:
-      'Cruzamos presupuesto planificado, avance físico real y gasto contable para detectar desvíos a tiempo, integrando además la liquidación de aportes sociales.',
+      'Cruzamos presupuesto planificado, avance físico real y gasto contable para detectar desvíos a tiempo, integrando además el cálculo de jornales y cargas sociales.',
   },
   {
     num: '04',
@@ -113,7 +114,7 @@ const EXECUTED_PROJECTS = [
       'Adecuaciones comerciales, frentes arquitectónicos y cerramientos técnicos ejecutados con cronograma en cascada para cumplir fechas de apertura.',
     image: entradaImg,
     tag: 'Ejecución Acelerada',
-    aiBadge: '⚡ Plazos reales + BPS automático',
+    aiBadge: '⚡ Plazos reales + control de jornales',
   },
 ]
 
@@ -224,6 +225,9 @@ export default function Storefront() {
         </div>
       </section>
 
+      {/* 3b. Demo Interactiva: Simulador de Inteligencia Constructiva */}
+      <ConstructionAiSimulator />
+
       {/* 4. Showcase Visual de Proyectos y Verticales */}
       <section className="store-showcase" id="proyectos-destacados">
         <div className="store-heading">
@@ -274,7 +278,7 @@ export default function Storefront() {
           <span className="store-modeler-badge">Plataforma OxI · by Mercadobra</span>
           <h2>Probá la tecnología que corre detrás de nuestras obras.</h2>
           <p>
-            Simulador 3D paramétrico, cronograma Gantt en cascada, Curva S (EVM), liquidación de aportes BPS y seguimiento en vivo para comitentes, arquitectos y constructoras.
+            Simulador 3D paramétrico, cronograma Gantt en cascada, Curva S (EVM), cálculo de jornales y seguimiento en vivo para comitentes, arquitectos y constructoras.
           </p>
           <div className="store-modeler-actions">
             <Link to="/partner" className="store-button store-button--primary">

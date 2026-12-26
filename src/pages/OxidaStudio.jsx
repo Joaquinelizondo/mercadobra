@@ -41,7 +41,7 @@ const capabilities = [
       'Cotización y despiece asistido por IA',
       'Gantt dinámico en cascada con control de lluvias',
       'Curva S, Valor Ganado (EVM) y control de margen',
-      'Liquidación automática de jornales y BPS (Ley 14.411)',
+      'Cálculo automatizado de jornales y cargas sociales',
     ],
   },
   {

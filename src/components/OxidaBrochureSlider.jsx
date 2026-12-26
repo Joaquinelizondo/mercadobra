@@ -44,7 +44,7 @@ const SLIDES = [
     materials: [
       { name: 'OBRA TRADICIONAL', image: matHierroImg, desc: 'Desarrollos, reformas y estructuras' },
       { name: 'IA & AUTOMATIZACIÓN', image: matMaderaImg, desc: 'Cómputo, despiece y planificación' },
-      { name: 'CONTROL DE COSTOS', image: matVidrioImg, desc: 'EVM, BPS y trazabilidad en vivo' },
+      { name: 'CONTROL DE COSTOS', image: matVidrioImg, desc: 'EVM, jornales y trazabilidad en vivo' },
     ],
   },
   {

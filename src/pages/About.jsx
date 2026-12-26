@@ -22,7 +22,7 @@ export default function About() {
         <p>
           Detrás de cada proyecto corre la infraestructura tecnológica de <strong>Mercadobra / OxI</strong>:
           costeo asistido por IA, cronogramas Gantt en cascada con control climático, seguimiento
-          financiero por Curva S (EVM), liquidación automática de leyes sociales (BPS Ley 14.411)
+          financiero por Curva S (EVM), cálculo automático de jornales y cargas sociales
           y un Portal de Obra en vivo donde el cliente sigue cada etapa con total transparencia.
         </p>
         <div className="info-page-actions">

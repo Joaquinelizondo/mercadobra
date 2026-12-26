@@ -1,0 +1,593 @@
+/* Simulador Interactivo de Inteligencia Constructiva (Home) */
+
+.oxi-sim {
+  width: min(1280px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
+  padding: clamp(34px, 5vw, 66px);
+  border-radius: 28px;
+  background: linear-gradient(160deg, #111318 0%, #171412 100%);
+  border: 1px solid rgba(234, 88, 12, 0.32);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.oxi-sim-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.oxi-sim-kicker {
+  display: inline-block;
+  color: #f97316;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.oxi-sim-header h2 {
+  margin: 8px 0 12px;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 720px;
+}
+
+.oxi-sim-subtitle {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  max-width: 660px;
+}
+
+.oxi-sim-header-badge {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(234, 88, 12, 0.12);
+  border: 1px solid rgba(234, 88, 12, 0.34);
+  text-align: right;
+}
+
+.oxi-sim-header-badge strong {
+  color: #fdba74;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.oxi-sim-header-badge span {
+  color: #cbd5e1;
+  font-size: 0.72rem;
+}
+
+.oxi-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.25fr);
+  gap: 26px;
+  align-items: start;
+}
+
+/* Panel izquierdo */
+.oxi-sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #171921;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.oxi-sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oxi-sim-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.oxi-sim-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.oxi-sim-area-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f97316;
+  font-variant-numeric: tabular-nums;
+}
+
+.oxi-sim-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oxi-sim-choice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.oxi-sim-choice:hover {
+  border-color: rgba(234, 88, 12, 0.45);
+  background: rgba(234, 88, 12, 0.08);
+}
+
+.oxi-sim-choice.is-active {
+  background: rgba(234, 88, 12, 0.2);
+  border-color: #ea580c;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.2);
+}
+
+.oxi-sim-slider {
+  width: 100%;
+  accent-color: #ea580c;
+  cursor: pointer;
+  height: 6px;
+}
+
+.oxi-sim-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oxi-sim-preset {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.oxi-sim-preset:hover,
+.oxi-sim-preset.is-active {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.oxi-sim-finish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oxi-sim-finish {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  color: #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.oxi-sim-finish strong {
+  font-size: 0.86rem;
+}
+
+.oxi-sim-finish small {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.oxi-sim-finish.is-active {
+  background: rgba(234, 88, 12, 0.16);
+  border-color: #ea580c;
+}
+
+.oxi-sim-finish.is-active small {
+  color: #fed7aa;
+}
+
+.oxi-sim-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.oxi-sim-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.oxi-sim-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: #ea580c;
+  cursor: pointer;
+}
+
+/* Panel derecho */
+.oxi-sim-output {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #171921;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.oxi-sim-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oxi-sim-tab {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.oxi-sim-tab.is-active {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.oxi-sim-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oxi-sim-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.oxi-sim-kpi--highlight {
+  background: rgba(234, 88, 12, 0.13);
+  border-color: rgba(234, 88, 12, 0.36);
+}
+
+.oxi-sim-kpi--savings {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.32);
+}
+
+.oxi-sim-kpi span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.oxi-sim-kpi strong {
+  font-size: clamp(1rem, 1.5vw, 1.24rem);
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.oxi-sim-kpi--savings strong {
+  color: #86efac;
+}
+
+.oxi-sim-kpi small {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.oxi-sim-panel {
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(11, 12, 16, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.oxi-sim-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.oxi-sim-panel-head h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.oxi-sim-panel-head span {
+  font-size: 0.76rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.oxi-sim-rubros {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.oxi-sim-rubro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+  margin-bottom: 5px;
+}
+
+.oxi-sim-rubro-top span {
+  color: #e2e8f0;
+}
+
+.oxi-sim-rubro-top b {
+  color: #f97316;
+  font-family: monospace;
+  margin-right: 4px;
+}
+
+.oxi-sim-rubro-top strong {
+  color: #ffffff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.oxi-sim-rubro-top small {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.oxi-sim-rubro-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.oxi-sim-rubro-bar > div {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ea580c, #fb923c);
+  transition: width 0.28s ease;
+}
+
+/* Mini Gantt */
+.oxi-sim-gantt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oxi-sim-gantt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oxi-sim-gantt-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.oxi-sim-gantt-label strong {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.oxi-sim-gantt-label small {
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.oxi-sim-gantt-track {
+  position: relative;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.oxi-sim-gantt-bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ea580c, #f97316);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: left 0.28s ease, width 0.28s ease;
+}
+
+.oxi-sim-gantt-bar span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Automatizaciones */
+.oxi-sim-auto-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.oxi-sim-auto-title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fdba74;
+  margin-bottom: 8px;
+}
+
+.oxi-sim-auto-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+
+.oxi-sim-auto-box li {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.oxi-sim-auto-box li::before {
+  content: '✓ ';
+  color: #4ade80;
+  font-weight: 800;
+}
+
+/* Acciones */
+.oxi-sim-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.oxi-sim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.oxi-sim-btn--primary {
+  background: #ea580c;
+  color: #ffffff;
+  border: 1px solid #ea580c;
+}
+
+.oxi-sim-btn--primary:hover {
+  background: #f97316;
+  border-color: #f97316;
+  transform: translateY(-1px);
+}
+
+.oxi-sim-btn--secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.oxi-sim-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.oxi-sim-disclaimer {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+@media (max-width: 980px) {
+  .oxi-sim-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .oxi-sim-header-badge {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .oxi-sim-grid {
+    grid-template-columns: 1fr;
+  }
+  .oxi-sim-kpis {
+    grid-template-columns: 1fr;
+  }
+  .oxi-sim-auto-box ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .oxi-sim {
+    width: calc(100% - 16px);
+    padding: 24px 16px;
+    border-radius: 18px;
+  }
+  .oxi-sim-controls,
+  .oxi-sim-output {
+    padding: 18px 14px;
+  }
+  .oxi-sim-type-grid {
+    grid-template-columns: 1fr;
+  }
+  .oxi-sim-btn {
+    width: 100%;
+  }
+}
