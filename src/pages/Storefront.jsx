@@ -73,40 +73,48 @@ const AUTOMATION_MODULES = [
 const EXECUTED_PROJECTS = [
   {
     id: 'p1',
-    title: 'Escaleras suspendidas y estructuras helicoidales',
-    category: 'Arquitectura & Acero',
-    location: 'Carrasco, Montevideo',
-    description: 'Estructura central en perfiles tubulares de acero al carbono, peldaños volados de madera maciza y baranda continua.',
-    image: heroImage,
-    tag: 'Diseño e Instalación'
+    title: 'Viviendas, ampliaciones y obra tradicional',
+    category: 'Obra Tradicional & Desarrollos',
+    location: 'Montevideo y Costa',
+    description:
+      'Ejecución de obra civil y ampliaciones llave en mano con cómputo previo optimizado, control de cuadrillas y trazabilidad presupuestaria en vivo.',
+    image: casaImg,
+    tag: 'Dirección Integral',
+    aiBadge: '⚡ Gantt OxI + Control EVM',
   },
   {
     id: 'p2',
-    title: 'Galerías, pérgolas y quinchos bioclimáticos',
-    category: 'Estructuras & Exteriores',
-    location: 'La Barra, Punta del Este',
-    description: 'Pórticos de hierro estructural tratados contra intemperie, cerramientos herméticos y cubierta de madera técnica.',
-    image: casaImg,
-    tag: 'Construcción Integral'
+    title: 'Reformas integrales llave en mano',
+    category: 'Reformas & Interiorismo',
+    location: 'Montevideo',
+    description:
+      'Renovación completa de viviendas y espacios existentes integrando albañilería, instalaciones y terminaciones sin desvíos de plazo ni presupuesto.',
+    image: estanteriaImg,
+    tag: 'Llave en Mano',
+    aiBadge: '⚡ Costeo IA + Portal en vivo',
   },
   {
     id: 'p3',
-    title: 'Fachadas, portones y cerramientos de seguridad',
-    category: 'Fachadas & Herrería',
-    location: 'Pocitos, Montevideo',
-    description: 'Diseño rítmico contemporáneo en perfiles de alta resistencia, pintura microtexturada electrostática y automatización.',
-    image: entradaImg,
-    tag: 'Fabricación a Medida'
+    title: 'Estructuras metálicas, escaleras y sistemas mixtos',
+    category: 'Ingeniería & Acero',
+    location: 'Montevideo y Este',
+    description:
+      'Pórticos estructurales, escaleras suspendidas, pérgolas y entrepisos en acero, hormigón y madera con despiece preciso para minimizar desperdicios.',
+    image: heroImage,
+    tag: 'Ingeniería & Montaje',
+    aiBadge: '⚡ Despiece paramétrico',
   },
   {
     id: 'p4',
-    title: 'Divisiones interiores tipo loft y cerramientos vidriados',
-    category: 'Interiorismo & Vidrio',
-    location: 'Ciudad Vieja, Montevideo',
-    description: 'Estructuras ligeras en perfiles T y L con vidrios laminados repartidos, puertas pivotantes y alta atenuación acústica.',
-    image: estanteriaImg,
-    tag: 'Alineación de Obra'
-  }
+    title: 'Locales comerciales, fachadas y cerramientos',
+    category: 'Obra Comercial',
+    location: 'Uruguay',
+    description:
+      'Adecuaciones comerciales, frentes arquitectónicos y cerramientos técnicos ejecutados con cronograma en cascada para cumplir fechas de apertura.',
+    image: entradaImg,
+    tag: 'Ejecución Acelerada',
+    aiBadge: '⚡ Plazos reales + BPS automático',
+  },
 ]
 
 export default function Storefront() {
@@ -216,20 +224,20 @@ export default function Storefront() {
         </div>
       </section>
 
-      {/* 4. Showcase Visual de Proyectos Ejecutados */}
+      {/* 4. Showcase Visual de Proyectos y Verticales */}
       <section className="store-showcase" id="proyectos-destacados">
         <div className="store-heading">
           <div>
-            <span>Obras & Soluciones a Medida</span>
-            <h2>Hecho para durar.<br />Diseño y ejecución técnica.</h2>
+            <span>Obras Tradicionales & Desarrollos Inteligentes</span>
+            <h2>Ejecución real.<br />Inteligencia en cada etapa.</h2>
             <p className="store-showcase-subtitle">
-              Soluciones integrales de herrería pesada, liviana y mixta con madera noble para residencias, edificios y locales comerciales.
+              Desarrollamos viviendas, reformas integrales, estructuras mixtas y obras comerciales combinando oficio constructivo con automatización y control de costos.
             </p>
           </div>
           <div className="store-heading-action">
-            <p>Cada pieza se fabrica bajo planos técnicos de precisión y dirección técnica.</p>
+            <p>Cada proyecto se planifica y ejecuta con seguimiento físico-financiero en tiempo real.</p>
             <Link to="/oxida#proyectos">
-              Ver más proyectos <span aria-hidden="true">→</span>
+              Ver capacidades y proyectos <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -248,9 +256,12 @@ export default function Storefront() {
                 </div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <Link to="/contacto#formulario-contacto" className="store-project-quote-btn">
-                  Cotizar proyecto similar <span>↘</span>
-                </Link>
+                <div className="store-project-footer">
+                  <span className="store-project-ai-badge">{project.aiBadge}</span>
+                  <Link to="/contacto#formulario-contacto" className="store-project-quote-btn">
+                    Cotizar obra similar <span>↘</span>
+                  </Link>
+                </div>
               </div>
             </article>
           ))}
@@ -319,11 +330,11 @@ export default function Storefront() {
         </section>
       )}
 
-      {/* 5. Cierre y Llamado a la Acción */}
+      {/* 6. Cierre y Llamado a la Acción */}
       <section className="store-custom" id="como-funciona">
-        <p>¿Tenés un plano, croquis o requerimiento especial?</p>
-        <h2>Hagámoslo realidad juntos.<br />De la idea a la instalación.</h2>
-        <Link to="/contacto#formulario-contacto">Escribinos y coordinemos una visita <span>↗</span></Link>
+        <p>¿Tenés un terreno, plano, reforma o desarrollo en mente?</p>
+        <h2>Construyamos mejor y a menor costo.<br />De la idea a la obra controlada.</h2>
+        <Link to="/contacto#formulario-contacto">Cotizá tu proyecto con nuestro equipo <span>↗</span></Link>
       </section>
     </div>
   )

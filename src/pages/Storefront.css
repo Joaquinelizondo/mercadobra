@@ -399,8 +399,31 @@
   flex: 1;
 }
 
+.store-project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.store-project-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(234, 88, 12, 0.13);
+  border: 1px solid rgba(234, 88, 12, 0.34);
+  color: #fdba74;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 .store-project-quote-btn {
-  align-self: flex-start;
+  align-self: center;
   color: #ea580c;
   font-size: 0.82rem;
   font-weight: 800;
