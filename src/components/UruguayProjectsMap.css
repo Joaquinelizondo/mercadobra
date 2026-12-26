@@ -1,4 +1,4 @@
-/* Mapa Interactivo Editorial de Obras — Uruguay (Montevideo & Punta del Este) */
+/* Mapa Interactivo Editorial de Obras — Cono Sur → Uruguay (Montevideo & Punta del Este) */
 
 .uy-map-section {
   width: min(1280px, calc(100% - 32px));
@@ -44,7 +44,7 @@
   color: #94a3b8;
   font-size: 0.94rem;
   line-height: 1.6;
-  max-width: 620px;
+  max-width: 640px;
 }
 
 .uy-map-subtitle strong {
@@ -111,7 +111,7 @@
   background: #0b0d12;
   border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  min-height: 450px;
+  min-height: 460px;
 }
 
 .uy-map-hud-top {
@@ -119,9 +119,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 12px 18px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.02);
+  min-height: 46px;
+  box-sizing: border-box;
 }
 
 .uy-hud-tag {
@@ -129,6 +131,28 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   color: #fdba74;
+}
+
+.uy-hud-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 88, 12, 0.45);
+  background: rgba(234, 88, 12, 0.14);
+  color: #fed7aa;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.uy-hud-back-btn:hover {
+  background: #ea580c;
+  color: #ffffff;
 }
 
 .uy-hud-coords {
@@ -142,6 +166,44 @@
   height: auto;
   display: block;
   flex: 1;
+}
+
+/* Transición suave de cámara Cono Sur ↔ Uruguay */
+.uy-camera-layer {
+  transform-origin: 0 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uy-country-clickable {
+  cursor: pointer;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.uy-country-clickable:hover {
+  fill: #7c2d12;
+  stroke: #fdba74;
+}
+
+/* Capas de etiquetas y pines con fade sincronizado */
+.uy-overlay-layer {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.42s ease;
+}
+
+.uy-overlay-layer.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}
+
+.uy-neighbor-label {
+  fill: rgba(148, 163, 184, 0.45);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  pointer-events: none;
+  user-select: none;
 }
 
 .uy-map-watermark {
@@ -221,6 +283,15 @@
   fill: #ffffff;
   font-size: 14px;
   font-weight: 800;
+}
+
+.uy-pin-sublabel {
+  fill: #fdba74;
+  font-size: 10.5px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgba(11, 13, 18, 0.92);
+  stroke-width: 3px;
 }
 
 .uy-map-hud-bottom {
@@ -309,11 +380,12 @@
 
 .uy-map-detail h3 {
   margin: 0;
-  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-family: 'Manrope', sans-serif;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .uy-detail-summary {
@@ -337,20 +409,78 @@
   color: #94a3b8;
 }
 
-.uy-neighborhood-list {
-  display: flex;
-  flex-wrap: wrap;
+/* Métricas regionales (vista Cono Sur) */
+.uy-regional-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 8px;
 }
 
-.uy-neighborhood-chip {
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
+.uy-regional-metric-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(11, 13, 18, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.uy-regional-metric-item span {
   font-size: 0.76rem;
-  font-weight: 600;
+  color: #94a3b8;
+}
+
+.uy-regional-metric-item strong {
+  font-size: 0.82rem;
+  color: #ffffff;
+  text-align: right;
+}
+
+/* Accesos rápidos a plazas en vista Cono Sur */
+.uy-quick-cities {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.uy-quick-city-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 88, 12, 0.25);
+  background: rgba(234, 88, 12, 0.08);
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.uy-quick-city-card:hover {
+  background: rgba(234, 88, 12, 0.18);
+  border-color: #ea580c;
+  transform: translateX(3px);
+}
+
+.uy-quick-city-card strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.uy-quick-city-card small {
+  color: #fdba74;
+  font-size: 0.76rem;
+}
+
+.uy-quick-city-card > span {
+  color: #fb923c;
+  font-size: 1.1rem;
+  font-weight: 800;
 }
 
 .uy-highlights-list {

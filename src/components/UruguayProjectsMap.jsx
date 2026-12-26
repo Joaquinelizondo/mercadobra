@@ -1,29 +1,53 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  URUGUAY_BOUNDS,
+  MAP_VIEWBOX,
+  CONO_SUR_OVERVIEW,
   buildUruguaySvgPath,
+  buildConoSurNeighborPaths,
+  getUruguayCamera,
   getProjectedLocations,
+  projectLatLonToSvg,
 } from '../utils/projectLocations'
 import './UruguayProjectsMap.css'
 
 export default function UruguayProjectsMap() {
   const navigate = useNavigate()
   const uruguayPath = useMemo(() => buildUruguaySvgPath(), [])
+  const neighbors = useMemo(() => buildConoSurNeighborPaths(), [])
+  const uruguayCamera = useMemo(() => getUruguayCamera(), [])
   const locations = useMemo(() => getProjectedLocations(), [])
-  const [selectedId, setSelectedId] = useState(locations[0]?.id || 'montevideo')
+  const uruguayCenter = useMemo(() => projectLatLonToSvg(-32.8, -55.8), [])
 
+  // Inicia en vista Cono Sur; al hacer clic en Uruguay o en una ciudad hace zoom a Uruguay
+  const [viewMode, setViewMode] = useState('conosur')
+  const [selectedId, setSelectedId] = useState('montevideo')
+
+  const isUruguayZoom = viewMode === 'uruguay'
   const selected = locations.find((loc) => loc.id === selectedId) || locations[0]
   const mvd = locations.find((loc) => loc.id === 'montevideo')
   const pde = locations.find((loc) => loc.id === 'punta-del-este')
 
-  // Curva suave sobre la costa uniendo Montevideo y Punta del Este
+  // Transformación GPU suave de cámara: Cono Sur (1x) ↔ Uruguay (~5.5x)
+  const mapTransform = useMemo(() => {
+    if (!isUruguayZoom) return 'translate(0px, 0px) scale(1)'
+    const tx = MAP_VIEWBOX.width / 2 - uruguayCamera.cx * uruguayCamera.scale
+    const ty = MAP_VIEWBOX.height / 2 - uruguayCamera.cy * uruguayCamera.scale
+    return `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${uruguayCamera.scale})`
+  }, [isUruguayZoom, uruguayCamera])
+
+  // Curva costera Montevideo ↔ Punta del Este en coordenadas de pantalla (vista Uruguay)
   const corridorPath = useMemo(() => {
     if (!mvd || !pde) return ''
-    const midX = (mvd.point.x + pde.point.x) / 2
-    const midY = Math.min(mvd.point.y, pde.point.y) - 18
-    return `M ${mvd.point.x} ${mvd.point.y} Q ${midX} ${midY} ${pde.point.x} ${pde.point.y}`
+    const midX = (mvd.uruguayPoint.x + pde.uruguayPoint.x) / 2
+    const midY = Math.min(mvd.uruguayPoint.y, pde.uruguayPoint.y) - 18
+    return `M ${mvd.uruguayPoint.x} ${mvd.uruguayPoint.y} Q ${midX} ${midY} ${pde.uruguayPoint.x} ${pde.uruguayPoint.y}`
   }, [mvd, pde])
+
+  function focusCity(cityId) {
+    setSelectedId(cityId)
+    setViewMode('uruguay')
+  }
 
   function handleQuoteInLocation(loc) {
     navigate('/contacto#formulario-contacto', {
@@ -38,21 +62,31 @@ export default function UruguayProjectsMap() {
     <section className="uy-map-section" id="ubicaciones-obras" aria-labelledby="uy-map-title">
       <div className="uy-map-header">
         <div>
-          <span className="uy-map-kicker">Presencia & Cobertura Activa</span>
-          <h2 id="uy-map-title">Dónde estamos construyendo hoy.</h2>
+          <span className="uy-map-kicker">Presencia Regional · Cono Sur &amp; Uruguay</span>
+          <h2 id="uy-map-title">Dónde ya construimos y estamos en obra.</h2>
           <p className="uy-map-subtitle">
-            Operamos activamente en el corredor sur y este de Uruguay, comenzando por <strong>Montevideo</strong> y <strong>Punta del Este</strong>, con dirección técnica presencial y seguimiento digital en vivo.
+            Operamos desde <strong>Uruguay</strong> con obras ejecutadas y en curso en <strong>Montevideo</strong> y <strong>Punta del Este</strong>, sobre una plataforma de ingeniería preparada para escalar en el <strong>Cono Sur</strong>.
           </p>
         </div>
-        <div className="uy-map-pills" role="tablist" aria-label="Seleccionar ciudad">
+
+        <div className="uy-map-pills" role="tablist" aria-label="Cambiar vista del mapa">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isUruguayZoom}
+            className={`uy-map-city-pill ${!isUruguayZoom ? 'is-active' : ''}`}
+            onClick={() => setViewMode('conosur')}
+          >
+            🌎 Cono Sur
+          </button>
           {locations.map((loc) => (
             <button
               key={loc.id}
               type="button"
               role="tab"
-              aria-selected={selected.id === loc.id}
-              className={`uy-map-city-pill ${selected.id === loc.id ? 'is-active' : ''}`}
-              onClick={() => setSelectedId(loc.id)}
+              aria-selected={isUruguayZoom && selected.id === loc.id}
+              className={`uy-map-city-pill ${isUruguayZoom && selected.id === loc.id ? 'is-active' : ''}`}
+              onClick={() => focusCity(loc.id)}
             >
               <span className="uy-pill-dot" aria-hidden="true" />
               {loc.name}
@@ -62,36 +96,55 @@ export default function UruguayProjectsMap() {
       </div>
 
       <div className="uy-map-layout">
-        {/* LIENZO SVG INTERACTIVO DE URUGUAY */}
+        {/* LIENZO SVG INTERACTIVO: CONO SUR ↔ URUGUAY */}
         <div className="uy-map-canvas-wrap">
           <div className="uy-map-hud-top">
-            <span className="uy-hud-tag">URUGUAY · CORREDOR ACTIVO</span>
-            <span className="uy-hud-coords">{selected.coordsLabel}</span>
+            {isUruguayZoom ? (
+              <button
+                type="button"
+                className="uy-hud-back-btn"
+                onClick={() => setViewMode('conosur')}
+              >
+                ← Vista Cono Sur
+              </button>
+            ) : (
+              <span className="uy-hud-tag">CONO SUR · BASE ACTIVA EN URUGUAY</span>
+            )}
+            <span className="uy-hud-coords">
+              {isUruguayZoom ? selected.coordsLabel : 'LATAM SUR · 32.5° S'}
+            </span>
           </div>
 
           <svg
-            viewBox={`0 0 ${URUGUAY_BOUNDS.width} ${URUGUAY_BOUNDS.height}`}
+            viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
             className="uy-map-svg"
             role="img"
-            aria-label="Mapa interactivo de obras de Óxida Studio en Montevideo y Punta del Este"
+            aria-label={
+              isUruguayZoom
+                ? 'Mapa de Uruguay mostrando obras ejecutadas y en curso en Montevideo y Punta del Este'
+                : 'Mapa del Cono Sur destacando Uruguay como base operativa de Óxida Studio'
+            }
           >
             <defs>
-              {/* Patrón de grilla arquitectónica de puntos */}
               <pattern id="uy-dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
                 <circle cx="1.5" cy="1.5" r="1" fill="rgba(255,255,255,0.08)" />
               </pattern>
 
-              {/* Gradiente del territorio */}
               <linearGradient id="uy-land-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#1e2230" />
-                <stop offset="55%" stopColor="#171a24" />
-                <stop offset="100%" stopColor="#261c17" />
+                <stop offset="0%" stopColor="#26201c" />
+                <stop offset="55%" stopColor="#352016" />
+                <stop offset="100%" stopColor="#5c2810" />
               </linearGradient>
 
-              {/* Resplandor costero detrás de Montevideo y Punta del Este */}
-              <radialGradient id="uy-coastal-glow" cx="55%" cy="84%" r="36%">
-                <stop offset="0%" stopColor="rgba(234, 88, 12, 0.34)" />
-                <stop offset="60%" stopColor="rgba(234, 88, 12, 0.08)" />
+              <linearGradient id="uy-land-zoom-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#1f2330" />
+                <stop offset="55%" stopColor="#181b25" />
+                <stop offset="100%" stopColor="#2a1d16" />
+              </linearGradient>
+
+              <radialGradient id="uy-focus-glow" cx="56%" cy="54%" r="42%">
+                <stop offset="0%" stopColor="rgba(234, 88, 12, 0.28)" />
+                <stop offset="60%" stopColor="rgba(234, 88, 12, 0.06)" />
                 <stop offset="100%" stopColor="rgba(234, 88, 12, 0)" />
               </radialGradient>
 
@@ -104,12 +157,11 @@ export default function UruguayProjectsMap() {
               </filter>
             </defs>
 
-            {/* Fondo técnico */}
-            <rect width={URUGUAY_BOUNDS.width} height={URUGUAY_BOUNDS.height} fill="url(#uy-dot-grid)" />
-            <rect width={URUGUAY_BOUNDS.width} height={URUGUAY_BOUNDS.height} fill="url(#uy-coastal-glow)" />
+            {/* Fondo arquitectónico */}
+            <rect width={MAP_VIEWBOX.width} height={MAP_VIEWBOX.height} fill="url(#uy-dot-grid)" />
+            <rect width={MAP_VIEWBOX.width} height={MAP_VIEWBOX.height} fill="url(#uy-focus-glow)" />
 
-            {/* Líneas sutiles de coordenadas */}
-            <g stroke="rgba(255,255,255,0.045)" strokeWidth="1">
+            <g stroke="rgba(255,255,255,0.04)" strokeWidth="1">
               <line x1="0" y1="130" x2="640" y2="130" />
               <line x1="0" y1="260" x2="640" y2="260" />
               <line x1="0" y1="390" x2="640" y2="390" />
@@ -118,170 +170,282 @@ export default function UruguayProjectsMap() {
               <line x1="480" y1="0" x2="480" y2="520" />
             </g>
 
-            {/* Sombra suave bajo la silueta de Uruguay */}
-            <path
-              d={uruguayPath}
-              transform="translate(0, 8)"
-              fill="rgba(0, 0, 0, 0.45)"
-            />
-
-            {/* Silueta geográfica de Uruguay */}
-            <path
-              d={uruguayPath}
-              fill="url(#uy-land-grad)"
-              stroke="rgba(249, 115, 22, 0.42)"
-              strokeWidth="1.75"
-              strokeLinejoin="round"
-            />
-
-            {/* Etiquetas geográficas discretas */}
-            <text x="315" y="235" textAnchor="middle" className="uy-map-watermark">
-              URUGUAY
-            </text>
-            <text x="235" y="486" textAnchor="middle" className="uy-map-water-label">
-              RÍO DE LA PLATA
-            </text>
-            <text x="530" y="458" textAnchor="middle" className="uy-map-water-label">
-              OCÉANO ATLÁNTICO
-            </text>
-
-            {/* Corredor animado Montevideo ↔ Punta del Este */}
-            {corridorPath && (
-              <g className="uy-map-corridor">
-                <path d={corridorPath} fill="none" stroke="rgba(234, 88, 12, 0.25)" strokeWidth="4" />
+            {/* CAPA DE CÁMARA VECTORIAL CON ZOOM SUAVE */}
+            <g className="uy-camera-layer" style={{ transform: mapTransform }}>
+              {/* Países vecinos del Cono Sur */}
+              {neighbors.map((country) => (
                 <path
-                  d={corridorPath}
-                  fill="none"
-                  stroke="#fb923c"
-                  strokeWidth="2"
-                  strokeDasharray="6 6"
-                  className="uy-map-corridor-dash"
+                  key={country.id}
+                  d={country.path}
+                  fill="#151822"
+                  stroke="rgba(148, 163, 184, 0.24)"
+                  strokeWidth={isUruguayZoom ? 0.25 : 0.9}
+                  strokeLinejoin="round"
                 />
-              </g>
-            )}
+              ))}
 
-            {/* Pines interactivos */}
-            {locations.map((loc) => {
-              const isSelected = loc.id === selected.id
-              const labelX = loc.point.x + loc.labelOffset.dx
-              const labelY = loc.point.y + loc.labelOffset.dy
+              {/* Uruguay destacado — clicable para hacer zoom */}
+              <path
+                d={uruguayPath}
+                fill={isUruguayZoom ? 'url(#uy-land-zoom-grad)' : 'url(#uy-land-grad)'}
+                stroke={isUruguayZoom ? 'rgba(249, 115, 22, 0.55)' : '#f97316'}
+                strokeWidth={isUruguayZoom ? 0.42 : 1.5}
+                strokeLinejoin="round"
+                className={!isUruguayZoom ? 'uy-country-clickable' : ''}
+                onClick={() => {
+                  if (!isUruguayZoom) setViewMode('uruguay')
+                }}
+              />
+            </g>
 
-              return (
-                <g
-                  key={loc.id}
-                  className={`uy-map-pin ${isSelected ? 'is-active' : ''}`}
-                  transform={`translate(${loc.point.x}, ${loc.point.y})`}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Ver obras en ${loc.name}`}
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedId(loc.id)}
-                  onMouseEnter={() => setSelectedId(loc.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      setSelectedId(loc.id)
-                    }
-                  }}
+            {/* OVERLAY PANTALLA: VISTA CONO SUR */}
+            <g className={`uy-overlay-layer ${!isUruguayZoom ? 'is-visible' : ''}`}>
+              {neighbors.map((country) => (
+                <text
+                  key={`lbl-${country.id}`}
+                  x={country.labelPoint.x}
+                  y={country.labelPoint.y}
+                  textAnchor="middle"
+                  className="uy-neighbor-label"
                 >
-                  {/* Área táctil generosa */}
-                  <circle r="28" fill="transparent" />
+                  {country.name}
+                </text>
+              ))}
 
-                  {/* Anillos radar */}
-                  <circle r="14" className="uy-pin-pulse uy-pin-pulse--1" />
-                  {isSelected && <circle r="22" className="uy-pin-pulse uy-pin-pulse--2" />}
+              <text x="112" y="340" textAnchor="middle" className="uy-map-water-label">
+                OCÉANO PACÍFICO
+              </text>
+              <text x="530" y="340" textAnchor="middle" className="uy-map-water-label">
+                OCÉANO ATLÁNTICO
+              </text>
 
-                  {/* Halo + núcleo del pin */}
-                  <circle
-                    r={isSelected ? 10 : 7.5}
-                    fill={isSelected ? 'rgba(234, 88, 12, 0.35)' : 'rgba(234, 88, 12, 0.2)'}
-                  />
-                  <circle
-                    r={isSelected ? 6 : 4.8}
-                    fill={isSelected ? '#fb923c' : '#ea580c'}
-                    stroke="#ffffff"
-                    strokeWidth={isSelected ? 2.2 : 1.5}
-                    filter="url(#uy-pin-glow)"
-                  />
+              {/* Beacon interactivo sobre Uruguay */}
+              <g
+                className="uy-map-pin is-active"
+                transform={`translate(${uruguayCenter.x}, ${uruguayCenter.y})`}
+                role="button"
+                tabIndex={!isUruguayZoom ? 0 : -1}
+                aria-label="Hacer zoom a Uruguay para ver obras en Montevideo y Punta del Este"
+                onClick={() => setViewMode('uruguay')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setViewMode('uruguay')
+                  }
+                }}
+              >
+                <circle r="34" fill="transparent" />
+                <circle r="18" className="uy-pin-pulse uy-pin-pulse--1" />
+                <circle r="28" className="uy-pin-pulse uy-pin-pulse--2" />
+                <circle
+                  r="6"
+                  fill="#fb923c"
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                  filter="url(#uy-pin-glow)"
+                />
+                <line x1="8" y1="-4" x2="34" y2="-18" stroke="#fb923c" strokeWidth="1.2" />
+                <text x="40" y="-22" textAnchor="start" className="uy-pin-label is-active">
+                  URUGUAY
+                </text>
+                <text x="40" y="-7" textAnchor="start" className="uy-pin-sublabel">
+                  Ver obras activas y ejecutadas ↗
+                </text>
+              </g>
+            </g>
 
-                  {/* Línea guía + etiqueta flotante */}
-                  <line
-                    x1="0"
-                    y1="0"
-                    x2={labelX - loc.point.x}
-                    y2={labelY - loc.point.y + 5}
-                    stroke={isSelected ? 'rgba(251, 146, 60, 0.85)' : 'rgba(255, 255, 255, 0.28)'}
-                    strokeWidth="1"
+            {/* OVERLAY PANTALLA: VISTA ZOOM URUGUAY (MONTEVIDEO & PUNTA DEL ESTE) */}
+            <g className={`uy-overlay-layer ${isUruguayZoom ? 'is-visible' : ''}`}>
+              <text x="320" y="232" textAnchor="middle" className="uy-map-watermark">
+                URUGUAY
+              </text>
+              <text x="235" y="486" textAnchor="middle" className="uy-map-water-label">
+                RÍO DE LA PLATA
+              </text>
+              <text x="530" y="458" textAnchor="middle" className="uy-map-water-label">
+                OCÉANO ATLÁNTICO
+              </text>
+
+              {/* Corredor animado Montevideo ↔ Punta del Este */}
+              {corridorPath && (
+                <g className="uy-map-corridor">
+                  <path d={corridorPath} fill="none" stroke="rgba(234, 88, 12, 0.25)" strokeWidth="4" />
+                  <path
+                    d={corridorPath}
+                    fill="none"
+                    stroke="#fb923c"
+                    strokeWidth="2"
+                    strokeDasharray="6 6"
+                    className="uy-map-corridor-dash"
                   />
-                  <text
-                    x={labelX - loc.point.x}
-                    y={labelY - loc.point.y}
-                    textAnchor={loc.labelOffset.anchor}
-                    className={`uy-pin-label ${isSelected ? 'is-active' : ''}`}
-                  >
-                    {loc.name}
-                  </text>
                 </g>
-              )
-            })}
+              )}
+
+              {/* Pines de Montevideo y Punta del Este */}
+              {locations.map((loc) => {
+                const isSelected = loc.id === selected.id
+                const pt = loc.uruguayPoint
+                return (
+                  <g
+                    key={loc.id}
+                    className={`uy-map-pin ${isSelected ? 'is-active' : ''}`}
+                    transform={`translate(${pt.x}, ${pt.y})`}
+                    role="button"
+                    tabIndex={isUruguayZoom ? 0 : -1}
+                    aria-label={`Ver obras en ${loc.name}`}
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedId(loc.id)}
+                    onMouseEnter={() => setSelectedId(loc.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setSelectedId(loc.id)
+                      }
+                    }}
+                  >
+                    <circle r="28" fill="transparent" />
+                    <circle r="14" className="uy-pin-pulse uy-pin-pulse--1" />
+                    {isSelected && <circle r="22" className="uy-pin-pulse uy-pin-pulse--2" />}
+                    <circle
+                      r={isSelected ? 10 : 7.5}
+                      fill={isSelected ? 'rgba(234, 88, 12, 0.35)' : 'rgba(234, 88, 12, 0.2)'}
+                    />
+                    <circle
+                      r={isSelected ? 6 : 4.8}
+                      fill={isSelected ? '#fb923c' : '#ea580c'}
+                      stroke="#ffffff"
+                      strokeWidth={isSelected ? 2.2 : 1.5}
+                      filter="url(#uy-pin-glow)"
+                    />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2={loc.labelOffset.dx}
+                      y2={loc.labelOffset.dy + 5}
+                      stroke={isSelected ? 'rgba(251, 146, 60, 0.85)' : 'rgba(255, 255, 255, 0.28)'}
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={loc.labelOffset.dx}
+                      y={loc.labelOffset.dy}
+                      textAnchor={loc.labelOffset.anchor}
+                      className={`uy-pin-label ${isSelected ? 'is-active' : ''}`}
+                    >
+                      {loc.name}
+                    </text>
+                  </g>
+                )
+              })}
+            </g>
           </svg>
 
           <div className="uy-map-hud-bottom">
-            <span className="uy-legend-item">
-              <i className="uy-legend-dot is-active" /> Plazas activas: Montevideo &amp; Punta del Este
-            </span>
-            <span className="uy-legend-item uy-legend-muted">
-              Corredor Costa · 135 km · Nuevas plazas en expansión
-            </span>
+            {isUruguayZoom ? (
+              <>
+                <span className="uy-legend-item">
+                  <i className="uy-legend-dot is-active" /> Plazas con obras hechas y en curso: Montevideo &amp; Punta del Este
+                </span>
+                <span className="uy-legend-item uy-legend-muted">Corredor Costa · 135 km</span>
+              </>
+            ) : (
+              <>
+                <span className="uy-legend-item">
+                  <i className="uy-legend-dot is-active" /> Hacé clic sobre Uruguay para ver nuestras obras
+                </span>
+                <span className="uy-legend-item uy-legend-muted">Cono Sur · Plataforma multi-país</span>
+              </>
+            )}
           </div>
         </div>
 
-        {/* PANEL DERECHO: DETALLE DE LA PLAZA SELECCIONADA */}
-        <article className="uy-map-detail" key={selected.id}>
-          <div className="uy-detail-top">
-            <span className="uy-detail-status">
-              <span className="uy-pill-dot" aria-hidden="true" />
-              {selected.status}
-            </span>
-            <span className="uy-detail-region">{selected.region}</span>
-          </div>
-
-          <h3>{selected.name}</h3>
-          <p className="uy-detail-summary">{selected.summary}</p>
-
-          <div className="uy-detail-block">
-            <span className="uy-detail-label">Zonas y barrios de cobertura</span>
-            <div className="uy-neighborhood-list">
-              {selected.neighborhoods.map((barrio) => (
-                <span key={barrio} className="uy-neighborhood-chip">
-                  {barrio}
-                </span>
-              ))}
+        {/* PANEL DERECHO: VISTA CONO SUR O DETALLE DE MONTEVIDEO / PUNTA DEL ESTE */}
+        {!isUruguayZoom ? (
+          <article className="uy-map-detail" key="conosur">
+            <div className="uy-detail-top">
+              <span className="uy-detail-status">
+                <span className="uy-pill-dot" aria-hidden="true" />
+                {CONO_SUR_OVERVIEW.eyebrow}
+              </span>
             </div>
-          </div>
 
-          <div className="uy-detail-block">
-            <span className="uy-detail-label">Qué ejecutamos en {selected.name}</span>
-            <div className="uy-highlights-list">
-              {selected.highlights.map((item) => (
-                <div key={item.title} className="uy-highlight-item">
-                  <strong>{item.title}</strong>
-                  <p>{item.detail}</p>
+            <h3>{CONO_SUR_OVERVIEW.title}</h3>
+            <p className="uy-detail-summary">{CONO_SUR_OVERVIEW.summary}</p>
+
+            <div className="uy-regional-metrics">
+              {CONO_SUR_OVERVIEW.metrics.map((metric) => (
+                <div key={metric.label} className="uy-regional-metric-item">
+                  <span>{metric.label}</span>
+                  <strong>{metric.value}</strong>
                 </div>
               ))}
             </div>
-          </div>
 
-          <div className="uy-detail-actions">
-            <button
-              type="button"
-              className="uy-detail-cta"
-              onClick={() => handleQuoteInLocation(selected)}
-            >
-              Cotizar obra en {selected.name} <span>↗</span>
-            </button>
-          </div>
-        </article>
+            <div className="uy-detail-block">
+              <span className="uy-detail-label">Plazas con obras ejecutadas y activas</span>
+              <div className="uy-quick-cities">
+                {locations.map((loc) => (
+                  <button
+                    key={loc.id}
+                    type="button"
+                    className="uy-quick-city-card"
+                    onClick={() => focusCity(loc.id)}
+                  >
+                    <div>
+                      <strong>{loc.name}</strong>
+                      <small>{loc.status}</small>
+                    </div>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="uy-detail-actions">
+              <button
+                type="button"
+                className="uy-detail-cta"
+                onClick={() => setViewMode('uruguay')}
+              >
+                Explorar obras en Uruguay <span>↗</span>
+              </button>
+            </div>
+          </article>
+        ) : (
+          <article className="uy-map-detail" key={selected.id}>
+            <div className="uy-detail-top">
+              <span className="uy-detail-status">
+                <span className="uy-pill-dot" aria-hidden="true" />
+                {selected.status}
+              </span>
+              <span className="uy-detail-region">{selected.region}</span>
+            </div>
+
+            <h3>{selected.name}</h3>
+            <p className="uy-detail-summary">{selected.summary}</p>
+
+            <div className="uy-detail-block">
+              <span className="uy-detail-label">Obras realizadas y en ejecución en {selected.name}</span>
+              <div className="uy-highlights-list">
+                {selected.highlights.map((item) => (
+                  <div key={item.title} className="uy-highlight-item">
+                    <strong>{item.title}</strong>
+                    <p>{item.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="uy-detail-actions">
+              <button
+                type="button"
+                className="uy-detail-cta"
+                onClick={() => handleQuoteInLocation(selected)}
+              >
+                Cotizar obra en {selected.name} <span>↗</span>
+              </button>
+            </div>
+          </article>
+        )}
       </div>
     </section>
   )

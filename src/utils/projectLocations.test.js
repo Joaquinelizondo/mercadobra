@@ -1,35 +1,49 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  URUGUAY_BOUNDS,
+  MAP_VIEWBOX,
   projectLatLonToSvg,
   buildUruguaySvgPath,
+  buildConoSurNeighborPaths,
+  getUruguayCamera,
   getProjectedLocations,
 } from './projectLocations.js'
 
-test('projectLatLonToSvg proyecta Montevideo al oeste de Punta del Este dentro del lienzo SVG', () => {
+test('projectLatLonToSvg proyecta Montevideo al oeste de Punta del Este dentro del lienzo del Cono Sur', () => {
   const mvd = projectLatLonToSvg(-34.9011, -56.1645)
   const pde = projectLatLonToSvg(-34.9667, -54.95)
 
-  assert.ok(mvd.x > 0 && mvd.x < URUGUAY_BOUNDS.width)
-  assert.ok(mvd.y > 0 && mvd.y < URUGUAY_BOUNDS.height)
+  assert.ok(mvd.x > 0 && mvd.x < MAP_VIEWBOX.width)
+  assert.ok(mvd.y > 0 && mvd.y < MAP_VIEWBOX.height)
   assert.ok(pde.x > mvd.x, 'Punta del Este debe quedar al este de Montevideo')
   assert.ok(pde.y > mvd.y, 'Punta del Este debe quedar levemente más al sur que Montevideo')
 })
 
-test('buildUruguaySvgPath genera un path SVG cerrado y válido', () => {
-  const path = buildUruguaySvgPath()
-  assert.ok(path.startsWith('M '))
-  assert.ok(path.endsWith(' Z'))
-  assert.ok(path.split('L ').length > 20)
+test('buildUruguaySvgPath y buildConoSurNeighborPaths generan siluetas SVG válidas', () => {
+  const uyPath = buildUruguaySvgPath()
+  assert.ok(uyPath.startsWith('M ') && uyPath.endsWith(' Z'))
+
+  const neighbors = buildConoSurNeighborPaths()
+  assert.deepEqual(
+    neighbors.map((n) => n.id),
+    ['argentina', 'chile', 'paraguay', 'brasil']
+  )
+  neighbors.forEach((n) => {
+    assert.ok(n.path.startsWith('M ') && n.path.endsWith(' Z'))
+  })
 })
 
-test('getProjectedLocations incluye Montevideo y Punta del Este con coordenadas proyectadas', () => {
+test('getUruguayCamera y getProjectedLocations ubican Montevideo y Punta del Este dentro de la vista zoom de Uruguay', () => {
+  const camera = getUruguayCamera()
+  assert.ok(camera.scale > 3, 'La vista de Uruguay debe aplicar zoom significativo sobre el Cono Sur')
+
   const locations = getProjectedLocations()
-  const ids = locations.map((l) => l.id)
-  assert.deepEqual(ids, ['montevideo', 'punta-del-este'])
+  assert.deepEqual(
+    locations.map((l) => l.id),
+    ['montevideo', 'punta-del-este']
+  )
   locations.forEach((loc) => {
-    assert.ok(Number.isFinite(loc.point.x))
-    assert.ok(Number.isFinite(loc.point.y))
+    assert.ok(loc.uruguayPoint.x > 0 && loc.uruguayPoint.x < MAP_VIEWBOX.width)
+    assert.ok(loc.uruguayPoint.y > 0 && loc.uruguayPoint.y < MAP_VIEWBOX.height)
   })
 })
