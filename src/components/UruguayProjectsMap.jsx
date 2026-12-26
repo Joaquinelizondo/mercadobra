@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   MAP_VIEWBOX,
   CONO_SUR_OVERVIEW,
@@ -423,14 +423,37 @@ export default function UruguayProjectsMap() {
             <h3>{selected.name}</h3>
             <p className="uy-detail-summary">{selected.summary}</p>
 
+            <div className="uy-regional-metrics">
+              <div className="uy-regional-metric-item">
+                <span>Alcance</span>
+                <strong>{selected.operationMode}</strong>
+              </div>
+              <div className="uy-regional-metric-item">
+                <span>Seguimiento</span>
+                <strong>{selected.trackingMode}</strong>
+              </div>
+              <div className="uy-regional-metric-item">
+                <span>Coordenadas</span>
+                <strong>{selected.coordsLabel}</strong>
+              </div>
+            </div>
+
             <div className="uy-detail-block">
-              <span className="uy-detail-label">Obras realizadas y en ejecución en {selected.name}</span>
-              <div className="uy-highlights-list">
-                {selected.highlights.map((item) => (
-                  <div key={item.title} className="uy-highlight-item">
-                    <strong>{item.title}</strong>
-                    <p>{item.detail}</p>
-                  </div>
+              <span className="uy-detail-label">Cambiar de plaza en Uruguay</span>
+              <div className="uy-quick-cities">
+                {locations.map((loc) => (
+                  <button
+                    key={loc.id}
+                    type="button"
+                    className={`uy-quick-city-card ${loc.id === selected.id ? 'is-selected' : ''}`}
+                    onClick={() => setSelectedId(loc.id)}
+                  >
+                    <div>
+                      <strong>{loc.name}</strong>
+                      <small>{loc.region}</small>
+                    </div>
+                    <span aria-hidden="true">{loc.id === selected.id ? '●' : '→'}</span>
+                  </button>
                 ))}
               </div>
             </div>
@@ -443,6 +466,9 @@ export default function UruguayProjectsMap() {
               >
                 Cotizar obra en {selected.name} <span>↗</span>
               </button>
+              <Link to="/oxida#proyectos" className="uy-detail-secondary-link">
+                Ver sección de proyectos aparte →
+              </Link>
             </div>
           </article>
         )}

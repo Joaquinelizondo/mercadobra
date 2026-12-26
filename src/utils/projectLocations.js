@@ -274,27 +274,15 @@ export const PROJECT_LOCATIONS = [
     id: 'montevideo',
     name: 'Montevideo',
     region: 'Uruguay · Capital',
-    status: 'Obras ejecutadas y en curso',
+    status: 'Presencia activa',
     lat: -34.9011,
     lon: -56.1645,
     coordsLabel: '34.90° S · 56.16° W',
     labelOffset: { dx: -18, dy: -26, anchor: 'end' },
     summary:
-      'Nuestro centro principal de operaciones. Ejecutamos y ya entregamos reformas integrales, ampliaciones, obras comerciales y estructuras mixtas con seguimiento en vivo desde el Portal OxI.',
-    highlights: [
-      {
-        title: 'Reformas integrales y ampliaciones residenciales',
-        detail: 'Obras ejecutadas y en curso llave en mano con cómputo previo, rubros trazados y cero improvisación.',
-      },
-      {
-        title: 'Obras comerciales, oficinas y locales',
-        detail: 'Cronogramas en cascada para cumplir fechas de apertura con control financiero al día de corte.',
-      },
-      {
-        title: 'Estructuras metálicas, escaleras y cerramientos',
-        detail: 'Despiece paramétrico, fabricación coordinada y montaje con dirección técnica directa.',
-      },
-    ],
+      'Hub principal de Óxida Studio en Uruguay, con proyectos ejecutados y obras actualmente en curso gestionadas con nuestra plataforma OxI.',
+    operationMode: 'Obra tradicional, reformas integrales y estructuras',
+    trackingMode: 'Dirección técnica presencial + Portal de Obra en vivo',
     contactSubject: 'Desarrollo / Obra nueva',
     contactNote: 'Zona de obra: Montevideo, Uruguay.',
   },
@@ -302,27 +290,15 @@ export const PROJECT_LOCATIONS = [
     id: 'punta-del-este',
     name: 'Punta del Este',
     region: 'Uruguay · Este',
-    status: 'Obras ejecutadas y en curso',
+    status: 'Presencia activa',
     lat: -34.9667,
     lon: -54.9500,
     coordsLabel: '34.97° S · 54.95° W',
     labelOffset: { dx: 18, dy: -22, anchor: 'start' },
     summary:
-      'Plaza consolidada donde ya ejecutamos y seguimos desarrollando viviendas tradicionales, estructuras exteriores y reformas con control físico-financiero remoto para propietarios e inversores.',
-    highlights: [
-      {
-        title: 'Viviendas tradicionales y casas de veraneo',
-        detail: 'Dirección técnica integral con reportes, avances y aprobaciones en vivo para comitentes a distancia.',
-      },
-      {
-        title: 'Galerías, pérgolas y estructuras mixtas',
-        detail: 'Sistemas en acero, hormigón y madera preparados para clima costero con mínimo desperdicio.',
-      },
-      {
-        title: 'Reformas y puesta a punto con fecha cerrada',
-        detail: 'Planificación Gantt con recálculo automático por clima para llegar en fecha de entrega.',
-      },
-    ],
+      'Plaza consolidada en el este de Uruguay, con obras entregadas y desarrollos activos con trazabilidad remota para propietarios e inversores.',
+    operationMode: 'Viviendas tradicionales, reformas y estructuras mixtas',
+    trackingMode: 'Seguimiento físico-financiero remoto en Portal OxI',
     contactSubject: 'Desarrollo / Obra nueva',
     contactNote: 'Zona de obra: Punta del Este, Uruguay.',
   },
