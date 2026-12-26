@@ -10,18 +10,14 @@ import './ConstructionAiSimulator.css'
 
 const AREA_PRESETS = [60, 120, 200, 320]
 
-function formatUsd(amount) {
-  return `US$ ${Number(amount || 0).toLocaleString('es-UY')}`
-}
-
 export default function ConstructionAiSimulator() {
   const navigate = useNavigate()
   const [projectType, setProjectType] = useState('vivienda')
   const [areaM2, setAreaM2] = useState(120)
   const [finishLevel, setFinishLevel] = useState('llave_en_mano')
   const [hasPlans, setHasPlans] = useState(false)
-  const [includeBps, setIncludeBps] = useState(true)
-  const [activeView, setActiveView] = useState('summary')
+  const [includeLaborControl, setIncludeLaborControl] = useState(true)
+  const [activeView, setActiveView] = useState('gantt')
 
   const result = useMemo(
     () =>
@@ -30,9 +26,9 @@ export default function ConstructionAiSimulator() {
         areaM2,
         finishLevel,
         hasPlans,
-        includeBps,
+        includeLaborControl,
       }),
-    [projectType, areaM2, finishLevel, hasPlans, includeBps]
+    [projectType, areaM2, finishLevel, hasPlans, includeLaborControl]
   )
 
   function handleSendToContact() {
@@ -49,9 +45,9 @@ export default function ConstructionAiSimulator() {
       <div className="oxi-sim-header">
         <div>
           <span className="oxi-sim-kicker">Demo Interactiva · Inteligencia Constructiva</span>
-          <h2 id="oxi-sim-title">Simulá tu obra y el impacto de automatizarla.</h2>
+          <h2 id="oxi-sim-title">Simulá la planificación y el ahorro de tu obra.</h2>
           <p className="oxi-sim-subtitle">
-            Elegí tipología y superficie para ver en vivo una estimación orientativa de costos por rubro, ahorro proyectado frente a obra tradicional sin control y secuencia preliminar de Gantt OxI.
+            Elegí tipología y superficie para ver en vivo una secuencia preliminar de Gantt OxI, la incidencia porcentual por rubro y el impacto estimado de automatizar procesos frente a una obra tradicional sin control.
           </p>
         </div>
         <div className="oxi-sim-header-badge">
@@ -139,8 +135,8 @@ export default function ConstructionAiSimulator() {
             <label className="oxi-sim-checkbox">
               <input
                 type="checkbox"
-                checked={includeBps}
-                onChange={(e) => setIncludeBps(e.target.checked)}
+                checked={includeLaborControl}
+                onChange={(e) => setIncludeLaborControl(e.target.checked)}
               />
               <span>Incluir cálculo automatizado de jornales y cargas sociales</span>
             </label>
@@ -153,51 +149,49 @@ export default function ConstructionAiSimulator() {
             <button
               type="button"
               role="tab"
-              aria-selected={activeView === 'summary'}
-              className={`oxi-sim-tab ${activeView === 'summary' ? 'is-active' : ''}`}
-              onClick={() => setActiveView('summary')}
-            >
-              💰 Costeo & Ahorro IA
-            </button>
-            <button
-              type="button"
-              role="tab"
               aria-selected={activeView === 'gantt'}
               className={`oxi-sim-tab ${activeView === 'gantt' ? 'is-active' : ''}`}
               onClick={() => setActiveView('gantt')}
             >
               📊 Mini Gantt OxI ({result.estimatedWeeks} sem.)
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeView === 'summary'}
+              className={`oxi-sim-tab ${activeView === 'summary' ? 'is-active' : ''}`}
+              onClick={() => setActiveView('summary')}
+            >
+              🧩 Estructura por Rubros (%)
+            </button>
           </div>
 
-          {/* KPIs principales */}
+          {/* KPIs principales (sin precios fijos por m²) */}
           <div className="oxi-sim-kpis">
-            <div className="oxi-sim-kpi oxi-sim-kpi--highlight">
-              <span>Referencia con Método Óxida</span>
-              <strong>{formatUsd(result.oxidaCostEstimate)}</strong>
-              <small>~{formatUsd(result.usdPerM2)} / m² optimizado</small>
-            </div>
             <div className="oxi-sim-kpi oxi-sim-kpi--savings">
-              <span>Ahorro / sobrecosto evitado</span>
+              <span>Reducción de desvíos</span>
               <strong>
-                {formatUsd(result.estimatedSavingsMin)} – {formatUsd(result.estimatedSavingsMax)}
+                {result.savingsMinPercent}% – {result.savingsMaxPercent}%
               </strong>
-              <small>
-                {result.savingsMinPercent}% a {result.savingsMaxPercent}% vs. obra tradicional sin control
-              </small>
+              <small>Ahorro proyectado vs. obra sin control</small>
             </div>
-            <div className="oxi-sim-kpi">
+            <div className="oxi-sim-kpi oxi-sim-kpi--highlight">
               <span>Plazo proyectado OxI</span>
               <strong>{result.estimatedWeeks} semanas</strong>
               <small>Hasta {result.weeksSaved} sem. menos de fricción</small>
+            </div>
+            <div className="oxi-sim-kpi">
+              <span>Presupuesto formal</span>
+              <strong>A medida</strong>
+              <small>Calculado sobre tus planos y relevamiento</small>
             </div>
           </div>
 
           {activeView === 'summary' ? (
             <div className="oxi-sim-panel">
               <div className="oxi-sim-panel-head">
-                <h3>Desglose orientativo por rubros</h3>
-                <span>Obra tradicional sin control: ~{formatUsd(result.traditionalCostEstimate)}</span>
+                <h3>Incidencia estimada por rubro</h3>
+                <span>Distribución porcentual del presupuesto</span>
               </div>
               <div className="oxi-sim-rubros">
                 {result.phases.map((phase) => (
@@ -206,9 +200,7 @@ export default function ConstructionAiSimulator() {
                       <span>
                         <b>0{phase.index}</b> {phase.name}
                       </span>
-                      <strong>
-                        {formatUsd(phase.estimatedUsd)} <small>({phase.sharePercent}%)</small>
-                      </strong>
+                      <strong>{phase.sharePercent}%</strong>
                     </div>
                     <div className="oxi-sim-rubro-bar">
                       <div style={{ width: `${phase.sharePercent}%` }} />
@@ -262,7 +254,7 @@ export default function ConstructionAiSimulator() {
 
           <div className="oxi-sim-actions">
             <button type="button" onClick={handleSendToContact} className="oxi-sim-btn oxi-sim-btn--primary">
-              Cotizar esta obra con estos datos ↗
+              Solicitar cotización formal ↗
             </button>
             <Link to="/partner" className="oxi-sim-btn oxi-sim-btn--secondary">
               Probar Demo Completa OxI Pro ⚡
@@ -270,7 +262,7 @@ export default function ConstructionAiSimulator() {
           </div>
 
           <p className="oxi-sim-disclaimer">
-            * Estimación paramétrica orientativa de referencia. El presupuesto formal y el ahorro exacto se confirman tras analizar planos, ubicación y memoria constructiva.
+            * Simulación orientativa de planificación y eficiencia. El presupuesto formal en dólares se elabora tras relevar planos, ubicación y memoria constructiva.
           </p>
         </div>
       </div>
