@@ -128,7 +128,12 @@ export default function MobileMenuDrawer({ isOpen, onClose }) {
 
           <Link to="/oxida" className="mb-drawer-link" onClick={onClose}>
             <span className="mb-dlink-icon">🏛️</span>
-            <span>Óxida Studio · Proyectos</span>
+            <span>Proyectos & Obras</span>
+          </Link>
+
+          <Link to="/partner" className="mb-drawer-link" onClick={onClose}>
+            <span className="mb-dlink-icon">⚡</span>
+            <span>Tecnología OxI (IA & Control)</span>
           </Link>
 
           <Link
@@ -142,23 +147,13 @@ export default function MobileMenuDrawer({ isOpen, onClose }) {
             }}
           >
             <span className="mb-dlink-icon">📐</span>
-            <span>Cotizar Proyecto a Medida</span>
+            <span>Cotizar Obra o Proyecto</span>
             <small className="mb-dlink-tag">Gratis</small>
-          </Link>
-
-          <Link to="/partner" className="mb-drawer-link" onClick={onClose}>
-            <span className="mb-dlink-icon">🏗️</span>
-            <span>Para Profesionales & Constructoras</span>
           </Link>
 
           <Link to="/quienes-somos" className="mb-drawer-link" onClick={onClose}>
             <span className="mb-dlink-icon">👥</span>
-            <span>Quiénes somos & Fabricación</span>
-          </Link>
-
-          <Link to="/contacto" className="mb-drawer-link" onClick={onClose}>
-            <span className="mb-dlink-icon">📩</span>
-            <span>Contáctenos</span>
+            <span>Nosotros</span>
           </Link>
 
           {/* ADMIN LINK (SUBTLE) */}

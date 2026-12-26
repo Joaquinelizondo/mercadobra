@@ -10,18 +10,18 @@ export function getWhatsAppEndpoint() {
 }
 
 export function buildWhatsAppMessage({ intent = 'consulta', data = {} } = {}) {
-  const lines = ['Hola, estoy visitando la web de Mercadobra.']
+  const lines = ['Hola, estoy visitando la web de Óxida Studio (Mercadobra).']
 
   if (intent === 'cotizar') {
-    lines.push('Quiero cotizar productos para mi obra.')
+    lines.push('Quiero cotizar una obra o proyecto.')
   } else if (intent === 'stock') {
-    lines.push('Quiero consultar stock y tiempos de entrega.')
+    lines.push('Quiero consultar disponibilidad y plazos de ejecución.')
   } else if (intent === 'seguimiento') {
-    lines.push('Necesito ayuda con seguimiento de pedido.')
+    lines.push('Necesito ayuda con el seguimiento de mi obra.')
   } else if (intent === 'soporte') {
     lines.push('Necesito ayuda con una consulta general.')
   } else {
-    lines.push('Quisiera recibir asesoramiento para elegir el producto adecuado.')
+    lines.push('Quisiera recibir asesoramiento técnico sobre un proyecto o desarrollo.')
   }
 
   if (data.route) lines.push(`Ruta: ${data.route}`)

@@ -86,6 +86,10 @@
   animation-delay: 0.32s;
 }
 
+.ox-slide.is-active .ox-content > *:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
 @keyframes oxRise {
   from {
     opacity: 0;
@@ -295,6 +299,13 @@
 }
 
 /* CTA Block */
+.ox-hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
 .ox-cta-block {
   margin-top: 24px;
 }
@@ -493,6 +504,16 @@
   .ox-grid-item {
     padding: 8px 0;
     font-size: 15px;
+  }
+
+  .ox-hero-ctas {
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .ox-cta-button {
+    padding: 12px 18px;
+    font-size: 12px;
   }
 
   .ox-stepper {

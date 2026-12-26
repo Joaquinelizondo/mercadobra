@@ -11,6 +11,7 @@ import {
   downloadPublicQuotePdf
 } from '../lib/api'
 import { formatPrice } from '../utils/format'
+import { getWhatsAppEndpoint } from '../utils/whatsapp'
 import './PublicQuoteView.css'
 
 const STATUS_MAP = {
@@ -357,7 +358,7 @@ export default function PublicQuoteView() {
           <p>Hablá directamente con nuestro equipo de ingeniería y dirección de obra.</p>
         </div>
         <a
-          href={`https://wa.me/59899123456?text=${encodeURIComponent(`Hola Óxida Studio, tengo una consulta sobre la cotización ${quote.referenceNumber} (${quote.title}).`)}`}
+          href={`${getWhatsAppEndpoint()}?text=${encodeURIComponent(`Hola Óxida Studio, tengo una consulta sobre la cotización ${quote.referenceNumber} (${quote.title}).`)}`}
           target="_blank"
           rel="noreferrer"
           className="pq-btn-wa"

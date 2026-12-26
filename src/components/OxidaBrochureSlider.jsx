@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import OxidaWordmark from './OxidaWordmark'
+import { createWhatsAppLink } from '../utils/whatsapp'
 import heroImg from '../assets/oxida/brochure/hero.webp'
 import detailImg from '../assets/oxida/brochure/detail.webp'
 import woodImg from '../assets/oxida/brochure/wood.webp'
@@ -16,75 +17,81 @@ const SLIDES = [
   {
     id: 'hero',
     bg: heroImg,
-    eyebrow: 'ARQUITECTURA · DISEÑO · EJECUCIÓN',
+    eyebrow: 'CONSTRUCCIÓN TRADICIONAL · IA · INTELIGENCIA CONSTRUCTIVA',
     title: (
       <>
-        Las ideas toman <span className="ox-accent">forma.</span>
+        Obra tradicional.<br />
+        <span className="ox-accent">Inteligencia artificial.</span>
       </>
     ),
-    description: 'Soluciones arquitectónicas a medida para espacios que buscan diferenciarse.',
+    description:
+      'Desarrollamos y ejecutamos obras automatizando cómputos, procesos y control de costos para construir más rápido y a menor costo.',
     type: 'hero',
   },
   {
-    id: 'materiales',
+    id: 'pilares',
     bg: detailImg,
-    eyebrow: '01 / MATERIALES',
+    eyebrow: '01 / MODELO HÍBRIDO',
     title: (
       <>
-        Tres materiales.<br />
-        <span className="ox-accent">Infinitas posibilidades.</span>
+        Tres pilares.<br />
+        <span className="ox-accent">Menor costo real.</span>
       </>
     ),
-    description: 'Combinamos la fuerza del hierro, la calidez de la madera y la transparencia del vidrio para crear piezas con identidad.',
+    description:
+      'Unimos la solidez de la construcción tradicional con software propio e IA para eliminar desperdicios, sobrecostos y tiempos muertos.',
     type: 'materials',
     materials: [
-      { name: 'HIERRO', image: matHierroImg, desc: 'Estructura & Rigor' },
-      { name: 'MADERA', image: matMaderaImg, desc: 'Calidez & Textura' },
-      { name: 'VIDRIO', image: matVidrioImg, desc: 'Luz & Amplitud' },
+      { name: 'OBRA TRADICIONAL', image: matHierroImg, desc: 'Desarrollos, reformas y estructuras' },
+      { name: 'IA & AUTOMATIZACIÓN', image: matMaderaImg, desc: 'Cómputo, despiece y planificación' },
+      { name: 'CONTROL DE COSTOS', image: matVidrioImg, desc: 'EVM, BPS y trazabilidad en vivo' },
     ],
   },
   {
     id: 'soluciones',
     bg: glassImg,
-    eyebrow: '02 / SOLUCIONES',
+    eyebrow: '02 / DESARROLLOS & SOLUCIONES',
     title: (
       <>
-        Diseñamos para <span className="ox-accent">cada proyecto.</span>
+        Construimos para <span className="ox-accent">cada escala.</span>
       </>
     ),
     type: 'solutions',
     items: [
-      { num: '01', title: 'Puertas y divisores' },
-      { num: '02', title: 'Barandas y cerramientos' },
-      { num: '03', title: 'Mobiliario a medida' },
-      { num: '04', halls: true, title: 'Halls y áreas comunes' },
-      { num: '05', title: 'Amenities y parrilleros' },
-      { num: '06', title: 'Desarrollos especiales' },
+      { num: '01', title: 'Desarrollos y viviendas tradicionales' },
+      { num: '02', title: 'Reformas integrales llave en mano' },
+      { num: '03', title: 'Estructuras metálicas y mixtas' },
+      { num: '04', title: 'Obras comerciales y corporativas' },
+      { num: '05', title: 'Cerramientos, fachadas y terminaciones' },
+      { num: '06', title: 'Gestión inteligente con OxI Pro' },
     ],
   },
   {
     id: 'proceso',
     bg: woodImg,
-    eyebrow: '03 / NUESTRA FORMA DE TRABAJAR',
+    eyebrow: '03 / AUTOMATIZACIÓN DE PROCESOS',
     title: (
       <>
-        De la idea a la <span className="ox-accent">realidad.</span>
+        Menos fricción.<br />
+        <span className="ox-accent">Cero desvíos.</span>
       </>
     ),
-    description: 'Integramos diseño, definición técnica, fabricación e instalación en un mismo equipo. Menos coordinación entre proveedores, más coherencia en cada detalle.',
+    description:
+      'Nuestra plataforma automatiza el relevamiento, el cronograma en cascada, el control financiero y la coordinación de obra en un solo lugar.',
     type: 'process',
-    steps: ['DISEÑO', 'DESARROLLO', 'FABRICACIÓN', 'INSTALACIÓN'],
+    steps: ['RELEVAMIENTO IA', 'COSTEO ÓPTIMO', 'PLANIFICACIÓN OxI', 'EJECUCIÓN EN OBRA'],
   },
   {
     id: 'contacto',
     bg: heroImg,
-    eyebrow: '04 / TRABAJEMOS JUNTOS',
+    eyebrow: '04 / EMPECEMOS TU OBRA',
     title: (
       <>
-        Tu próximo proyecto merece <span className="ox-accent">algo distinto.</span>
+        Construí con <span className="ox-accent">inteligencia.</span>
       </>
     ),
-    description: 'Colaboramos con estudios de arquitectura, constructoras y desarrolladores para transformar desafíos de diseño en soluciones construidas.',
+    description:
+      'Trabajamos con comitentes, desarrolladores, estudios de arquitectura y constructoras que buscan previsibilidad real en plazo y presupuesto.',
     type: 'cta',
   },
 ]
@@ -236,7 +243,19 @@ export default function OxidaBrochureSlider({ id = 'experiencia' }) {
 
               {slide.description && <p className="ox-desc">{slide.description}</p>}
 
-              {/* Materiales */}
+              {/* CTAs inmediatos en el Hero */}
+              {slide.type === 'hero' && (
+                <div className="ox-hero-ctas">
+                  <Link to="/contacto#formulario-contacto" className="ox-cta-button ox-cta-button--primary">
+                    COTIZAR MI OBRA ↗
+                  </Link>
+                  <Link to="/partner" className="ox-cta-button ox-cta-button--secondary">
+                    VER TECNOLOGÍA OxI ⚡
+                  </Link>
+                </div>
+              )}
+
+              {/* Pilares / Materiales */}
               {slide.type === 'materials' && (
                 <div className="ox-materials">
                   {slide.materials.map((mat) => (
@@ -286,12 +305,12 @@ export default function OxidaBrochureSlider({ id = 'experiencia' }) {
                 <div className="ox-cta-block">
                   <div className="ox-cta-buttons">
                     <a
-                      href="https://wa.me/59899000000?text=Hola%20Oxida%20Studio%2C%20quisiera%20cotizar%20un%20proyecto"
+                      href={createWhatsAppLink({ intent: 'cotizar', source: 'brochure-slider' })}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="ox-cta-button ox-cta-button--primary"
                     >
-                      COTIZAR PROYECTO A MEDIDA ↗
+                      COTIZAR MI OBRA ↗
                     </a>
                     <Link to="/cliente/login" className="ox-cta-button ox-cta-button--secondary">
                       PORTAL DE OBRA OxI ⚡
@@ -301,7 +320,7 @@ export default function OxidaBrochureSlider({ id = 'experiencia' }) {
                     contacto@mercadobra.com · Montevideo, Uruguay
                   </p>
                   <p className="ox-note">
-                    Soluciones integrales de diseño técnico y ejecución en hierro, madera y vidrio.
+                    Desarrollos tradicionales potenciados con IA, automatización de procesos y control de costos.
                   </p>
                 </div>
               )}

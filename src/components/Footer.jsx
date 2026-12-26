@@ -56,7 +56,7 @@ export default function Footer() {
           </Link>
           <span className="footer-brand-byline">by Mercadobra</span>
           <p className="footer-about-copy">
-            Arquitectura metálica, mobiliario de diseño y plataforma integral para el seguimiento de obra.
+            Desarrollos tradicionales potenciados con IA e inteligencia constructiva. Automatizamos procesos para ejecutar mejor y a menor costo.
           </p>
         </section>
 
@@ -65,15 +65,15 @@ export default function Footer() {
           <h3>Enlaces</h3>
           <ul>
             <li><a href={homeHash('inicio')}>Inicio</a></li>
-            <li><Link to="/quienes-somos">Quiénes somos</Link></li>
+            <li><Link to="/oxida">Proyectos & Obras</Link></li>
             {FEATURES.SHOW_ECOMMERCE_PRODUCTS ? (
               <li><Link to="/explorar">Productos</Link></li>
             ) : (
-              <li><Link to="/partner">Para Profesionales</Link></li>
+              <li><Link to="/partner">Tecnología OxI</Link></li>
             )}
-            <li><Link to="/oxida">Óxida Studio</Link></li>
+            <li><Link to="/quienes-somos">Nosotros</Link></li>
             <li><a href={homeHash('como-funciona')}>Cómo funciona</a></li>
-            <li><Link to="/contacto">Contáctenos</Link></li>
+            <li><Link to="/contacto">Cotizar</Link></li>
           </ul>
         </section>
 
@@ -92,34 +92,6 @@ export default function Footer() {
               >
                 <svg viewBox="0 0 24 24" className="social-icon" aria-hidden="true">
                   <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.85 1.35a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" fill="currentColor"/>
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noreferrer"
-                className="social-link"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <svg viewBox="0 0 24 24" className="social-icon" aria-hidden="true">
-                  <path d="M5.1 3A2.1 2.1 0 1 1 3 5.1 2.1 2.1 0 0 1 5.1 3ZM3.3 8.1h3.6V21H3.3V8.1Zm6 0h3.45v1.77h.05A3.78 3.78 0 0 1 16.2 7.8c3.56 0 4.2 2.34 4.2 5.37V21h-3.6v-6.95c0-1.66-.03-3.8-2.32-3.8-2.33 0-2.69 1.82-2.69 3.68V21H9.3V8.1Z" fill="currentColor"/>
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.facebook.com"
-                target="_blank"
-                rel="noreferrer"
-                className="social-link"
-                aria-label="Facebook"
-                title="Facebook"
-              >
-                <svg viewBox="0 0 24 24" className="social-icon" aria-hidden="true">
-                  <path d="M13.5 22v-8.1h2.73l.41-3.17H13.5V8.7c0-.92.25-1.55 1.57-1.55h1.67V4.31A22 22 0 0 0 14.3 4c-2.42 0-4.08 1.48-4.08 4.2v2.52H7.5v3.17h2.72V22h3.28Z" fill="currentColor"/>
                 </svg>
               </a>
             </li>

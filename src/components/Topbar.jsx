@@ -24,10 +24,10 @@ export default function Topbar({ onOpenDrawer }) {
 
       <nav className="topbar-menu" aria-label="Navegación principal">
         <Link to="/" onClick={showQuoteFinder}>Inicio</Link>
-        <Link to="/quienes-somos" onClick={showQuoteFinder}>Quiénes somos</Link>
-        <Link to="/oxida" className="topbar-oxida-link" onClick={showQuoteFinder}><span>Óxida Studio</span></Link>
-        <Link to="/partner" className="topbar-partner-link" onClick={showQuoteFinder}>Para Profesionales</Link>
-        <Link to="/contacto" onClick={showQuoteFinder}>Contáctenos</Link>
+        <Link to="/oxida" className="topbar-oxida-link" onClick={showQuoteFinder}><span>Proyectos & Obras</span></Link>
+        <Link to="/partner" className="topbar-partner-link" onClick={showQuoteFinder}>Tecnología OxI</Link>
+        <Link to="/quienes-somos" onClick={showQuoteFinder}>Nosotros</Link>
+        <Link to="/contacto" onClick={showQuoteFinder}>Cotizar</Link>
       </nav>
 
       <div className="topbar-actions">
@@ -110,8 +110,8 @@ export default function Topbar({ onOpenDrawer }) {
           </div>
         ) : (
           <div className="topbar-access-links">
-            <Link to="/cliente/login" className="topbar-user-login-btn" style={{ fontWeight: '600' }}>
-              Ingresar
+            <Link to="/cliente/login" className="topbar-user-login-btn" style={{ fontWeight: '600', whiteSpace: 'nowrap' }}>
+              Portal de Obra
             </Link>
           </div>
         ))}

@@ -12,6 +12,7 @@ import {
 } from '../lib/api'
 import { formatPrice } from '../utils/format'
 import { getAttachmentDownloadUrl } from '../utils/attachments'
+import { getWhatsAppEndpoint } from '../utils/whatsapp'
 import QuoteDocumentsAndTimeline from '../components/QuoteDocumentsAndTimeline'
 import SpinningHouseLoader, { StatusToast } from '../components/SpinningHouseLoader'
 import { MAX_VIDEO_DURATION_SECONDS } from '../config/uploads'
@@ -1394,7 +1395,7 @@ export default function CustomerPortal() {
                       </button>
 
                       <a
-                        href={`https://wa.me/59899123456?text=${encodeURIComponent(`Hola Óxida Studio, tengo una consulta sobre la cotización ${selected.referenceNumber} (${selected.title}) por ${formatPrice(selected.totalAmount, selected.currency)}.`)}`}
+                        href={`${getWhatsAppEndpoint()}?text=${encodeURIComponent(`Hola Óxida Studio, tengo una consulta sobre la cotización ${selected.referenceNumber} (${selected.title}) por ${formatPrice(selected.totalAmount, selected.currency)}.`)}`}
                         target="_blank"
                         rel="noreferrer"
                         style={{
