@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard'
 import OxidaBrochureSlider from '../components/OxidaBrochureSlider'
 import EditorialProductSlider from '../components/EditorialProductSlider'
 import ConstructionAiSimulator from '../components/ConstructionAiSimulator'
+import UruguayProjectsMap from '../components/UruguayProjectsMap'
 import { FEATURES } from '../config/features'
 import heroImage from '../assets/oxida/escalera.jpeg'
 import casaImg from '../assets/oxida/casa.jpeg'
@@ -271,6 +272,9 @@ export default function Storefront() {
           ))}
         </div>
       </section>
+
+      {/* 4b. Mapa Interactivo de Obras (Montevideo & Punta del Este) */}
+      <UruguayProjectsMap />
 
       {/* 5. Teaser de la Plataforma OxI & Demo en Vivo */}
       <section className="store-modeler-teaser">
