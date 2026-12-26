@@ -7,28 +7,28 @@ export default function About() {
     <div className="info-page">
       <MercadoQuoteFinder />
       <section className="info-page-card">
-        <p className="info-page-kicker">Quiénes somos</p>
-        <h1>Conectamos proyecto, producto y ejecución en un mismo lugar.</h1>
+        <p className="info-page-kicker">Nosotros · Óxida Studio by Mercadobra</p>
+        <h1>Construcción tradicional potenciada con IA e inteligencia constructiva.</h1>
         <p>
-          Mercadobra es una plataforma que conecta clientes, profesionales y empresas
-          para resolver necesidades reales de obra. Permite descubrir productos,
-          solicitar cotizaciones, comparar alternativas y acompañar cada proyecto desde
-          la primera idea hasta su concreción.
+          <strong>Óxida Studio</strong> es una startup de desarrollos y construcción tradicional
+          que integra inteligencia artificial y automatización de procesos para ejecutar obras con
+          mayor velocidad, previsibilidad y menor costo real.
         </p>
         <p>
-          La construimos de forma incremental: catálogo, clientes, proveedores,
-          cotizaciones, proyectos y seguimiento comercial se integran en un sistema
-          preparado para crecer junto con el negocio.
+          En la construcción convencional, gran parte del presupuesto se pierde en cómputos lentos,
+          desperdicios de material, desvíos detectados tarde y mala coordinación entre rubros.
+          Nosotros resolvemos eso combinando dirección técnica y ejecución física con software propio.
         </p>
         <p>
-          Óxida Studio aporta la capacidad técnica y productiva. Sus unidades
-          Projects, Pro, Custom Works, Collection y Care reúnen diseño, ingeniería,
-          fabricación, ecommerce, ejecución y mantenimiento para transformar cada
-          necesidad en una solución concreta y sostenible en el tiempo.
+          Detrás de cada proyecto corre la infraestructura tecnológica de <strong>Mercadobra / OxI</strong>:
+          costeo asistido por IA, cronogramas Gantt en cascada con control climático, seguimiento
+          financiero por Curva S (EVM), liquidación automática de leyes sociales (BPS Ley 14.411)
+          y un Portal de Obra en vivo donde el cliente sigue cada etapa con total transparencia.
         </p>
         <div className="info-page-actions">
-          <Link to="/explorar">Explorar productos</Link>
-          <Link to="/oxida">Conocer Óxida Studio</Link>
+          <Link to="/partner">Explorar Tecnología OxI</Link>
+          <Link to="/oxida">Ver proyectos y capacidades</Link>
+          <Link to="/contacto#formulario-contacto">Cotizar una obra</Link>
         </div>
       </section>
     </div>

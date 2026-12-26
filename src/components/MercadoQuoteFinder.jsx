@@ -124,7 +124,7 @@ export default function MercadoQuoteFinder() {
     <section className="mqf" id="cotizar">
       <div className="mqf-heading">
         <h2>
-          Lo que imaginás, <span className="mqf-orange">construido a medida.</span>
+          Obra tradicional, <span className="mqf-orange">construida con inteligencia.</span>
         </h2>
       </div>
 
@@ -132,7 +132,7 @@ export default function MercadoQuoteFinder() {
         <label htmlFor="mercado-quote-query">
           {FEATURES.SHOW_ECOMMERCE_PRODUCTS 
             ? 'Tu idea en hierro, madera o construcción integral. Una cotización precisa.' 
-            : 'Contanos tu idea: obra, reforma, estructura, planos o diseño a medida.'}
+            : 'Describí tu obra, reforma, desarrollo o estructura y armamos un primer enfoque técnico y de costos.'}
         </label>
         <div className="mqf-search-box">
           <textarea
@@ -141,12 +141,12 @@ export default function MercadoQuoteFinder() {
             onChange={updateQuery}
             placeholder={FEATURES.SHOW_ECOMMERCE_PRODUCTS 
               ? 'Ej: planos y obra, asesoramiento de costos, escalera de hierro y madera, parrillero…'
-              : 'Ej: Pérgola de hierro y madera 5x3m, escalera suspendida, cálculo de planos, reforma integral…'}
+              : 'Ej: Vivienda tradicional 120 m², reforma integral de apartamento, local comercial, estructura metálica…'}
             rows="1"
           />
           <button type="submit" disabled={!query.trim() || query.trim().length < 2}>
             <span aria-hidden="true">⌕</span>
-            {FEATURES.SHOW_ECOMMERCE_PRODUCTS ? 'Cotizar ahora' : 'Cotizar proyecto'}
+            {FEATURES.SHOW_ECOMMERCE_PRODUCTS ? 'Cotizar ahora' : 'Cotizar obra'}
           </button>
         </div>
       </form>

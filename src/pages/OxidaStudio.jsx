@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import OxidaWordmark from '../components/OxidaWordmark'
-import OxidaBrochureSlider from '../components/OxidaBrochureSlider'
 import ProductCard from '../components/ProductCard'
 import { useProducts } from '../context/ProductContext'
 import { FEATURES } from '../config/features'
@@ -14,32 +13,46 @@ import estanteriaImg from '../assets/oxida/estanteria.jpeg'
 import './OxidaStudio.css'
 
 const projects = [
-  { image: escaleraImg, type: 'Arquitectura', title: 'Escaleras que ordenan el espacio', number: '01', wide: true },
-  { image: camaImg, type: 'Mobiliario', title: 'Piezas esenciales, hechas para durar', number: '02' },
-  { image: entradaImg, type: 'Fachadas', title: 'Privacidad con ritmo y textura', number: '03' },
-  { image: casaImg, type: 'Estructuras', title: 'Amplitud sin perder carácter', number: '04' },
-  { image: estanteImg, type: 'Interiorismo', title: 'Orden con identidad propia', number: '05' },
-  { image: estanteriaImg, type: 'Colección', title: 'Metal, madera y proporción', number: '06', wide: true },
+  { image: casaImg, type: 'Obra Tradicional', title: 'Viviendas, ampliaciones y desarrollos integrales', number: '01', wide: true },
+  { image: escaleraImg, type: 'Ingeniería & Acero', title: 'Escaleras y sistemas estructurales a medida', number: '02' },
+  { image: entradaImg, type: 'Obra Comercial', title: 'Fachadas, accesos y cerramientos técnicos', number: '03' },
+  { image: estanteriaImg, type: 'Reformas Integrales', title: 'Renovaciones llave en mano con control en vivo', number: '04' },
+  { image: estanteImg, type: 'Interiorismo Técnico', title: 'Terminaciones precisas y cero improvisación', number: '05' },
+  { image: camaImg, type: 'Fabricación Especial', title: 'Piezas y sistemas de precisión industrial', number: '06', wide: true },
 ]
 
 const capabilities = [
   {
     number: '01', id: 'oxida-projects',
-    name: 'Construcción & Arquitectura',
-    description: 'Construcción integral de todo tipo de proyectos. Somos especialistas en hierro y madera.',
-    services: ['Construcción de obras desde cero', 'Confección de planos y anteproyectos', 'Asesoramiento de costos', 'Dirección de obra'],
+    name: 'Desarrollos & Obra Tradicional',
+    description: 'Ejecución integral de viviendas, reformas y obras comerciales optimizando costos desde el cómputo inicial.',
+    services: [
+      'Construcción de obras tradicionales y ampliaciones',
+      'Reformas integrales llave en mano',
+      'Planos, anteproyectos y cómputos métricos optimizados',
+      'Dirección técnica y coordinación de cuadrillas',
+    ],
   },
   {
     number: '02', id: 'oxida-pro',
-    name: 'Óxida Pro',
-    description: 'Soluciones técnicas para estudios de arquitectura, constructoras y desarrolladores.',
-    services: ['Cálculo estructural', 'Memoria de estructura', 'Visitas técnicas a obra', 'Asesoramiento profesional'],
+    name: 'Inteligencia Constructiva & IA (OxI)',
+    description: 'Automatización de procesos de obra para desarrolladores, estudios, constructoras y comitentes.',
+    services: [
+      'Cotización y despiece asistido por IA',
+      'Gantt dinámico en cascada con control de lluvias',
+      'Curva S, Valor Ganado (EVM) y control de margen',
+      'Liquidación automática de jornales y BPS (Ley 14.411)',
+    ],
   },
   {
     number: '03', id: 'oxida-custom-works',
-    name: 'Óxida Custom Works',
-    description: 'Fabricación especializada y soluciones completamente a medida.',
-    services: ['Ejecución de estructuras', 'Fabricación de parrilleros', 'Piezas y soluciones especiales'],
+    name: 'Estructuras & Sistemas Mixtos',
+    description: 'Ingeniería y fabricación de precisión en acero, hormigón, madera y vidrio con mínimo desperdicio.',
+    services: [
+      'Estructuras metálicas, galerías y entrepisos',
+      'Escaleras, pérgolas y cerramientos arquitectónicos',
+      'Despiece paramétrico y red de talleres homologados',
+    ],
   },
   {
     number: '04', id: 'oxida-collection',
@@ -49,9 +62,14 @@ const capabilities = [
   },
   {
     number: '05', id: 'oxida-care',
-    name: 'Óxida Care',
-    description: 'Mantenimiento, restauración y servicio de posventa.',
-    services: ['Mantenimiento de estructuras', 'Mantenimiento de parrilleros', 'Restauración y puesta a punto', 'Servicio de posventa'],
+    name: 'Portal de Obra & Posventa',
+    description: 'Trazabilidad total durante la ejecución y respaldo técnico una vez entregada la obra.',
+    services: [
+      'Expediente digital, planos y bitácora en vivo',
+      'Aprobación online de presupuestos y certificados',
+      'Mantenimiento preventivo y puesta a punto',
+      'Servicio técnico posventa',
+    ],
   },
 ]
 
@@ -75,18 +93,18 @@ export default function OxidaStudio() {
     <main className="oxida-site">
       <section className="oxida-hero">
         <div className="oxida-hero-media">
-          <img src={escaleraImg} alt="Escalera contemporánea de hierro y madera" />
+          <img src={casaImg} alt="Desarrollo constructivo tradicional con ingeniería y control Óxida Studio" />
           <span className="oxida-hero-count">01 / 06</span>
         </div>
         <div className="oxida-hero-copy">
           <OxidaWordmark className="oxida-hero-brand-lockup" showByline />
-          <p className="oxida-label">Hierro & Madera · Construcción · Planos & Costos</p>
-          <h1 style={{fontSize: 'clamp(2.5rem, 5vw, 4.5rem)'}}>Lo que imaginás,<br /><em>en hierro y madera.</em></h1>
+          <p className="oxida-label">Construcción Tradicional · IA · Inteligencia Constructiva</p>
+          <h1 style={{fontSize: 'clamp(2.5rem, 5vw, 4.5rem)'}}>Obra tradicional,<br /><em>potenciada con IA.</em></h1>
           <p className="oxida-hero-intro" style={{fontWeight: 500}}>
-            Tu idea. Una cotización a medida. Proyectos de construcción integrales de todo tipo: planos, anteproyectos, asesoramiento y ejecución.
+            Desarrollos, reformas integrales y estructuras ejecutadas con automatización de cómputos, cronogramas y control de costos para eliminar desvíos.
           </p>
           <div className="oxida-hero-actions">
-            <a href="#experiencia" className="oxida-hero-custom-link">Conocé la experiencia ↘</a>
+            <Link to="/contacto#formulario-contacto" className="oxida-hero-custom-link">Cotizar mi obra ↘</Link>
             {FEATURES.SHOW_ECOMMERCE_PRODUCTS ? (
               <a href="#tienda" className="oxida-arrow-link">Ver catálogo <span>↓</span></a>
             ) : (
@@ -97,23 +115,21 @@ export default function OxidaStudio() {
         <div className="oxida-scroll-note">DESLIZÁ PARA EXPLORAR</div>
       </section>
 
-      {/* Brochure Animado Interactivo */}
-      <OxidaBrochureSlider id="experiencia" />
-
       <section className="oxida-manifesto">
         <p className="oxida-section-number">[ 01 — ENFOQUE ]</p>
-        <h2>No fabricamos objetos.<br />Construimos <span>parte del lugar.</span></h2>
+        <h2>No improvisamos obras.<br />Construimos <span>con inteligencia.</span></h2>
         <p>
-          Cada proyecto parte de una necesidad real y termina en una pieza precisa.
-          Diseño honesto, materiales nobles y una red de fabricación coordinada por Oxida.
+          Unimos el oficio de la construcción tradicional con inteligencia artificial y software
+          propio de ingeniería para automatizar tareas críticas, reducir desperdicios y mantener
+          cada obra dentro de plazo y presupuesto.
         </p>
       </section>
 
-      <section className="oxida-capabilities" aria-labelledby="oxida-capabilities-title">
+      <section className="oxida-capabilities" id="capacidades" aria-labelledby="oxida-capabilities-title">
         <div className="oxida-capabilities-heading">
           <p className="oxida-section-number">[ 02 — CAPACIDADES ]</p>
-          <h2 id="oxida-capabilities-title">Una empresa.<br /><span>{FEATURES.SHOW_ECOMMERCE_PRODUCTS ? 'Cinco formas de hacer.' : 'Cuatro formas de hacer.'}</span></h2>
-          <p>Distintas escalas y necesidades, bajo una misma dirección de diseño, fabricación y ejecución.</p>
+          <h2 id="oxida-capabilities-title">Una startup.<br /><span>{FEATURES.SHOW_ECOMMERCE_PRODUCTS ? 'Cinco pilares integrados.' : 'Cuatro pilares integrados.'}</span></h2>
+          <p>Desde el relevamiento inicial y el costeo con IA hasta la ejecución física y el seguimiento en vivo.</p>
         </div>
         <div className="oxida-capabilities-list">
           {visibleCapabilities.map((capability) => (
@@ -186,15 +202,15 @@ export default function OxidaStudio() {
         <div className="oxida-section-heading oxida-process-heading">
           <div>
             <p className="oxida-section-number">[ {FEATURES.SHOW_ECOMMERCE_PRODUCTS ? '05' : '04'} — PROCESO ]</p>
-            <h2>De tu idea<br />a la <span>realidad.</span></h2>
+            <h2>De tu proyecto<br />a una <span>obra controlada.</span></h2>
           </div>
-          <p>Un método simple para que diseñar a medida deje de ser complicado.</p>
+          <p>Automatizamos lo repetitivo para que cada etapa sea clara, ágil y previsible en costos.</p>
         </div>
         <div className="oxida-process-list">
-          <article><span>01</span><h3>Contanos</h3><p>Compartí una foto, plano, croquis o simplemente la idea.</p></article>
-          <article><span>02</span><h3>Diseñamos</h3><p>Definimos medidas, materiales, terminaciones y una propuesta visual.</p></article>
-          <article><span>03</span><h3>Cotizamos</h3><p>Recibís un alcance claro, precio estimado y plazo de ejecución.</p></article>
-          <article><span>04</span><h3>Fabricamos</h3><p>Coordinamos producción, control de calidad e instalación.</p></article>
+          <article><span>01</span><h3>Relevamiento IA</h3><p>Subís planos, fotos, videos o requerimientos y estructuramos el alcance técnico al instante.</p></article>
+          <article><span>02</span><h3>Costeo óptimo</h3><p>Calculamos rubros, materiales, mano de obra y aportes reduciendo desperdicios y sobreprecios.</p></article>
+          <article><span>03</span><h3>Planificación OxI</h3><p>Armamos Gantt en cascada, hitos y control financiero EVM con seguimiento climático.</p></article>
+          <article><span>04</span><h3>Ejecución en obra</h3><p>Dirigimos y ejecutamos la obra mientras seguís avances, costos y aprobaciones desde el portal.</p></article>
         </div>
       </section>
 
