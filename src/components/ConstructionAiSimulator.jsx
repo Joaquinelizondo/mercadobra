@@ -8,12 +8,9 @@ import {
 } from '../utils/constructionSimulator'
 import './ConstructionAiSimulator.css'
 
-const AREA_PRESETS = [60, 120, 200, 320]
-
 export default function ConstructionAiSimulator() {
   const navigate = useNavigate()
   const [projectType, setProjectType] = useState('vivienda')
-  const [areaM2, setAreaM2] = useState(120)
   const [finishLevel, setFinishLevel] = useState('llave_en_mano')
   const [hasPlans, setHasPlans] = useState(false)
   const [includeLaborControl, setIncludeLaborControl] = useState(true)
@@ -23,12 +20,11 @@ export default function ConstructionAiSimulator() {
     () =>
       simulateConstructionProject({
         projectType,
-        areaM2,
         finishLevel,
         hasPlans,
         includeLaborControl,
       }),
-    [projectType, areaM2, finishLevel, hasPlans, includeLaborControl]
+    [projectType, finishLevel, hasPlans, includeLaborControl]
   )
 
   function handleSendToContact() {
@@ -47,12 +43,12 @@ export default function ConstructionAiSimulator() {
           <span className="oxi-sim-kicker">Demo Interactiva · Inteligencia Constructiva</span>
           <h2 id="oxi-sim-title">Simulá la planificación y el ahorro de tu obra.</h2>
           <p className="oxi-sim-subtitle">
-            Elegí tipología y superficie para ver en vivo una secuencia preliminar de Gantt OxI, la incidencia porcentual por rubro y el impacto estimado de automatizar procesos frente a una obra tradicional sin control.
+            Elegí una tipología y alcance para ver a modo de ejemplo cómo estructuramos el Gantt OxI, la distribución porcentual por rubro y las automatizaciones de obra frente a una gestión tradicional sin control.
           </p>
         </div>
         <div className="oxi-sim-header-badge">
-          <strong>Sin registro · En tiempo real</strong>
-          <span>Motor paramétrico OxI</span>
+          <strong>Datos a modo de ejemplo</strong>
+          <span>Demo interactiva OxI</span>
         </div>
       </div>
 
@@ -76,38 +72,7 @@ export default function ConstructionAiSimulator() {
           </div>
 
           <div className="oxi-sim-field">
-            <div className="oxi-sim-label-row">
-              <label htmlFor="oxi-sim-area-range" className="oxi-sim-label">
-                2. Superficie aproximada
-              </label>
-              <strong className="oxi-sim-area-value">{result.areaM2} m²</strong>
-            </div>
-            <input
-              id="oxi-sim-area-range"
-              type="range"
-              min="20"
-              max="500"
-              step="5"
-              value={areaM2}
-              onChange={(e) => setAreaM2(Number(e.target.value))}
-              className="oxi-sim-slider"
-            />
-            <div className="oxi-sim-presets">
-              {AREA_PRESETS.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  className={`oxi-sim-preset ${result.areaM2 === preset ? 'is-active' : ''}`}
-                  onClick={() => setAreaM2(preset)}
-                >
-                  {preset} m²
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="oxi-sim-field">
-            <label className="oxi-sim-label">3. Nivel de terminación y alcance</label>
+            <label className="oxi-sim-label">2. Nivel de terminación y alcance</label>
             <div className="oxi-sim-finish-list">
               {Object.values(SIMULATOR_FINISH_LEVELS).map((lvl) => (
                 <button
@@ -143,8 +108,12 @@ export default function ConstructionAiSimulator() {
           </div>
         </div>
 
-        {/* PANEL DERECHO: RESULTADOS INTERACTIVOS */}
+        {/* PANEL DERECHO: RESULTADOS INTERACTIVOS DE EJEMPLO */}
         <div className="oxi-sim-output">
+          <div className="oxi-sim-example-banner">
+            ℹ️ <strong>Vista demostrativa:</strong> todos los datos, porcentajes y plazos mostrados son únicamente a modo de ejemplo.
+          </div>
+
           <div className="oxi-sim-tabs" role="tablist" aria-label="Vista de la simulación">
             <button
               type="button"
@@ -166,17 +135,17 @@ export default function ConstructionAiSimulator() {
             </button>
           </div>
 
-          {/* KPIs principales (sin precios fijos por m²) */}
+          {/* KPIs ilustrativos */}
           <div className="oxi-sim-kpis">
             <div className="oxi-sim-kpi oxi-sim-kpi--savings">
               <span>Reducción de desvíos</span>
               <strong>
                 {result.savingsMinPercent}% – {result.savingsMaxPercent}%
               </strong>
-              <small>Ahorro proyectado vs. obra sin control</small>
+              <small>Referencia de ejemplo vs. obra sin control</small>
             </div>
             <div className="oxi-sim-kpi oxi-sim-kpi--highlight">
-              <span>Plazo proyectado OxI</span>
+              <span>Plazo de ejemplo OxI</span>
               <strong>{result.estimatedWeeks} semanas</strong>
               <small>Hasta {result.weeksSaved} sem. menos de fricción</small>
             </div>
@@ -190,8 +159,8 @@ export default function ConstructionAiSimulator() {
           {activeView === 'summary' ? (
             <div className="oxi-sim-panel">
               <div className="oxi-sim-panel-head">
-                <h3>Incidencia estimada por rubro</h3>
-                <span>Distribución porcentual del presupuesto</span>
+                <h3>Incidencia de ejemplo por rubro</h3>
+                <span>Distribución porcentual ilustrativa</span>
               </div>
               <div className="oxi-sim-rubros">
                 {result.phases.map((phase) => (
@@ -212,7 +181,7 @@ export default function ConstructionAiSimulator() {
           ) : (
             <div className="oxi-sim-panel">
               <div className="oxi-sim-panel-head">
-                <h3>Secuencia preliminar en cascada</h3>
+                <h3>Secuencia de ejemplo en cascada</h3>
                 <span>Semana 1 → Semana {result.estimatedWeeks}</span>
               </div>
               <div className="oxi-sim-gantt">
@@ -262,7 +231,7 @@ export default function ConstructionAiSimulator() {
           </div>
 
           <p className="oxi-sim-disclaimer">
-            * Simulación orientativa de planificación y eficiencia. El presupuesto formal en dólares se elabora tras relevar planos, ubicación y memoria constructiva.
+            * Todos los datos, porcentajes y plazos de esta demo son a modo de ejemplo ilustrativo. El presupuesto y el cronograma reales se elaboran tras relevar planos, ubicación y memoria constructiva.
           </p>
         </div>
       </div>

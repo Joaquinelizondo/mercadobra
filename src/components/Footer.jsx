@@ -124,8 +124,12 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p className="footer-bottom-payment-title">Medios de pago</p>
-        <PaymentLogosRow />
+        {FEATURES.SHOW_ECOMMERCE_PRODUCTS && (
+          <>
+            <p className="footer-bottom-payment-title">Medios de pago</p>
+            <PaymentLogosRow />
+          </>
+        )}
         <p>© {year} Óxida Studio by Mercadobra. Hecho para que tu obra avance.</p>
         <Link to="/admin/login" className="footer-admin-link" aria-label="Acceso administrativo">
           <svg viewBox="0 0 24 24" aria-hidden="true">

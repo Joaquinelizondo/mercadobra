@@ -1,8 +1,7 @@
 /**
- * Motor paramétrico orientativo para el Simulador de Inteligencia Constructiva (Home).
- * Calcula referencias de plazo, peso porcentual por rubros, rango estimado de reducción
- * de desvíos por control EVM/IA y secuencia preliminar de etapas para la demo pública,
- * sin comprometer valores fijos de US$/m².
+ * Motor demostrativo para el Simulador de Inteligencia Constructiva (Home).
+ * Genera ejemplos ilustrativos de planificación Gantt, incidencia porcentual por rubros
+ * y automatizaciones activas según tipología y alcance, sin exigir superficie ni fijar precios.
  */
 
 export const SIMULATOR_PROJECT_TYPES = {
@@ -11,7 +10,7 @@ export const SIMULATOR_PROJECT_TYPES = {
     label: 'Vivienda / Obra tradicional',
     shortLabel: 'Vivienda tradicional',
     contactSubject: 'Desarrollo / Obra nueva',
-    baseWeeksAt100M2: 24,
+    exampleWeeks: 24,
     phases: [
       { name: 'Replanteo, Fundaciones y Estructura', share: 0.28, durationShare: 0.26 },
       { name: 'Albañilería, Muros y Cerramientos', share: 0.24, durationShare: 0.24 },
@@ -25,7 +24,7 @@ export const SIMULATOR_PROJECT_TYPES = {
     label: 'Reforma integral llave en mano',
     shortLabel: 'Reforma integral',
     contactSubject: 'Reforma integral',
-    baseWeeksAt100M2: 12,
+    exampleWeeks: 12,
     phases: [
       { name: 'Demoliciones, Retiros y Replanteo', share: 0.14, durationShare: 0.16 },
       { name: 'Albañilería, Tabiquería y Niveles', share: 0.24, durationShare: 0.24 },
@@ -39,7 +38,7 @@ export const SIMULATOR_PROJECT_TYPES = {
     label: 'Local / Obra comercial',
     shortLabel: 'Obra comercial',
     contactSubject: 'Desarrollo / Obra nueva',
-    baseWeeksAt100M2: 14,
+    exampleWeeks: 14,
     phases: [
       { name: 'Obra Civil y Adecuación de Planta', share: 0.22, durationShare: 0.22 },
       { name: 'Frente, Fachada y Cerramientos', share: 0.24, durationShare: 0.22 },
@@ -53,7 +52,7 @@ export const SIMULATOR_PROJECT_TYPES = {
     label: 'Estructura metálica / Ampliación mixta',
     shortLabel: 'Estructura mixta',
     contactSubject: 'Estructura o sistema mixto',
-    baseWeeksAt100M2: 9,
+    exampleWeeks: 9,
     phases: [
       { name: 'Ingeniería, Relevamiento y Despiece IA', share: 0.12, durationShare: 0.15 },
       { name: 'Fundaciones, Dados y Anclajes', share: 0.18, durationShare: 0.20 },
@@ -82,38 +81,26 @@ export const SIMULATOR_FINISH_LEVELS = {
   },
 }
 
-export function clampAreaM2(value) {
-  const num = Number(value)
-  if (!Number.isFinite(num)) return 100
-  return Math.min(500, Math.max(20, Math.round(num)))
-}
-
 export function simulateConstructionProject({
   projectType = 'vivienda',
-  areaM2 = 110,
   finishLevel = 'llave_en_mano',
   hasPlans = false,
   includeLaborControl = true,
 } = {}) {
   const typeConfig = SIMULATOR_PROJECT_TYPES[projectType] || SIMULATOR_PROJECT_TYPES.vivienda
   const finishConfig = SIMULATOR_FINISH_LEVELS[finishLevel] || SIMULATOR_FINISH_LEVELS.llave_en_mano
-  const normalizedArea = clampAreaM2(areaM2)
 
-  // Rango orientativo de reducción de desvíos frente a obra tradicional sin control
   const savingsMinPercent = hasPlans ? 10 : 9
   const savingsMaxPercent = hasPlans ? 15 : 14
 
-  // Plazo estimado en semanas (escala sub-lineal con el área)
-  const areaTimeRatio = Math.pow(normalizedArea / 100, 0.58)
   const finishTimeFactor = finishConfig.id === 'premium' ? 1.12 : finishConfig.id === 'estandar' ? 0.94 : 1.0
   const plansDiscount = hasPlans ? 0.92 : 1.0
   const estimatedWeeks = Math.max(
     4,
-    Math.round(typeConfig.baseWeeksAt100M2 * areaTimeRatio * finishTimeFactor * plansDiscount)
+    Math.round(typeConfig.exampleWeeks * finishTimeFactor * plansDiscount)
   )
   const weeksSaved = Math.max(2, Math.round(estimatedWeeks * 0.22))
 
-  // Distribución de fases (incidencia porcentual + secuencia Gantt en cascada)
   let cursorWeek = 1
   const phases = typeConfig.phases.map((phase, idx) => {
     const isLast = idx === typeConfig.phases.length - 1
@@ -142,7 +129,7 @@ export function simulateConstructionProject({
     includeLaborControl
       ? 'Cálculo automatizado de jornales, cuadrillas y cargas sociales'
       : 'Control de subcontratos, adicionales y fondo de reparo',
-    'Portal de Obra en vivo con expediente digital y aprobaciones en 1 clic',
+    'Portal de avance de obra con expediente digital y aprobaciones en 1 clic',
   ]
 
   return {
@@ -151,7 +138,6 @@ export function simulateConstructionProject({
     contactSubject: typeConfig.contactSubject,
     finishLevel: finishConfig.id,
     finishLevelLabel: finishConfig.label,
-    areaM2: normalizedArea,
     hasPlans: Boolean(hasPlans),
     includeLaborControl: Boolean(includeLaborControl),
     savingsMinPercent,
@@ -165,14 +151,12 @@ export function simulateConstructionProject({
 
 export function buildSimulatorContactSummary(result) {
   return [
-    'Simulación desde Inteligencia Constructiva Óxida:',
+    'Consulta desde Demo de Inteligencia Constructiva Óxida:',
     `• Tipo de obra: ${result.projectTypeLabel}`,
-    `• Superficie aproximada: ${result.areaM2} m²`,
     `• Nivel de terminación: ${result.finishLevelLabel}`,
     `• Planos / anteproyecto: ${result.hasPlans ? 'Sí, ya cuento con planos' : 'A definir / en estudio'}`,
     `• Jornales y cargas sociales: ${result.includeLaborControl ? 'Incluidos en el análisis' : 'A evaluar'}`,
-    `• Plazo orientativo simulado: ${result.estimatedWeeks} semanas aprox.`,
     '',
-    'Quisiera recibir una evaluación técnica y presupuesto formal ajustado a esta obra.',
+    'Quisiera recibir una evaluación técnica y presupuesto formal ajustado a mi obra.',
   ].join('\n')
 }

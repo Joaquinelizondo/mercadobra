@@ -253,6 +253,20 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.oxi-sim-example-banner {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(234, 88, 12, 0.1);
+  border: 1px solid rgba(234, 88, 12, 0.3);
+  color: #fed7aa;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.oxi-sim-example-banner strong {
+  color: #ffffff;
+}
+
 .oxi-sim-tabs {
   display: flex;
   gap: 10px;

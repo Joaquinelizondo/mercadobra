@@ -282,7 +282,7 @@ export const PROJECT_LOCATIONS = [
     summary:
       'Hub principal de Óxida Studio en Uruguay, con proyectos ejecutados y obras actualmente en curso gestionadas con nuestra plataforma OxI.',
     operationMode: 'Obra tradicional, reformas integrales y estructuras',
-    trackingMode: 'Dirección técnica presencial + Portal de Obra en vivo',
+    trackingMode: 'Dirección técnica presencial + Portal de avance de obra',
     contactSubject: 'Desarrollo / Obra nueva',
     contactNote: 'Zona de obra: Montevideo, Uruguay.',
   },

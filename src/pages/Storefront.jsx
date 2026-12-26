@@ -37,7 +37,7 @@ const METHOD_COMPARISON = [
   {
     area: 'Seguimiento y aprobaciones',
     traditional: 'Planos, presupuestos y cambios dispersos en chats y correos.',
-    oxida: 'Portal de Obra en vivo con expediente digital, bitácora y aprobación en 1 clic.',
+    oxida: 'Portal de avance de obra con expediente digital, bitácora y aprobación en 1 clic.',
   },
 ]
 
@@ -66,7 +66,7 @@ const AUTOMATION_MODULES = [
   {
     num: '04',
     tag: 'Trazabilidad',
-    title: 'Portal de Obra en vivo y Copilot IA',
+    title: 'Portal de avance de obra y Copilot IA',
     description:
       'Comitentes, arquitectos y equipos de obra comparten un único expediente con presupuestos formales, entregas, comentarios y asistente IA sobre el estado del proyecto.',
   },
@@ -79,7 +79,7 @@ const EXECUTED_PROJECTS = [
     category: 'Obra Tradicional & Desarrollos',
     location: 'Montevideo y Costa',
     description:
-      'Ejecución de obra civil y ampliaciones llave en mano con cómputo previo optimizado, control de cuadrillas y trazabilidad presupuestaria en vivo.',
+      'Ejecución de obra civil y ampliaciones llave en mano con cómputo previo optimizado, control de cuadrillas y trazabilidad de avance y presupuesto.',
     image: casaImg,
     tag: 'Dirección Integral',
     aiBadge: '⚡ Gantt OxI + Control EVM',
@@ -93,7 +93,7 @@ const EXECUTED_PROJECTS = [
       'Renovación completa de viviendas y espacios existentes integrando albañilería, instalaciones y terminaciones sin desvíos de plazo ni presupuesto.',
     image: estanteriaImg,
     tag: 'Llave en Mano',
-    aiBadge: '⚡ Costeo IA + Portal en vivo',
+    aiBadge: '⚡ Costeo IA + Avance de obra',
   },
   {
     id: 'p3',
@@ -282,7 +282,7 @@ export default function Storefront() {
           <span className="store-modeler-badge">Plataforma OxI · by Mercadobra</span>
           <h2>Probá la tecnología que corre detrás de nuestras obras.</h2>
           <p>
-            Simulador 3D paramétrico, cronograma Gantt en cascada, Curva S (EVM), cálculo de jornales y seguimiento en vivo para comitentes, arquitectos y constructoras.
+            Simulador 3D paramétrico, cronograma Gantt en cascada, Curva S (EVM), cálculo de jornales y seguimiento de avance de obra para comitentes, arquitectos y constructoras.
           </p>
           <div className="store-modeler-actions">
             <Link to="/partner" className="store-button store-button--primary">

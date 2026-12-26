@@ -16,7 +16,7 @@ const projects = [
   { image: casaImg, type: 'Obra Tradicional', title: 'Viviendas, ampliaciones y desarrollos integrales', number: '01', wide: true },
   { image: escaleraImg, type: 'Ingeniería & Acero', title: 'Escaleras y sistemas estructurales a medida', number: '02' },
   { image: entradaImg, type: 'Obra Comercial', title: 'Fachadas, accesos y cerramientos técnicos', number: '03' },
-  { image: estanteriaImg, type: 'Reformas Integrales', title: 'Renovaciones llave en mano con control en vivo', number: '04' },
+  { image: estanteriaImg, type: 'Reformas Integrales', title: 'Renovaciones llave en mano con control de avance', number: '04' },
   { image: estanteImg, type: 'Interiorismo Técnico', title: 'Terminaciones precisas y cero improvisación', number: '05' },
   { image: camaImg, type: 'Fabricación Especial', title: 'Piezas y sistemas de precisión industrial', number: '06', wide: true },
 ]
@@ -65,7 +65,7 @@ const capabilities = [
     name: 'Portal de Obra & Posventa',
     description: 'Trazabilidad total durante la ejecución y respaldo técnico una vez entregada la obra.',
     services: [
-      'Expediente digital, planos y bitácora en vivo',
+      'Expediente digital, planos y bitácora de avance de obra',
       'Aprobación online de presupuestos y certificados',
       'Mantenimiento preventivo y puesta a punto',
       'Servicio técnico posventa',
@@ -129,7 +129,7 @@ export default function OxidaStudio() {
         <div className="oxida-capabilities-heading">
           <p className="oxida-section-number">[ 02 — CAPACIDADES ]</p>
           <h2 id="oxida-capabilities-title">Una startup.<br /><span>{FEATURES.SHOW_ECOMMERCE_PRODUCTS ? 'Cinco pilares integrados.' : 'Cuatro pilares integrados.'}</span></h2>
-          <p>Desde el relevamiento inicial y el costeo con IA hasta la ejecución física y el seguimiento en vivo.</p>
+          <p>Desde el relevamiento inicial y el costeo con IA hasta la ejecución física y el control de avance de obra.</p>
         </div>
         <div className="oxida-capabilities-list">
           {visibleCapabilities.map((capability) => (
