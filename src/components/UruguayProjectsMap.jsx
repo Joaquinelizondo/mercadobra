@@ -7,6 +7,7 @@ import {
   buildConoSurNeighborPaths,
   getUruguayCamera,
   getProjectedLocations,
+  getProjectedReferenceCities,
   projectLatLonToSvg,
 } from '../utils/projectLocations'
 import './UruguayProjectsMap.css'
@@ -17,6 +18,7 @@ export default function UruguayProjectsMap() {
   const neighbors = useMemo(() => buildConoSurNeighborPaths(), [])
   const uruguayCamera = useMemo(() => getUruguayCamera(), [])
   const locations = useMemo(() => getProjectedLocations(), [])
+  const referenceCities = useMemo(() => getProjectedReferenceCities(), [])
   const uruguayCenter = useMemo(() => projectLatLonToSvg(-32.8, -55.8), [])
 
   // Inicia en vista Cono Sur; al hacer clic en Uruguay o en una ciudad hace zoom a Uruguay
@@ -249,14 +251,14 @@ export default function UruguayProjectsMap() {
                   URUGUAY
                 </text>
                 <text x="40" y="-7" textAnchor="start" className="uy-pin-sublabel">
-                  Ver obras activas y ejecutadas ↗
+                  Ver plazas con obras ↗
                 </text>
               </g>
             </g>
 
-            {/* OVERLAY PANTALLA: VISTA ZOOM URUGUAY (MONTEVIDEO & PUNTA DEL ESTE) */}
+            {/* OVERLAY PANTALLA: VISTA ZOOM URUGUAY (MONTEVIDEO & PUNTA DEL ESTE + CIUDADES DE REFERENCIA) */}
             <g className={`uy-overlay-layer ${isUruguayZoom ? 'is-visible' : ''}`}>
-              <text x="320" y="232" textAnchor="middle" className="uy-map-watermark">
+              <text x="320" y="218" textAnchor="middle" className="uy-map-watermark">
                 URUGUAY
               </text>
               <text x="235" y="486" textAnchor="middle" className="uy-map-water-label">
@@ -265,6 +267,25 @@ export default function UruguayProjectsMap() {
               <text x="530" y="458" textAnchor="middle" className="uy-map-water-label">
                 OCÉANO ATLÁNTICO
               </text>
+
+              {/* Ciudades de referencia de Uruguay */}
+              {referenceCities.map((city) => (
+                <g
+                  key={city.id}
+                  className="uy-ref-city"
+                  transform={`translate(${city.uruguayPoint.x}, ${city.uruguayPoint.y})`}
+                >
+                  <circle r="2.6" className="uy-ref-city-dot" />
+                  <text
+                    x={city.dx}
+                    y={city.dy}
+                    textAnchor={city.anchor}
+                    className="uy-ref-city-label"
+                  >
+                    {city.name}
+                  </text>
+                </g>
+              ))}
 
               {/* Corredor animado Montevideo ↔ Punta del Este */}
               {corridorPath && (
@@ -343,14 +364,16 @@ export default function UruguayProjectsMap() {
             {isUruguayZoom ? (
               <>
                 <span className="uy-legend-item">
-                  <i className="uy-legend-dot is-active" /> Plazas con obras hechas y en curso: Montevideo &amp; Punta del Este
+                  <i className="uy-legend-dot is-active" /> Donde tuvimos y tenemos obras: Montevideo &amp; Punta del Este
                 </span>
-                <span className="uy-legend-item uy-legend-muted">Corredor Costa · 135 km</span>
+                <span className="uy-legend-item uy-legend-muted">
+                  <i className="uy-legend-dot uy-legend-dot--ref" /> Otras ciudades de Uruguay
+                </span>
               </>
             ) : (
               <>
                 <span className="uy-legend-item">
-                  <i className="uy-legend-dot is-active" /> Hacé clic sobre Uruguay para ver nuestras obras
+                  <i className="uy-legend-dot is-active" /> Hacé clic sobre Uruguay para ver dónde tuvimos y tenemos obras
                 </span>
                 <span className="uy-legend-item uy-legend-muted">Cono Sur · Plataforma multi-país</span>
               </>
@@ -406,7 +429,7 @@ export default function UruguayProjectsMap() {
                 className="uy-detail-cta"
                 onClick={() => setViewMode('uruguay')}
               >
-                Explorar obras en Uruguay <span>↗</span>
+                Ver plazas en Uruguay <span>↗</span>
               </button>
             </div>
           </article>

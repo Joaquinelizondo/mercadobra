@@ -304,6 +304,28 @@ export const PROJECT_LOCATIONS = [
   },
 ]
 
+export const URUGUAY_REFERENCE_CITIES = [
+  { id: 'rivera', name: 'Rivera', lat: -30.9053, lon: -55.5508, dx: 0, dy: -9, anchor: 'middle' },
+  { id: 'salto', name: 'Salto', lat: -31.3833, lon: -57.9667, dx: 8, dy: 3, anchor: 'start' },
+  { id: 'paysandu', name: 'Paysandú', lat: -32.3214, lon: -58.0756, dx: 8, dy: 3, anchor: 'start' },
+  { id: 'melo', name: 'Melo', lat: -32.3703, lon: -54.1675, dx: -8, dy: 3, anchor: 'end' },
+  { id: 'durazno', name: 'Durazno', lat: -33.3806, lon: -56.5236, dx: 0, dy: -9, anchor: 'middle' },
+  { id: 'colonia', name: 'Colonia', lat: -34.4626, lon: -57.8400, dx: -8, dy: -8, anchor: 'end' },
+  { id: 'rocha', name: 'Rocha', lat: -34.4833, lon: -54.3333, dx: 9, dy: 3, anchor: 'start' },
+]
+
+export function getProjectedReferenceCities() {
+  const uruguayCamera = getUruguayCamera()
+  return URUGUAY_REFERENCE_CITIES.map((city) => {
+    const worldPoint = projectLatLonToSvg(city.lat, city.lon)
+    return {
+      ...city,
+      point: worldPoint,
+      uruguayPoint: worldToScreen(worldPoint, uruguayCamera),
+    }
+  })
+}
+
 export function getProjectedLocations() {
   const uruguayCamera = getUruguayCamera()
   return PROJECT_LOCATIONS.map((loc) => {

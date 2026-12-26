@@ -7,6 +7,7 @@ import {
   buildConoSurNeighborPaths,
   getUruguayCamera,
   getProjectedLocations,
+  getProjectedReferenceCities,
 } from './projectLocations.js'
 
 test('projectLatLonToSvg proyecta Montevideo al oeste de Punta del Este dentro del lienzo del Cono Sur', () => {
@@ -45,5 +46,14 @@ test('getUruguayCamera y getProjectedLocations ubican Montevideo y Punta del Est
   locations.forEach((loc) => {
     assert.ok(loc.uruguayPoint.x > 0 && loc.uruguayPoint.x < MAP_VIEWBOX.width)
     assert.ok(loc.uruguayPoint.y > 0 && loc.uruguayPoint.y < MAP_VIEWBOX.height)
+  })
+})
+
+test('getProjectedReferenceCities proyecta ciudades de referencia de Uruguay dentro del lienzo', () => {
+  const cities = getProjectedReferenceCities()
+  assert.ok(cities.length >= 6)
+  cities.forEach((city) => {
+    assert.ok(city.uruguayPoint.x > 0 && city.uruguayPoint.x < MAP_VIEWBOX.width)
+    assert.ok(city.uruguayPoint.y > 0 && city.uruguayPoint.y < MAP_VIEWBOX.height)
   })
 })

@@ -224,6 +224,28 @@
   user-select: none;
 }
 
+.uy-ref-city {
+  pointer-events: none;
+  user-select: none;
+}
+
+.uy-ref-city-dot {
+  fill: rgba(148, 163, 184, 0.72);
+  stroke: rgba(11, 13, 18, 0.85);
+  stroke-width: 1;
+}
+
+.uy-ref-city-label {
+  fill: rgba(203, 213, 225, 0.7);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  paint-order: stroke;
+  stroke: rgba(11, 13, 18, 0.85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
 .uy-map-corridor-dash {
   animation: uyCorridorFlow 1.8s linear infinite;
 }
@@ -324,6 +346,12 @@
   border-radius: 50%;
   background: #ea580c;
   display: inline-block;
+}
+
+.uy-legend-dot--ref {
+  width: 6px;
+  height: 6px;
+  background: rgba(148, 163, 184, 0.75);
 }
 
 /* Panel derecho de detalle */
