@@ -223,10 +223,16 @@ export function buildOrganizationSchema() {
       'Construcción en hierro, madera y vidrio',
       'Estructuras metálicas',
       'Construcción en hierro y madera',
-      'Construcción tradicional',
+      'Cerramientos de vidrio y hierro',
+      'Escaleras metálicas y de madera',
+      'Pérgolas, galerías y techos livianos',
+      'Entrepisos metálicos y herrería estructural',
+      'Construcción tradicional y ampliaciones',
       'Reformas integrales llave en mano',
+      'Obras comerciales y fachadas',
+      'Dirección de obra y presupuestos de construcción',
       'Inteligencia constructiva e IA aplicada a la construcción',
-      'Control de costos EVM y Curva S',
+      'Control de costos EVM, Curva S y Gantt de obra',
     ],
   }
 }

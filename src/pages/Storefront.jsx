@@ -76,44 +76,44 @@ const AUTOMATION_MODULES = [
 const EXECUTED_PROJECTS = [
   {
     id: 'p1',
+    title: 'Estructuras metálicas, hierro, madera y vidrio',
+    category: 'Estructuras Metálicas & Mixtas',
+    location: 'Uruguay y Cono Sur',
+    description:
+      'Pórticos estructurales, escaleras metálicas, entrepisos, pérgolas, galerías y techos en hierro, madera y vidrio con despiece paramétrico para minimizar desperdicios.',
+    image: heroImage,
+    tag: 'Ingeniería & Montaje',
+    aiBadge: '⚡ Despiece paramétrico IA',
+  },
+  {
+    id: 'p2',
     title: 'Viviendas, ampliaciones y obra tradicional',
     category: 'Obra Tradicional & Desarrollos',
-    location: 'Montevideo y Costa',
+    location: 'Uruguay',
     description:
-      'Ejecución de obra civil y ampliaciones llave en mano con cómputo previo optimizado, control de cuadrillas y trazabilidad de avance y presupuesto.',
+      'Construcción de viviendas, ampliaciones y desarrollos llave en mano integrando albañilería, acero, madera y vidrio con dirección de obra y trazabilidad presupuestaria.',
     image: casaImg,
     tag: 'Dirección Integral',
     aiBadge: '⚡ Gantt OxI + Control EVM',
   },
   {
-    id: 'p2',
-    title: 'Reformas integrales llave en mano',
+    id: 'p3',
+    title: 'Reformas integrales y cerramientos en vidrio y hierro',
     category: 'Reformas & Interiorismo',
-    location: 'Montevideo',
+    location: 'Uruguay',
     description:
-      'Renovación completa de viviendas y espacios existentes integrando albañilería, instalaciones y terminaciones sin desvíos de plazo ni presupuesto.',
+      'Renovación completa de viviendas, oficinas y apartamentos con albañilería, instalaciones, divisiones vidriadas, herrería arquitectónica y terminaciones sin desvíos.',
     image: estanteriaImg,
     tag: 'Llave en Mano',
     aiBadge: '⚡ Costeo IA + Avance de obra',
   },
   {
-    id: 'p3',
-    title: 'Estructuras metálicas, escaleras y sistemas mixtos',
-    category: 'Ingeniería & Acero',
-    location: 'Montevideo y Este',
-    description:
-      'Pórticos estructurales, escaleras suspendidas, pérgolas y entrepisos en acero, hormigón y madera con despiece preciso para minimizar desperdicios.',
-    image: heroImage,
-    tag: 'Ingeniería & Montaje',
-    aiBadge: '⚡ Despiece paramétrico',
-  },
-  {
     id: 'p4',
-    title: 'Locales comerciales, fachadas y cerramientos',
-    category: 'Obra Comercial',
-    location: 'Uruguay',
+    title: 'Locales comerciales, fachadas, portones y barandas',
+    category: 'Obra Comercial & Herrería',
+    location: 'Uruguay y Cono Sur',
     description:
-      'Adecuaciones comerciales, frentes arquitectónicos y cerramientos técnicos ejecutados con cronograma en cascada para cumplir fechas de apertura.',
+      'Adecuaciones comerciales, frentes arquitectónicos, portones, barandas y cerramientos en hierro, vidrio y madera ejecutados con cronograma en cascada.',
     image: entradaImg,
     tag: 'Ejecución Acelerada',
     aiBadge: '⚡ Plazos reales + control de jornales',
@@ -234,10 +234,10 @@ export default function Storefront() {
       <section className="store-showcase" id="proyectos-destacados">
         <div className="store-heading">
           <div>
-            <span>Obras Tradicionales & Desarrollos Inteligentes</span>
-            <h2>Ejecución real.<br />Inteligencia en cada etapa.</h2>
+            <span>Construcción en Hierro, Madera y Vidrio · Estructuras Metálicas</span>
+            <h2>Construcción sólida.<br />Inteligencia en cada etapa.</h2>
             <p className="store-showcase-subtitle">
-              Desarrollamos viviendas, reformas integrales, estructuras mixtas y obras comerciales combinando oficio constructivo con automatización y control de costos.
+              Construimos estructuras metálicas, sistemas en hierro, madera y vidrio, viviendas, ampliaciones, reformas integrales y obras comerciales con automatización y control de costos.
             </p>
           </div>
           <div className="store-heading-action">

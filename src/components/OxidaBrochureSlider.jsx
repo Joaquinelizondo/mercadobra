@@ -17,32 +17,32 @@ const SLIDES = [
   {
     id: 'hero',
     bg: heroImg,
-    eyebrow: 'CONSTRUCCIÓN TRADICIONAL · IA · INTELIGENCIA CONSTRUCTIVA',
+    eyebrow: 'HIERRO, MADERA Y VIDRIO · ESTRUCTURAS METÁLICAS · OBRA + IA',
     title: (
       <>
-        Obra tradicional.<br />
+        Construcción real.<br />
         <span className="ox-accent">Inteligencia artificial.</span>
       </>
     ),
     description:
-      'Desarrollamos y ejecutamos obras automatizando cómputos, procesos y control de costos para construir más rápido y a menor costo.',
+      'Construcción en hierro, madera y vidrio, estructuras metálicas, reformas integrales y obra tradicional, potenciados con IA para automatizar cómputos y minimizar costos.',
     type: 'hero',
   },
   {
     id: 'pilares',
     bg: detailImg,
-    eyebrow: '01 / MODELO HÍBRIDO',
+    eyebrow: '01 / CONSTRUCCIÓN + TECNOLOGÍA',
     title: (
       <>
-        Tres pilares.<br />
+        Hierro, madera y vidrio.<br />
         <span className="ox-accent">Menor costo real.</span>
       </>
     ),
     description:
-      'Unimos la solidez de la construcción tradicional con software propio e IA para eliminar desperdicios, sobrecostos y tiempos muertos.',
+      'Unimos oficio en estructuras metálicas, hierro, madera, vidrio y obra tradicional con software propio e IA para eliminar desperdicios, sobrecostos y tiempos muertos.',
     type: 'materials',
     materials: [
-      { name: 'OBRA TRADICIONAL', image: matHierroImg, desc: 'Desarrollos, reformas y estructuras' },
+      { name: 'HIERRO, MADERA & VIDRIO', image: matHierroImg, desc: 'Estructuras metálicas y obra tradicional' },
       { name: 'IA & AUTOMATIZACIÓN', image: matMaderaImg, desc: 'Cómputo, despiece y planificación' },
       { name: 'CONTROL DE COSTOS', image: matVidrioImg, desc: 'EVM, jornales y avance de obra' },
     ],
@@ -50,7 +50,7 @@ const SLIDES = [
   {
     id: 'soluciones',
     bg: glassImg,
-    eyebrow: '02 / DESARROLLOS & SOLUCIONES',
+    eyebrow: '02 / CONSTRUCCIÓN & SOLUCIONES',
     title: (
       <>
         Construimos para <span className="ox-accent">cada escala.</span>
@@ -58,12 +58,12 @@ const SLIDES = [
     ),
     type: 'solutions',
     items: [
-      { num: '01', title: 'Desarrollos y viviendas tradicionales' },
-      { num: '02', title: 'Reformas integrales llave en mano' },
-      { num: '03', title: 'Estructuras metálicas y mixtas' },
-      { num: '04', title: 'Obras comerciales y corporativas' },
-      { num: '05', title: 'Cerramientos, fachadas y terminaciones' },
-      { num: '06', title: 'Gestión inteligente con OxI Pro' },
+      { num: '01', title: 'Estructuras metálicas, entrepisos y techos' },
+      { num: '02', title: 'Construcción en hierro, madera y vidrio' },
+      { num: '03', title: 'Viviendas, ampliaciones y obra tradicional' },
+      { num: '04', title: 'Reformas integrales y locales comerciales' },
+      { num: '05', title: 'Escaleras, pérgolas, galerías y cerramientos' },
+      { num: '06', title: 'Dirección y control de obra con OxI Pro' },
     ],
   },
   {

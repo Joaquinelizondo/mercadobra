@@ -23,35 +23,36 @@ const projects = [
 
 const capabilities = [
   {
-    number: '01', id: 'oxida-projects',
-    name: 'Desarrollos & Obra Tradicional',
-    description: 'Ejecución integral de viviendas, reformas y obras comerciales optimizando costos desde el cómputo inicial.',
+    number: '01', id: 'oxida-custom-works',
+    name: 'Construcción en Hierro, Madera y Vidrio · Estructuras Metálicas',
+    description: 'Nuestro núcleo constructivo: ingeniería, fabricación y montaje de estructuras metálicas y sistemas mixtos en acero, madera y vidrio.',
     services: [
-      'Construcción de obras tradicionales y ampliaciones',
-      'Reformas integrales llave en mano',
-      'Planos, anteproyectos y cómputos métricos optimizados',
-      'Dirección técnica y coordinación de cuadrillas',
+      'Estructuras metálicas, galerías, pérgolas y entrepisos metálicos',
+      'Escaleras de hierro y madera, barandas, portones y cerramientos vidriados',
+      'Techos livianos, fachadas arquitectónicas y herrería estructural a medida',
+      'Despiece paramétrico para reducir desperdicios de acero y madera',
     ],
   },
   {
-    number: '02', id: 'oxida-pro',
+    number: '02', id: 'oxida-projects',
+    name: 'Obra Tradicional, Viviendas y Reformas Integrales',
+    description: 'Ejecución llave en mano de viviendas, ampliaciones, reformas integrales y locales comerciales con dirección de obra.',
+    services: [
+      'Construcción de viviendas tradicionales y ampliaciones',
+      'Reformas integrales llave en mano y adecuaciones comerciales',
+      'Planos, anteproyectos, cálculo estructural y cómputos métricos',
+      'Dirección técnica de obra y coordinación integral de rubros',
+    ],
+  },
+  {
+    number: '03', id: 'oxida-pro',
     name: 'Inteligencia Constructiva & IA (OxI)',
-    description: 'Automatización de procesos de obra para desarrolladores, estudios, constructoras y comitentes.',
+    description: 'Automatización de procesos constructivos para desarrolladores, estudios de arquitectura, constructoras y comitentes.',
     services: [
-      'Cotización y despiece asistido por IA',
-      'Gantt dinámico en cascada con control de lluvias',
-      'Curva S, Valor Ganado (EVM) y control de margen',
-      'Cálculo automatizado de jornales y cargas sociales',
-    ],
-  },
-  {
-    number: '03', id: 'oxida-custom-works',
-    name: 'Estructuras & Sistemas Mixtos',
-    description: 'Ingeniería y fabricación de precisión en acero, hormigón, madera y vidrio con mínimo desperdicio.',
-    services: [
-      'Estructuras metálicas, galerías y entrepisos',
-      'Escaleras, pérgolas y cerramientos arquitectónicos',
-      'Despiece paramétrico y red de talleres homologados',
+      'Presupuestos y despieces asistidos por inteligencia artificial',
+      'Cronograma Gantt dinámico en cascada con control climático',
+      'Curva S, Valor Ganado (EVM) y control de costos al día de corte',
+      'Cálculo automatizado de jornales, cuadrillas y cargas sociales',
     ],
   },
   {
@@ -62,7 +63,7 @@ const capabilities = [
   },
   {
     number: '05', id: 'oxida-care',
-    name: 'Portal de Obra & Posventa',
+    name: 'Portal de Avance de Obra & Posventa',
     description: 'Trazabilidad total durante la ejecución y respaldo técnico una vez entregada la obra.',
     services: [
       'Expediente digital, planos y bitácora de avance de obra',
@@ -98,10 +99,10 @@ export default function OxidaStudio() {
         </div>
         <div className="oxida-hero-copy">
           <OxidaWordmark className="oxida-hero-brand-lockup" showByline />
-          <p className="oxida-label">Construcción Tradicional · IA · Inteligencia Constructiva</p>
-          <h1 style={{fontSize: 'clamp(2.5rem, 5vw, 4.5rem)'}}>Obra tradicional,<br /><em>potenciada con IA.</em></h1>
+          <p className="oxida-label">Hierro, Madera &amp; Vidrio · Estructuras Metálicas · Obra + IA</p>
+          <h1 style={{fontSize: 'clamp(2.5rem, 5vw, 4.5rem)'}}>Construcción en hierro,<br /><em>madera, vidrio y acero.</em></h1>
           <p className="oxida-hero-intro" style={{fontWeight: 500}}>
-            Desarrollos, reformas integrales y estructuras ejecutadas con automatización de cómputos, cronogramas y control de costos para eliminar desvíos.
+            Estructuras metálicas, obra tradicional, ampliaciones y reformas integrales llave en mano, potenciadas con inteligencia constructiva e IA para optimizar plazos y costos.
           </p>
           <div className="oxida-hero-actions">
             <Link to="/contacto#formulario-contacto" className="oxida-hero-custom-link">Cotizar mi obra ↘</Link>
