@@ -11,6 +11,7 @@ export const SITE_NAME = 'Óxida Studio by Mercadobra'
 export const OG_IMAGE_URL = `${SITE_URL}/og-cover.jpg`
 export const CONTACT_EMAIL = 'contacto@mercadobra.com'
 export const CONTACT_PHONE = '+59898046990'
+export const WHATSAPP_URL = 'https://wa.me/59898046990'
 export const INSTAGRAM_URL = 'https://www.instagram.com/oxidastudio/'
 
 export const HOME_FAQS = [
@@ -120,16 +121,16 @@ export const PUBLIC_ROUTES_SEO = {
     path: '/contacto',
     title: 'Cotizar Construcción o Estructura Metálica | Óxida Studio · Uruguay y Cono Sur',
     description:
-      'Solicitá evaluación técnica y cotización para construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional o reformas en todo Uruguay y el Cono Sur.',
+      'Solicitá evaluación técnica y cotización para construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional o reformas en Uruguay y Cono Sur. WhatsApp directo: +598 98 046 990.',
     keywords:
       'cotizar estructura metálica Uruguay, presupuesto construcción hierro y madera, cotizar obra tradicional Uruguay, presupuesto reforma Cono Sur, contacto Óxida Studio, Mercadobra',
     ogType: 'website',
     heading: 'Cotizá tu construcción o estructura metálica.',
-    lead: 'Escribinos para cotizar construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional, reformas integrales o implementar nuestra tecnología OxI en todo Uruguay y el Cono Sur.',
+    lead: 'Escribinos por formulario o WhatsApp directo (+598 98 046 990) para cotizar construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional o reformas en todo Uruguay y el Cono Sur.',
     highlights: [
       'Construcción en hierro, madera y vidrio, estructuras metálicas y obra tradicional',
       'Atención y cotización para proyectos en todo Uruguay y el Cono Sur',
-      'Email: contacto@mercadobra.com · WhatsApp: +598 98 046 990',
+      'WhatsApp directo: https://wa.me/59898046990 · Email: contacto@mercadobra.com',
     ],
   },
 }
@@ -195,7 +196,18 @@ export function buildOrganizationSchema() {
       'Especialistas en construcción en hierro, madera y vidrio, estructuras metálicas y obra tradicional, potenciados con IA e inteligencia constructiva para automatizar procesos y minimizar costos en Uruguay y el Cono Sur.',
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE,
-    sameAs: [INSTAGRAM_URL],
+    sameAs: [INSTAGRAM_URL, WHATSAPP_URL],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        telephone: CONTACT_PHONE,
+        email: CONTACT_EMAIL,
+        url: WHATSAPP_URL,
+        areaServed: ['UY', 'AR', 'CL'],
+        availableLanguage: ['es'],
+      },
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Montevideo',

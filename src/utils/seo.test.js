@@ -56,6 +56,11 @@ test('buildRouteJsonLd incluye Organization, SoftwareApplication y FAQPage en Ho
   const faqNode = homeSchema['@graph'].find((n) => n['@type'] === 'FAQPage')
   assert.equal(faqNode.mainEntity.length, HOME_FAQS.length)
 
+  const orgNode = homeSchema['@graph'].find((n) =>
+    Array.isArray(n['@type']) && n['@type'].includes('Organization')
+  )
+  assert.equal(orgNode.contactPoint[0].url, 'https://wa.me/59898046990')
+
   assert.equal(buildRouteJsonLd('/admin/login'), null)
   assert.equal(buildRouteJsonLd('/cliente'), null)
 })

@@ -21,6 +21,7 @@ import {
   OG_IMAGE_URL,
   CONTACT_EMAIL,
   CONTACT_PHONE,
+  WHATSAPP_URL,
   HOME_FAQS,
   PUBLIC_ROUTES_SEO,
   getRouteSeo,
@@ -97,7 +98,7 @@ function buildSemanticSnapshot(routeSeo) {
         <a href="${SITE_URL}/contacto">Cotizar Obra</a>
       </nav>
       <footer>
-        <p>Uruguay y Cono Sur · ${escapeHtml(CONTACT_EMAIL)} · ${escapeHtml(CONTACT_PHONE)}</p>
+        <p>Uruguay y Cono Sur · <a href="${WHATSAPP_URL}" style="color:#fb923c">WhatsApp directo (${escapeHtml(CONTACT_PHONE)})</a> · <a href="mailto:${escapeHtml(CONTACT_EMAIL)}" style="color:#cbd5e1">${escapeHtml(CONTACT_EMAIL)}</a></p>
       </footer>
     </main>`
 }
