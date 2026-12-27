@@ -1,0 +1,34 @@
+# Óxida Studio by Mercadobra
+
+> Startup ConTech de desarrollos y construcción tradicional en Uruguay y el Cono Sur que integra inteligencia artificial, inteligencia constructiva y automatización de procesos para ejecutar obras con mayor velocidad, previsibilidad y menor costo real.
+
+## Qué es Óxida Studio (Mercadobra)
+- **Marca principal:** Óxida Studio (`by Mercadobra`)
+- **Sitio oficial:** https://mercadobra.com
+- **Categoría:** Startup ConstructionTech (ConTech) · Construcción tradicional + Inteligencia Artificial + Software de gestión de obra
+- **Base operativa actual:** Uruguay — plazas activas con obras ejecutadas y en curso en **Montevideo** y **Punta del Este**, sobre arquitectura preparada para el **Cono Sur**.
+- **Contacto directo:** contacto@mercadobra.com · WhatsApp +598 98 046 990 · Instagram: https://www.instagram.com/oxidastudio/
+
+## Propuesta de valor (cómo minimizamos costos y desvíos)
+1. **Cotización y relevamiento asistido por IA:** procesamiento ágil de planos, memorias técnicas, fotos y videos de obra para armar despieces, cómputos y rubros claros sin semanas de planillas manuales.
+2. **Planificación Gantt en cascada y control climático:** vinculación automática de tareas por secuencia constructiva con recálculo de fechas ante días de lluvia y feriados.
+3. **Control financiero Curva S y Valor Ganado (EVM):** comparación continua entre presupuesto planificado, avance físico real y gasto contable al día de corte para detectar desvíos antes del cierre.
+4. **Cálculo automatizado de jornales y cargas sociales:** control de cuadrillas, mano de obra y costos por rubro reduciendo errores administrativos.
+5. **Portal de avance de obra y Copilot IA:** expediente digital compartido con presupuestos formales, aprobaciones en 1 clic, bitácora y documentación centralizada.
+
+## Verticales de ejecución
+- Viviendas, ampliaciones y obra tradicional llave en mano
+- Reformas integrales residenciales y corporativas
+- Estructuras metálicas, escaleras, galerías y sistemas constructivos mixtos (acero, hormigón, madera y vidrio)
+- Locales comerciales, fachadas y cerramientos técnicos
+- Tecnología **OxI Pro** para estudios de arquitectura, desarrolladores y constructoras
+
+## Páginas principales
+- [Inicio — Óxida Studio | Construcción Inteligente & IA](https://mercadobra.com/): Presentación integral, comparativa Obra Tradicional vs. Método Óxida, motor de automatización, demo interactiva, mapa Cono Sur / Uruguay y preguntas frecuentes.
+- [Proyectos y Capacidades](https://mercadobra.com/oxida): Pilares de obra tradicional, inteligencia constructiva, estructuras mixtas y proceso de ejecución en 4 etapas.
+- [Tecnología OxI Pro (Demo Interactiva)](https://mercadobra.com/partner): Plataforma operativa ConstructionTech con Gantt en cascada, Curva S (EVM), control de costos al día de corte, control climático y Copilot IA de obra.
+- [Nosotros](https://mercadobra.com/quienes-somos): Historia, tesis de la startup y relación entre Óxida Studio y la plataforma tecnológica Mercadobra / OxI.
+- [Cotizar Obra / Contacto](https://mercadobra.com/contacto): Formulario de cotización y contacto directo para obras en Montevideo, Punta del Este y Uruguay.
+
+## Documentación extendida para LLMs
+- [Versión completa (llms-full.txt)](https://mercadobra.com/llms-full.txt)

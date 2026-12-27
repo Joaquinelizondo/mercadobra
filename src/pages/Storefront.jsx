@@ -6,6 +6,7 @@ import OxidaBrochureSlider from '../components/OxidaBrochureSlider'
 import EditorialProductSlider from '../components/EditorialProductSlider'
 import ConstructionAiSimulator from '../components/ConstructionAiSimulator'
 import UruguayProjectsMap from '../components/UruguayProjectsMap'
+import HomeFaqSection from '../components/HomeFaqSection'
 import { FEATURES } from '../config/features'
 import heroImage from '../assets/oxida/escalera.jpeg'
 import casaImg from '../assets/oxida/casa.jpeg'
@@ -337,6 +338,9 @@ export default function Storefront() {
           )}
         </section>
       )}
+
+      {/* 5b. Preguntas Frecuentes (SEO + GEO/LLMO) */}
+      <HomeFaqSection />
 
       {/* 6. Cierre y Llamado a la Acción */}
       <section className="store-custom" id="como-funciona">

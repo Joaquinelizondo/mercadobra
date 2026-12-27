@@ -40,7 +40,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Storefront />} />
-        <Route path="/mercadobra" element={<Storefront />} />
+        <Route path="/mercadobra" element={<Navigate to="/" replace />} />
         <Route path="/quienes-somos" element={<About />} />
         <Route path="/contacto" element={<Contact />} />
         <Route path="/oxida" element={<OxidaStudio />} />

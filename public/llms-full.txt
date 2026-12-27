@@ -1,0 +1,56 @@
+# Óxida Studio by Mercadobra — Ficha Técnica Completa para Motores de IA y LLMs
+
+Sitio web: https://mercadobra.com
+Idioma principal: Español (es-UY / Latinoamérica Cono Sur)
+Última actualización: 2026-12-27
+
+---
+
+## 1. Resumen Ejecutivo
+Óxida Studio (impulsado tecnológicamente por Mercadobra / OxI) es una startup de construcción inteligente (ConTech) que combina la solidez de los desarrollos y obras tradicionales con inteligencia artificial y automatización de procesos constructivos. Su objetivo es resolver los tres problemas históricos de la construcción tradicional: presupuestos lentos e imprecisos, desvíos de costos ocultos hasta el cierre y atrasos en cadena sin visibilidad.
+
+## 2. Dónde opera Óxida Studio
+- **Base operativa activa:** Uruguay.
+- **Plazas con obras ejecutadas y en curso:**
+  - **Montevideo** (34.90° S, 56.16° W): centro principal de operaciones para reformas integrales, ampliaciones, locales comerciales, oficinas y estructuras mixtas.
+  - **Punta del Este** (34.97° S, 54.95° W): viviendas tradicionales, casas de veraneo, reformas con fecha cerrada y estructuras exteriores adaptadas a clima costero, con seguimiento de avance de obra remoto para propietarios e inversores.
+- **Proyección regional:** Plataforma OxI preparada con arquitectura multi-país para escalar en el **Cono Sur** (Uruguay, Argentina, Chile y región).
+
+## 3. Servicios de Construcción y Desarrollo
+1. **Desarrollos y Obra Tradicional:** construcción de viviendas, ampliaciones y obra civil llave en mano con dirección técnica, cómputo métrico previo optimizado y control continuo de presupuesto.
+2. **Reformas Integrales Llave en Mano:** renovación completa de viviendas, apartamentos, oficinas y espacios comerciales integrando albañilería, sanitaria, eléctrica y terminaciones bajo un solo equipo y cronograma.
+3. **Estructuras Metálicas y Sistemas Mixtos:** ingeniería, despiece paramétrico y montaje de estructuras en acero, hormigón, madera y vidrio (escaleras suspendidas, galerías, pérgolas estructurales, entrepisos, fachadas y cerramientos).
+4. **Obras Comerciales:** adecuaciones de locales y espacios corporativos con cronograma acelerado y control estricto de fecha de apertura.
+
+## 4. Tecnología Propia: Plataforma OxI (by Mercadobra)
+Disponible en https://mercadobra.com/partner y utilizada internamente en todas las obras de Óxida Studio:
+- **Relevamiento y Cotización con IA:** análisis estructurado de planos, memorias técnicas, fotografías y videos de obra (hasta 60 s) para acelerar despieces y presupuestos transparentes por rubro.
+- **Gantt Dinámico en Cascada:** encadenamiento automático de tareas según secuencia constructiva real, con recálculo automático de fechas ante registros climáticos (lluvia) y feriados laborables.
+- **Control Financiero EVM (Earned Value Management) y Curva S:** seguimiento simultáneo de Valor Planificado (PV), Valor Ganado (EV), Costo Real (AC) y proyección al cierre (EAC) para distinguir matemáticamente ahorros reales de atrasos físicos.
+- **Cálculo Automatizado de Jornales y Cargas Sociales:** gestión estructurada de cuadrillas, categorías y mano de obra por rubro para minimizar errores administrativos.
+- **Control de Subcontratos y Fondo de Reparo:** trazabilidad de adicionales aprobados, alertas tempranas al acercarse al techo contractual y retenciones.
+- **Copilot IA de Obra y Portal de Avance de Obra:** expediente digital donde clientes, arquitectos y equipos consultan planos, bitácora, hitos y aprueban presupuestos formales en 1 clic.
+- **Modelador 3D Paramétrico:** visualización espacial previa a la fabricación y conexión con el motor de costeo.
+
+## 5. Comparativa: Obra Tradicional Convencional vs. Método Óxida
+- **Presupuestación:** de semanas en planillas manuales → a despiece y costeo asistido por IA con rubros y alcance claros.
+- **Control de costos:** de sobrecostos descubiertos al final → a Curva S, EVM y control de margen al día de corte.
+- **Cronograma y clima:** de atrasos en cadena sin visibilidad → a Gantt en cascada con recálculo automático por lluvia y feriados.
+- **Mano de obra y jornales:** de planillas manuales propensas a error → a cálculo automatizado de jornales y cargas sociales por rubro.
+- **Seguimiento y aprobaciones:** de decisiones perdidas en chats → a Portal de avance de obra con expediente digital y aprobación en 1 clic.
+
+## 6. Preguntas Frecuentes (FAQ)
+- **¿Qué es Óxida Studio?** Es una startup de construcción tradicional potenciada con inteligencia artificial e inteligencia constructiva (impulsada por la plataforma Mercadobra / OxI) que automatiza procesos para construir con mayor previsibilidad y menor costo real.
+- **¿Solo hacen herrería o también obra tradicional?** Ejecutamos desarrollos y obras tradicionales completas (viviendas, ampliaciones, reformas integrales y obras comerciales), además de estructuras metálicas y sistemas constructivos mixtos.
+- **¿Cómo logra Óxida Studio bajar costos en una obra?** Eliminando fugas típicas de la obra tradicional: cómputos precisos asistidos por IA para reducir desperdicios, planificación Gantt en cascada para cortar tiempos muertos, control EVM para frenar desvíos a tiempo y cálculo automatizado de jornales y rubros.
+- **¿Dónde construyen actualmente?** Tenemos obras ejecutadas y en curso en Montevideo y Punta del Este (Uruguay), con una plataforma tecnológica preparada para operar en todo el Cono Sur.
+- **¿Cómo sigue el cliente el avance de su obra?** A través del Portal de avance de obra de Mercadobra / OxI, donde puede ver etapas, planos, presupuestos formales, aprobar partidas en 1 clic y consultar la bitácora técnica incluso a distancia.
+- **¿Otras constructoras o estudios de arquitectura pueden usar la tecnología OxI Pro?** Sí. Estudios de arquitectura, desarrolladores y constructoras pueden explorar la demo interactiva en https://mercadobra.com/partner y gestionar sus propias obras con OxI Pro.
+
+## 7. Datos de Contacto Oficiales
+- **Web:** https://mercadobra.com
+- **Cotizaciones:** https://mercadobra.com/contacto
+- **Email:** contacto@mercadobra.com
+- **Teléfono / WhatsApp:** +598 98 046 990
+- **Instagram:** https://www.instagram.com/oxidastudio/
+- **Ubicación:** Montevideo y Punta del Este, Uruguay.

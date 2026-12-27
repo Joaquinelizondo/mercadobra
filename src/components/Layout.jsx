@@ -9,6 +9,7 @@ import PwaInstallBanner from './PwaInstallBanner'
 import MobileBottomNav from './MobileBottomNav'
 import MobileMenuDrawer from './MobileMenuDrawer'
 import AdminHeaderNav from './AdminHeaderNav'
+import SeoManager from './SeoManager'
 import { FEATURES } from '../config/features'
 
 const AI_CHAT_ENABLED = import.meta.env.VITE_AI_CHAT_ENABLED === 'true'
@@ -38,6 +39,7 @@ export default function Layout() {
       className="page"
       style={isOxiPlatform ? { padding: 0, width: '100%', maxWidth: '100%', margin: 0, gap: 0, flex: 1, minHeight: '100vh' } : {}}
     >
+      <SeoManager />
       {!isOxiPlatform && <Topbar onOpenDrawer={() => setMobileDrawerOpen(true)} />}
       {isAdminPlatform && <AdminHeaderNav />}
       <Outlet />

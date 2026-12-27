@@ -1,0 +1,45 @@
+# Óxida Studio by Mercadobra — https://mercadobra.com
+# Habilitado para motores de búsqueda tradicionales y buscadores / agentes de IA.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cliente/
+Disallow: /proveedor/
+Disallow: /cotizacion/
+Disallow: /expediente/
+Disallow: /seguimiento/
+Disallow: /api/
+
+# Motores de búsqueda y crawlers de LLMs (explicitamente permitidos en rutas públicas)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://mercadobra.com/sitemap.xml

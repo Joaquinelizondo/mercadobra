@@ -11,7 +11,7 @@
     "db:bootstrap": "npm --prefix backend run db:bootstrap",
     "db:check": "npm --prefix backend run db:check",
     "preflight": "npm run db:check",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-seo.mjs",
     "lint": "eslint .",
     "test": "node --test src/modeler/*.test.js src/utils/*.test.js",
     "preview": "vite preview"
