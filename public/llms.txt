@@ -6,7 +6,7 @@
 - **Marca principal:** Óxida Studio (`by Mercadobra`)
 - **Sitio oficial:** https://mercadobra.com
 - **Categoría:** Startup ConstructionTech (ConTech) · Construcción tradicional + Inteligencia Artificial + Software de gestión de obra
-- **Base operativa actual:** Uruguay — plazas activas con obras ejecutadas y en curso en **Montevideo** y **Punta del Este**, sobre arquitectura preparada para el **Cono Sur**.
+- **Cobertura:** Todo **Uruguay** (con trayectoria inicial y obras ejecutadas/en curso en plazas como Montevideo y Punta del Este) y proyección hacia el **Cono Sur**.
 - **Contacto directo:** contacto@mercadobra.com · WhatsApp +598 98 046 990 · Instagram: https://www.instagram.com/oxidastudio/
 
 ## Propuesta de valor (cómo minimizamos costos y desvíos)
@@ -28,7 +28,7 @@
 - [Proyectos y Capacidades](https://mercadobra.com/oxida): Pilares de obra tradicional, inteligencia constructiva, estructuras mixtas y proceso de ejecución en 4 etapas.
 - [Tecnología OxI Pro (Demo Interactiva)](https://mercadobra.com/partner): Plataforma operativa ConstructionTech con Gantt en cascada, Curva S (EVM), control de costos al día de corte, control climático y Copilot IA de obra.
 - [Nosotros](https://mercadobra.com/quienes-somos): Historia, tesis de la startup y relación entre Óxida Studio y la plataforma tecnológica Mercadobra / OxI.
-- [Cotizar Obra / Contacto](https://mercadobra.com/contacto): Formulario de cotización y contacto directo para obras en Montevideo, Punta del Este y Uruguay.
+- [Cotizar Obra / Contacto](https://mercadobra.com/contacto): Formulario de cotización y contacto directo para obras en todo Uruguay y el Cono Sur.
 
 ## Documentación extendida para LLMs
 - [Versión completa (llms-full.txt)](https://mercadobra.com/llms-full.txt)

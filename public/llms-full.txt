@@ -43,7 +43,7 @@ Disponible en https://mercadobra.com/partner y utilizada internamente en todas l
 - **¿Qué es Óxida Studio?** Es una startup de construcción tradicional potenciada con inteligencia artificial e inteligencia constructiva (impulsada por la plataforma Mercadobra / OxI) que automatiza procesos para construir con mayor previsibilidad y menor costo real.
 - **¿Solo hacen herrería o también obra tradicional?** Ejecutamos desarrollos y obras tradicionales completas (viviendas, ampliaciones, reformas integrales y obras comerciales), además de estructuras metálicas y sistemas constructivos mixtos.
 - **¿Cómo logra Óxida Studio bajar costos en una obra?** Eliminando fugas típicas de la obra tradicional: cómputos precisos asistidos por IA para reducir desperdicios, planificación Gantt en cascada para cortar tiempos muertos, control EVM para frenar desvíos a tiempo y cálculo automatizado de jornales y rubros.
-- **¿Dónde construyen actualmente?** Tenemos obras ejecutadas y en curso en Montevideo y Punta del Este (Uruguay), con una plataforma tecnológica preparada para operar en todo el Cono Sur.
+- **¿Dónde construyen actualmente?** Operamos en todo Uruguay —con trayectoria y obras ejecutadas y en curso en plazas como Montevideo y Punta del Este— y con una plataforma tecnológica preparada para operar en todo el Cono Sur.
 - **¿Cómo sigue el cliente el avance de su obra?** A través del Portal de avance de obra de Mercadobra / OxI, donde puede ver etapas, planos, presupuestos formales, aprobar partidas en 1 clic y consultar la bitácora técnica incluso a distancia.
 - **¿Otras constructoras o estudios de arquitectura pueden usar la tecnología OxI Pro?** Sí. Estudios de arquitectura, desarrolladores y constructoras pueden explorar la demo interactiva en https://mercadobra.com/partner y gestionar sus propias obras con OxI Pro.
 
@@ -53,4 +53,4 @@ Disponible en https://mercadobra.com/partner y utilizada internamente en todas l
 - **Email:** contacto@mercadobra.com
 - **Teléfono / WhatsApp:** +598 98 046 990
 - **Instagram:** https://www.instagram.com/oxidastudio/
-- **Ubicación:** Montevideo y Punta del Este, Uruguay.
+- **Cobertura:** Todo Uruguay y proyección Cono Sur.

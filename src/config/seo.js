@@ -32,7 +32,7 @@ export const HOME_FAQS = [
   {
     question: '¿En qué lugares ya tuvieron y tienen obras?',
     answer:
-      'Nuestra base operativa actual está en Uruguay, con obras ejecutadas y en curso en Montevideo y Punta del Este. Además, la plataforma OxI está diseñada con arquitectura multi-país para escalar en el Cono Sur.',
+      'Operamos en todo Uruguay —con experiencia y obras ejecutadas y en curso en plazas como Montevideo y Punta del Este— y proyectamos nuestra operación y plataforma OxI hacia todo el Cono Sur.',
   },
   {
     question: '¿Cómo sigue el cliente el avance de su obra?',
@@ -49,21 +49,21 @@ export const HOME_FAQS = [
 export const PUBLIC_ROUTES_SEO = {
   '/': {
     path: '/',
-    title: 'Óxida Studio | Construcción Inteligente & IA en Uruguay · by Mercadobra',
+    title: 'Óxida Studio | Construcción Inteligente & IA · Uruguay y Cono Sur',
     description:
-      'Startup de desarrollos y construcción tradicional potenciada con IA e inteligencia constructiva. Automatizamos cómputos, Gantt y control de costos en Montevideo, Punta del Este y el Cono Sur.',
+      'Startup de desarrollos y construcción tradicional potenciada con IA e inteligencia constructiva. Automatizamos cómputos, Gantt y control de costos en todo Uruguay y el Cono Sur.',
     keywords:
-      'construcción tradicional con IA, constructora inteligente Uruguay, obras Montevideo, obras Punta del Este, reformas integrales llave en mano, inteligencia constructiva, control de obra EVM, Óxida Studio, Mercadobra',
+      'construcción tradicional con IA, constructora inteligente Uruguay, obras Uruguay, Cono Sur, reformas integrales llave en mano, inteligencia constructiva, control de obra EVM, Óxida Studio, Mercadobra',
     ogType: 'website',
     heading: 'Obra tradicional. Inteligencia artificial.',
-    lead: 'Desarrollamos y ejecutamos obras tradicionales, reformas integrales y estructuras automatizando cómputos, cronogramas Gantt, cálculo de jornales y control financiero EVM para minimizar costos y desvíos en Montevideo, Punta del Este y el Cono Sur.',
+    lead: 'Desarrollamos y ejecutamos obras tradicionales, reformas integrales y estructuras automatizando cómputos, cronogramas Gantt, cálculo de jornales y control financiero EVM para minimizar costos y desvíos en todo Uruguay y el Cono Sur.',
     highlights: [
       'Presupuestación y despiece asistido por IA con rubros claros',
       'Gantt dinámico en cascada con recálculo automático por lluvia y feriados',
       'Control financiero Curva S y Valor Ganado (EVM) al día de corte',
       'Cálculo automatizado de jornales, mano de obra y cargas sociales',
       'Portal de avance de obra con expediente digital y aprobación en 1 clic',
-      'Presencia activa con obras ejecutadas y en curso en Montevideo y Punta del Este (Uruguay)',
+      'Cobertura en todo Uruguay y proyección Cono Sur, con obras ejecutadas y en curso en plazas como Montevideo y Punta del Este',
     ],
   },
   '/oxida': {
@@ -112,22 +112,22 @@ export const PUBLIC_ROUTES_SEO = {
     lead: 'Óxida Studio es una startup de desarrollos tradicionales respaldada por la infraestructura tecnológica de Mercadobra / OxI, enfocada en ejecutar obras más ágiles, trazables y eficientes en costos.',
     highlights: [
       'Dirección técnica y ejecución física integrada con software propio OxI',
-      'Base operativa consolidada en Uruguay (Montevideo y Punta del Este) con visión Cono Sur',
+      'Cobertura en todo Uruguay y proyección regional en el Cono Sur',
       'Transparencia total en presupuestos, plazos y avance de obra para clientes e inversores',
     ],
   },
   '/contacto': {
     path: '/contacto',
-    title: 'Cotizar Obra o Desarrollo | Óxida Studio · Montevideo y Punta del Este',
+    title: 'Cotizar Obra o Desarrollo | Óxida Studio · Uruguay y Cono Sur',
     description:
-      'Solicitá una evaluación técnica y cotización para tu obra tradicional, reforma integral, estructura mixta o implementación de OxI Pro en Montevideo, Punta del Este y Uruguay.',
+      'Solicitá una evaluación técnica y cotización para tu obra tradicional, reforma integral, estructura mixta o implementación de OxI Pro en todo Uruguay y el Cono Sur.',
     keywords:
-      'cotizar obra Uruguay, presupuesto reforma Montevideo, presupuesto construcción Punta del Este, contacto Óxida Studio, Mercadobra',
+      'cotizar obra Uruguay, presupuesto reforma Uruguay, presupuesto construcción Cono Sur, contacto Óxida Studio, Mercadobra',
     ogType: 'website',
     heading: 'Contanos tu obra o desarrollo.',
-    lead: 'Escribinos para cotizar obras tradicionales, reformas integrales, estructuras mixtas o implementar nuestra tecnología OxI de automatización y control de costos.',
+    lead: 'Escribinos para cotizar obras tradicionales, reformas integrales, estructuras mixtas o implementar nuestra tecnología OxI de automatización y control de costos en todo Uruguay y el Cono Sur.',
     highlights: [
-      'Atención directa para obras en Montevideo, Punta del Este y todo Uruguay',
+      'Atención y cotización para proyectos en todo Uruguay y el Cono Sur',
       'Email: contacto@mercadobra.com · WhatsApp: +598 98 046 990',
       'Evaluación técnica inicial sin compromiso',
     ],
@@ -284,7 +284,7 @@ export function buildRouteJsonLd(pathname = '/') {
       name: 'Desarrollos Tradicionales e Inteligencia Constructiva',
       serviceType: 'Construcción tradicional, reformas integrales y estructuras mixtas con IA',
       provider: { '@id': `${SITE_URL}/#organization` },
-      areaServed: ['Montevideo', 'Punta del Este', 'Uruguay'],
+      areaServed: ['Uruguay', 'Cono Sur'],
     })
   }
 

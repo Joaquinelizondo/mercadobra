@@ -97,7 +97,7 @@ function buildSemanticSnapshot(routeSeo) {
         <a href="${SITE_URL}/contacto">Cotizar Obra</a>
       </nav>
       <footer>
-        <p>Montevideo y Punta del Este, Uruguay · Cono Sur · ${escapeHtml(CONTACT_EMAIL)} · ${escapeHtml(CONTACT_PHONE)}</p>
+        <p>Uruguay y Cono Sur · ${escapeHtml(CONTACT_EMAIL)} · ${escapeHtml(CONTACT_PHONE)}</p>
       </footer>
     </main>`
 }
