@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { INITIAL_PRODUCTS, CARD_COLORS } from '../data/products'
 import { createProduct, getProducts, removeProduct, updateProduct } from '../lib/api'
+import { FEATURES } from '../config/features'
 
 const ProductContext = createContext(null)
 const FALLBACK_OUT_OF_STOCK_IDS = new Set([3, 8, 11])
@@ -39,12 +41,20 @@ function normalizeProduct(product) {
 }
 
 export function ProductProvider({ children }) {
+  const { pathname } = useLocation()
+  const hasFetchedRef = useRef(false)
   const [productList, setProductList] = useState(INITIAL_PRODUCTS.map(normalizeProduct))
-  const [loadingProducts, setLoadingProducts] = useState(true)
+  const [loadingProducts, setLoadingProducts] = useState(false)
   const [productError, setProductError] = useState('')
   const [usingFallback, setUsingFallback] = useState(true)
 
+  const shouldAutoLoadProducts =
+    FEATURES.SHOW_ECOMMERCE_PRODUCTS ||
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/proveedor')
+
   async function refreshProducts() {
+    hasFetchedRef.current = true
     setLoadingProducts(true)
     setProductError('')
     try {
@@ -71,8 +81,9 @@ export function ProductProvider({ children }) {
   }
 
   useEffect(() => {
+    if (!shouldAutoLoadProducts || hasFetchedRef.current) return
     refreshProducts()
-  }, [])
+  }, [shouldAutoLoadProducts])
 
   async function addProduct(formData, supplierUser, token = '') {
     const rawProviderId = supplierUser?.providerId ?? formData.providerId

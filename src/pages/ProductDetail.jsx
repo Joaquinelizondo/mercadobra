@@ -63,8 +63,7 @@ export default function ProductDetail() {
 
   useEffect(() => {
     if (!product) return
-    document.title = `${product.name} | Mercadobra`
-    return () => { document.title = 'Mercadobra' }
+    document.title = `${product.name} | Óxida Studio · Mercadobra`
   }, [product])
 
   function handlePrimaryAction() {

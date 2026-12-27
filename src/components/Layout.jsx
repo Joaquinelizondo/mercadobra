@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Topbar from './Topbar'
 import Footer from './Footer'
-import Cart from './Cart'
-import ChatWidget from './ChatWidget'
 import WhatsAppButton from './WhatsAppButton'
 import PwaInstallBanner from './PwaInstallBanner'
 import MobileBottomNav from './MobileBottomNav'
 import MobileMenuDrawer from './MobileMenuDrawer'
-import AdminHeaderNav from './AdminHeaderNav'
 import SeoManager from './SeoManager'
 import { FEATURES } from '../config/features'
+
+const Cart = lazy(() => import('./Cart'))
+const ChatWidget = lazy(() => import('./ChatWidget'))
+const AdminHeaderNav = lazy(() => import('./AdminHeaderNav'))
 
 const AI_CHAT_ENABLED = import.meta.env.VITE_AI_CHAT_ENABLED === 'true'
 
@@ -41,14 +42,26 @@ export default function Layout() {
     >
       <SeoManager />
       {!isOxiPlatform && <Topbar onOpenDrawer={() => setMobileDrawerOpen(true)} />}
-      {isAdminPlatform && <AdminHeaderNav />}
+      {isAdminPlatform && (
+        <Suspense fallback={null}>
+          <AdminHeaderNav />
+        </Suspense>
+      )}
       <Outlet />
       {!isOxiPlatform && (
         <>
           <PwaInstallBanner />
           <Footer />
-          {FEATURES.SHOW_ECOMMERCE_PRODUCTS && <Cart />}
-          {AI_CHAT_ENABLED && <ChatWidget />}
+          {FEATURES.SHOW_ECOMMERCE_PRODUCTS && (
+            <Suspense fallback={null}>
+              <Cart />
+            </Suspense>
+          )}
+          {AI_CHAT_ENABLED && (
+            <Suspense fallback={null}>
+              <ChatWidget />
+            </Suspense>
+          )}
           <WhatsAppButton />
           <MobileBottomNav onOpenDrawer={() => setMobileDrawerOpen(true)} />
           <MobileMenuDrawer
