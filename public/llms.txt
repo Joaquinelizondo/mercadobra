@@ -1,11 +1,11 @@
 # Óxida Studio by Mercadobra
 
-> Startup ConTech de desarrollos y construcción tradicional en Uruguay y el Cono Sur que integra inteligencia artificial, inteligencia constructiva y automatización de procesos para ejecutar obras con mayor velocidad, previsibilidad y menor costo real.
+> Especialistas en construcción en hierro, madera y vidrio, estructuras metálicas y obra tradicional en Uruguay y el Cono Sur, potenciados con IA e inteligencia constructiva para automatizar procesos y minimizar costos.
 
 ## Qué es Óxida Studio (Mercadobra)
 - **Marca principal:** Óxida Studio (`by Mercadobra`)
 - **Sitio oficial:** https://mercadobra.com
-- **Categoría:** Startup ConstructionTech (ConTech) · Construcción tradicional + Inteligencia Artificial + Software de gestión de obra
+- **Core del negocio:** Construcción en hierro, madera y vidrio · Estructuras metálicas · Obra tradicional y reformas integrales, con inteligencia constructiva e IA aplicada a la gestión de obra.
 - **Cobertura:** Todo **Uruguay** (con trayectoria inicial y obras ejecutadas/en curso en plazas como Montevideo y Punta del Este) y proyección hacia el **Cono Sur**.
 - **Contacto directo:** contacto@mercadobra.com · WhatsApp +598 98 046 990 · Instagram: https://www.instagram.com/oxidastudio/
 
@@ -16,12 +16,11 @@
 4. **Cálculo automatizado de jornales y cargas sociales:** control de cuadrillas, mano de obra y costos por rubro reduciendo errores administrativos.
 5. **Portal de avance de obra y Copilot IA:** expediente digital compartido con presupuestos formales, aprobaciones en 1 clic, bitácora y documentación centralizada.
 
-## Verticales de ejecución
-- Viviendas, ampliaciones y obra tradicional llave en mano
-- Reformas integrales residenciales y corporativas
-- Estructuras metálicas, escaleras, galerías y sistemas constructivos mixtos (acero, hormigón, madera y vidrio)
-- Locales comerciales, fachadas y cerramientos técnicos
-- Tecnología **OxI Pro** para estudios de arquitectura, desarrolladores y constructoras
+## Verticales de construcción y ejecución (Core)
+- **Construcción en hierro, madera y vidrio:** viviendas, ampliaciones, galerías, escaleras, pérgolas, fachadas y cerramientos arquitectónicos
+- **Estructuras metálicas y sistemas mixtos:** acero, hormigón, madera y vidrio con ingeniería y despiece de precisión
+- **Obra tradicional y reformas integrales llave en mano:** proyectos residenciales, comerciales y corporativos
+- **Tecnología OxI Pro:** plataforma con IA, Gantt en cascada y control EVM para estudios de arquitectura, desarrolladores y constructoras
 
 ## Páginas principales
 - [Inicio — Óxida Studio | Construcción Inteligente & IA](https://mercadobra.com/): Presentación integral, comparativa Obra Tradicional vs. Método Óxida, motor de automatización, demo interactiva, mapa Cono Sur / Uruguay y preguntas frecuentes.

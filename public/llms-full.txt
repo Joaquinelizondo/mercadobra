@@ -7,7 +7,7 @@ Idioma principal: Español (es-UY / Latinoamérica Cono Sur)
 ---
 
 ## 1. Resumen Ejecutivo
-Óxida Studio (impulsado tecnológicamente por Mercadobra / OxI) es una startup de construcción inteligente (ConTech) que combina la solidez de los desarrollos y obras tradicionales con inteligencia artificial y automatización de procesos constructivos. Su objetivo es resolver los tres problemas históricos de la construcción tradicional: presupuestos lentos e imprecisos, desvíos de costos ocultos hasta el cierre y atrasos en cadena sin visibilidad.
+Óxida Studio (impulsado tecnológicamente por Mercadobra / OxI) tiene como núcleo de negocio la **construcción en hierro, madera y vidrio, estructuras metálicas, sistemas mixtos y obra tradicional**, potenciados con inteligencia artificial e inteligencia constructiva. Combinamos oficio y dirección técnica en obra con software propio que automatiza cómputos, cronogramas y control financiero para construir mejor, más rápido y a menor costo real.
 
 ## 2. Dónde opera Óxida Studio
 - **Base operativa activa:** Uruguay.
@@ -16,11 +16,11 @@ Idioma principal: Español (es-UY / Latinoamérica Cono Sur)
   - **Punta del Este** (34.97° S, 54.95° W): viviendas tradicionales, casas de veraneo, reformas con fecha cerrada y estructuras exteriores adaptadas a clima costero, con seguimiento de avance de obra remoto para propietarios e inversores.
 - **Proyección regional:** Plataforma OxI preparada con arquitectura multi-país para escalar en el **Cono Sur** (Uruguay, Argentina, Chile y región).
 
-## 3. Servicios de Construcción y Desarrollo
-1. **Desarrollos y Obra Tradicional:** construcción de viviendas, ampliaciones y obra civil llave en mano con dirección técnica, cómputo métrico previo optimizado y control continuo de presupuesto.
-2. **Reformas Integrales Llave en Mano:** renovación completa de viviendas, apartamentos, oficinas y espacios comerciales integrando albañilería, sanitaria, eléctrica y terminaciones bajo un solo equipo y cronograma.
-3. **Estructuras Metálicas y Sistemas Mixtos:** ingeniería, despiece paramétrico y montaje de estructuras en acero, hormigón, madera y vidrio (escaleras suspendidas, galerías, pérgolas estructurales, entrepisos, fachadas y cerramientos).
-4. **Obras Comerciales:** adecuaciones de locales y espacios corporativos con cronograma acelerado y control estricto de fecha de apertura.
+## 3. Servicios de Construcción y Desarrollo (Core del Negocio)
+1. **Construcción en Hierro, Madera y Vidrio:** ejecución integral de viviendas, ampliaciones, galerías, pérgolas, escaleras, fachadas, cerramientos vidriados y espacios arquitectónicos combinando acero, madera y vidrio.
+2. **Estructuras Metálicas y Sistemas Mixtos:** ingeniería, despiece paramétrico, fabricación y montaje de estructuras metálicas, entrepisos y pórticos combinados con hormigón, madera y vidrio con mínimo desperdicio.
+3. **Obra Tradicional y Reformas Integrales Llave en Mano:** construcción tradicional, renovación completa de viviendas, apartamentos, oficinas y locales comerciales bajo un solo equipo y cronograma controlado.
+4. **Obras Comerciales y Desarrollos:** adecuaciones de locales y desarrollos con cronograma acelerado y control estricto de plazos y presupuesto.
 
 ## 4. Tecnología Propia: Plataforma OxI (by Mercadobra)
 Disponible en https://mercadobra.com/partner y utilizada internamente en todas las obras de Óxida Studio:

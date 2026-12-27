@@ -17,12 +17,12 @@ export const HOME_FAQS = [
   {
     question: '¿Qué es Óxida Studio y en qué se diferencia de una constructora tradicional?',
     answer:
-      'Óxida Studio (impulsado por Mercadobra / OxI) es una startup de construcción inteligente que combina ejecución de obra tradicional con inteligencia artificial y automatización de procesos. En lugar de gestionar presupuestos en planillas aisladas y descubrir sobrecostos al cierre, integramos cómputo asistido por IA, Gantt en cascada, control financiero EVM y un Portal de avance de obra para construir con mayor previsibilidad y menor costo real.',
+      'Óxida Studio (impulsado por Mercadobra / OxI) se especializa en construcción en hierro, madera y vidrio, estructuras metálicas y obra tradicional, potenciados con inteligencia artificial y automatización de procesos. En lugar de gestionar presupuestos en planillas aisladas y descubrir sobrecostos al cierre, integramos cómputo asistido por IA, Gantt en cascada, control financiero EVM y un Portal de avance de obra para construir con mayor previsibilidad y menor costo real.',
   },
   {
     question: '¿Qué tipos de obras y desarrollos ejecutan?',
     answer:
-      'Ejecutamos viviendas, ampliaciones y obra tradicional llave en mano, reformas integrales residenciales y corporativas, locales comerciales, y estructuras metálicas o sistemas mixtos en acero, hormigón, madera y vidrio.',
+      'Nuestro núcleo constructivo es la construcción en hierro, madera y vidrio, estructuras metálicas, sistemas mixtos y obra tradicional: viviendas, ampliaciones, galerías, escaleras, cerramientos, reformas integrales llave en mano y locales comerciales.',
   },
   {
     question: '¿Cómo logran minimizar costos y evitar desvíos de presupuesto?',
@@ -49,87 +49,87 @@ export const HOME_FAQS = [
 export const PUBLIC_ROUTES_SEO = {
   '/': {
     path: '/',
-    title: 'Óxida Studio | Construcción Inteligente & IA · Uruguay y Cono Sur',
+    title: 'Óxida Studio | Construcción en Hierro, Madera y Vidrio + IA · Uruguay',
     description:
-      'Startup de desarrollos y construcción tradicional potenciada con IA e inteligencia constructiva. Automatizamos cómputos, Gantt y control de costos en todo Uruguay y el Cono Sur.',
+      'Construcción tradicional, estructuras metálicas y desarrollos en hierro, madera y vidrio potenciados con IA e inteligencia constructiva para automatizar procesos y minimizar costos en Uruguay y el Cono Sur.',
     keywords:
-      'construcción tradicional con IA, constructora inteligente Uruguay, obras Uruguay, Cono Sur, reformas integrales llave en mano, inteligencia constructiva, control de obra EVM, Óxida Studio, Mercadobra',
+      'construcción en hierro madera y vidrio, estructuras metálicas Uruguay, construcción hierro y madera, obra tradicional con IA, constructora inteligente Uruguay, reformas integrales llave en mano, inteligencia constructiva, Óxida Studio, Mercadobra',
     ogType: 'website',
-    heading: 'Obra tradicional. Inteligencia artificial.',
-    lead: 'Desarrollamos y ejecutamos obras tradicionales, reformas integrales y estructuras automatizando cómputos, cronogramas Gantt, cálculo de jornales y control financiero EVM para minimizar costos y desvíos en todo Uruguay y el Cono Sur.',
+    heading: 'Construcción en hierro, madera y vidrio. Potenciada con IA.',
+    lead: 'Ejecutamos obras tradicionales, estructuras metálicas y desarrollos en hierro, madera y vidrio combinando oficio constructivo con IA, automatización de cómputos, Gantt y control financiero EVM para minimizar costos en Uruguay y el Cono Sur.',
     highlights: [
+      'Construcción en hierro, madera y vidrio, estructuras metálicas y sistemas mixtos',
+      'Obra tradicional, viviendas, ampliaciones, reformas integrales y locales comerciales',
       'Presupuestación y despiece asistido por IA con rubros claros',
       'Gantt dinámico en cascada con recálculo automático por lluvia y feriados',
-      'Control financiero Curva S y Valor Ganado (EVM) al día de corte',
-      'Cálculo automatizado de jornales, mano de obra y cargas sociales',
-      'Portal de avance de obra con expediente digital y aprobación en 1 clic',
+      'Control financiero Curva S (EVM) y cálculo automatizado de jornales y cargas sociales',
       'Cobertura en todo Uruguay y proyección Cono Sur, con obras ejecutadas y en curso en plazas como Montevideo y Punta del Este',
     ],
   },
   '/oxida': {
     path: '/oxida',
-    title: 'Proyectos, Obras Tradicionales y Capacidades | Óxida Studio',
+    title: 'Construcción, Estructuras Metálicas, Hierro, Madera y Vidrio | Óxida Studio',
     description:
-      'Conocé nuestras capacidades en desarrollos tradicionales, reformas integrales llave en mano, estructuras mixtas, inteligencia constructiva con IA y control de obra.',
+      'Obra tradicional, estructuras metálicas, sistemas mixtos en hierro, madera y vidrio y reformas integrales ejecutadas con inteligencia constructiva y control de costos.',
     keywords:
-      'proyectos de construcción Uruguay, reformas integrales Montevideo, viviendas tradicionales Punta del Este, estructuras metálicas y mixtas, dirección técnica de obra',
+      'estructuras metálicas Uruguay, construcción hierro y madera, construcción en vidrio madera y hierro, obra tradicional, reformas integrales, dirección técnica de obra',
     ogType: 'website',
-    heading: 'Obra tradicional, potenciada con IA.',
-    lead: 'Cuatro pilares integrados: Desarrollos & Obra Tradicional, Inteligencia Constructiva & IA (OxI), Estructuras & Sistemas Mixtos, y Portal de Avance de Obra & Posventa.',
+    heading: 'Construcción en hierro, madera, vidrio y estructuras metálicas.',
+    lead: 'Cuatro pilares integrados: Desarrollos & Obra Tradicional, Estructuras Metálicas en Hierro, Madera y Vidrio, Inteligencia Constructiva & IA (OxI), y Portal de Avance de Obra & Posventa.',
     highlights: [
+      'Estructuras metálicas, sistemas mixtos y desarrollos en hierro, madera y vidrio',
       'Construcción de viviendas, ampliaciones y obra tradicional llave en mano',
       'Reformas integrales residenciales y adecuaciones comerciales',
-      'Estructuras metálicas, escaleras, galerías y sistemas mixtos de precisión',
       'Proceso automatizado en 4 etapas: Relevamiento IA, Costeo óptimo, Planificación OxI y Ejecución controlada',
     ],
   },
   '/partner': {
     path: '/partner',
-    title: 'Tecnología OxI Pro | Software de Control de Obra, Gantt, EVM e IA',
+    title: 'Tecnología OxI Pro | Control de Obra, Gantt, EVM e IA para Construcción',
     description:
-      'Plataforma ConstructionTech para constructoras, arquitectos y desarrolladores: Gantt en cascada, Curva S (EVM), control climático, cálculo de jornales y Copilot IA de obra.',
+      'Plataforma ConstructionTech para obras tradicionales y estructuras metálicas: cronograma Gantt en cascada, Curva S (EVM), control climático, cálculo de jornales y Copilot IA.',
     keywords:
-      'software gestión de obra Uruguay, diagrama Gantt construcción, Curva S EVM obra, control de costos construcción, ConstructionTech Cono Sur, OxI Pro',
+      'software gestión de obra Uruguay, diagrama Gantt construcción, Curva S EVM obra, control de costos construcción, estructuras metálicas gestión, ConstructionTech Cono Sur, OxI Pro',
     ogType: 'website',
-    heading: 'OxI Pro · Tecnología ConstructionTech para Control de Obra',
-    lead: 'Probá la demo interactiva de nuestra plataforma operativa: cronograma Gantt con dependencias en cascada, Curva S y Valor Ganado (EVM), control climático por lluvias, subcontratos y Copilot IA.',
+    heading: 'OxI Pro · Control de Obra, Gantt, EVM e IA para Construcción',
+    lead: 'Probá la demo interactiva de nuestra plataforma operativa para obras tradicionales y estructuras metálicas: Gantt en cascada, Curva S y Valor Ganado (EVM), control climático por lluvias, subcontratos y Copilot IA.',
     highlights: [
       'Diagrama de Gantt dinámico con vínculos en cascada y corrimiento automático por clima',
       'Control físico-financiero Curva S y Earned Value Management (CPI, SPI, EAC)',
-      'Imputación de costos reales al día de corte y control de subcontratos',
+      'Imputación de costos reales al día de corte y cálculo automatizado de jornales',
       'Copilot IA conversacional para consultar desvíos y actualizar el plan de obra',
     ],
   },
   '/quienes-somos': {
     path: '/quienes-somos',
-    title: 'Nosotros | Óxida Studio by Mercadobra · Startup ConTech',
+    title: 'Nosotros | Óxida Studio by Mercadobra · Construcción + Inteligencia Constructiva',
     description:
-      'Conocé la tesis de Óxida Studio by Mercadobra: unir dirección técnica y construcción tradicional con inteligencia artificial y software propio para eliminar sobrecostos de obra.',
+      'Unimos oficio constructivo en obra tradicional, hierro, madera, vidrio y estructuras metálicas con IA y software propio para ejecutar obras más ágiles y sin sobrecostos.',
     keywords:
-      'startup construcción Uruguay, ConTech Cono Sur, Óxida Studio, Mercadobra, construcción con inteligencia artificial',
+      'constructora hierro madera vidrio Uruguay, estructuras metálicas Cono Sur, Óxida Studio, Mercadobra, construcción con inteligencia artificial',
     ogType: 'website',
-    heading: 'Construcción tradicional potenciada con IA e inteligencia constructiva.',
-    lead: 'Óxida Studio es una startup de desarrollos tradicionales respaldada por la infraestructura tecnológica de Mercadobra / OxI, enfocada en ejecutar obras más ágiles, trazables y eficientes en costos.',
+    heading: 'Oficio constructivo en hierro, madera y vidrio, potenciado con IA.',
+    lead: 'En Óxida Studio by Mercadobra unimos ejecución en construcción tradicional, estructuras metálicas y sistemas en hierro, madera y vidrio con tecnología propia OxI para construir mejor y a menor costo.',
     highlights: [
-      'Dirección técnica y ejecución física integrada con software propio OxI',
+      'Especialistas en construcción en hierro, madera, vidrio, estructuras metálicas y obra tradicional',
       'Cobertura en todo Uruguay y proyección regional en el Cono Sur',
       'Transparencia total en presupuestos, plazos y avance de obra para clientes e inversores',
     ],
   },
   '/contacto': {
     path: '/contacto',
-    title: 'Cotizar Obra o Desarrollo | Óxida Studio · Uruguay y Cono Sur',
+    title: 'Cotizar Construcción o Estructura Metálica | Óxida Studio · Uruguay y Cono Sur',
     description:
-      'Solicitá una evaluación técnica y cotización para tu obra tradicional, reforma integral, estructura mixta o implementación de OxI Pro en todo Uruguay y el Cono Sur.',
+      'Solicitá evaluación técnica y cotización para construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional o reformas en todo Uruguay y el Cono Sur.',
     keywords:
-      'cotizar obra Uruguay, presupuesto reforma Uruguay, presupuesto construcción Cono Sur, contacto Óxida Studio, Mercadobra',
+      'cotizar estructura metálica Uruguay, presupuesto construcción hierro y madera, cotizar obra tradicional Uruguay, presupuesto reforma Cono Sur, contacto Óxida Studio, Mercadobra',
     ogType: 'website',
-    heading: 'Contanos tu obra o desarrollo.',
-    lead: 'Escribinos para cotizar obras tradicionales, reformas integrales, estructuras mixtas o implementar nuestra tecnología OxI de automatización y control de costos en todo Uruguay y el Cono Sur.',
+    heading: 'Cotizá tu construcción o estructura metálica.',
+    lead: 'Escribinos para cotizar construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional, reformas integrales o implementar nuestra tecnología OxI en todo Uruguay y el Cono Sur.',
     highlights: [
+      'Construcción en hierro, madera y vidrio, estructuras metálicas y obra tradicional',
       'Atención y cotización para proyectos en todo Uruguay y el Cono Sur',
       'Email: contacto@mercadobra.com · WhatsApp: +598 98 046 990',
-      'Evaluación técnica inicial sin compromiso',
     ],
   },
 }
@@ -192,7 +192,7 @@ export function buildOrganizationSchema() {
     logo: `${SITE_URL}/pwa-512x512.png`,
     image: OG_IMAGE_URL,
     description:
-      'Startup ConTech de desarrollos y construcción tradicional potenciada con IA e inteligencia constructiva. Automatizamos procesos y minimizamos costos de obra en Uruguay y el Cono Sur.',
+      'Especialistas en construcción en hierro, madera y vidrio, estructuras metálicas y obra tradicional, potenciados con IA e inteligencia constructiva para automatizar procesos y minimizar costos en Uruguay y el Cono Sur.',
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE,
     sameAs: [INSTAGRAM_URL],
@@ -208,13 +208,13 @@ export function buildOrganizationSchema() {
       { '@type': 'Place', name: 'Cono Sur' },
     ],
     knowsAbout: [
+      'Construcción en hierro, madera y vidrio',
+      'Estructuras metálicas',
+      'Construcción en hierro y madera',
       'Construcción tradicional',
-      'Inteligencia constructiva',
-      'Inteligencia artificial aplicada a la construcción',
-      'Automatización de procesos de obra',
-      'Control de costos EVM y Curva S',
       'Reformas integrales llave en mano',
-      'Estructuras metálicas y mixtas',
+      'Inteligencia constructiva e IA aplicada a la construcción',
+      'Control de costos EVM y Curva S',
     ],
   }
 }
@@ -281,8 +281,8 @@ export function buildRouteJsonLd(pathname = '/') {
   } else if (seo.path === '/oxida') {
     graph.push({
       '@type': 'Service',
-      name: 'Desarrollos Tradicionales e Inteligencia Constructiva',
-      serviceType: 'Construcción tradicional, reformas integrales y estructuras mixtas con IA',
+      name: 'Construcción en Hierro, Madera y Vidrio, Estructuras Metálicas y Obra Tradicional',
+      serviceType: 'Construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional y reformas con inteligencia constructiva',
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: ['Uruguay', 'Cono Sur'],
     })
