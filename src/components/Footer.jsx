@@ -119,6 +119,9 @@ export default function Footer() {
             <li><a href="mailto:contacto@mercadobra.com">contacto@mercadobra.com</a></li>
             <li><a href="tel:+59898046990">+598 98 046 990</a></li>
             <li>Montevideo, Uruguay</li>
+            <li aria-label="Cobertura regional Cono Sur">
+              <Link to="/argentina">Argentina</Link> · <Link to="/chile">Chile</Link> · <Link to="/paraguay">Paraguay</Link>
+            </li>
           </ul>
         </section>
       </div>

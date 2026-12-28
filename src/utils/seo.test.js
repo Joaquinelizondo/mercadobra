@@ -60,7 +60,32 @@ test('buildRouteJsonLd incluye Organization, SoftwareApplication y FAQPage en Ho
     Array.isArray(n['@type']) && n['@type'].includes('Organization')
   )
   assert.equal(orgNode.contactPoint[0].url, 'https://wa.me/59898046990')
+  assert.deepEqual(orgNode.contactPoint[0].areaServed, ['UY', 'AR', 'CL', 'PY'])
 
   assert.equal(buildRouteJsonLd('/admin/login'), null)
   assert.equal(buildRouteJsonLd('/cliente'), null)
+})
+
+test('rutas regionales Argentina, Chile y Paraguay retornan metadatos indexables, Service y FAQPage', () => {
+  const countries = [
+    { path: '/argentina', name: 'Argentina', lang: 'es-AR' },
+    { path: '/chile', name: 'Chile', lang: 'es-CL' },
+    { path: '/paraguay', name: 'Paraguay', lang: 'es-PY' },
+  ]
+
+  for (const { path, name, lang } of countries) {
+    const seo = getRouteSeo(path)
+    assert.equal(seo.canonical, `${SITE_URL}${path}`)
+    assert.equal(seo.isPrivate, false)
+    assert.equal(seo.inLanguage, lang)
+    assert.match(seo.title, new RegExp(name))
+
+    const schema = buildRouteJsonLd(path)
+    const serviceNode = schema['@graph'].find((n) => n['@type'] === 'Service')
+    const faqNode = schema['@graph'].find((n) => n['@type'] === 'FAQPage')
+    assert.ok(serviceNode, `Falta Service en ${path}`)
+    assert.equal(serviceNode.areaServed.name, name)
+    assert.ok(faqNode, `Falta FAQPage en ${path}`)
+    assert.ok(faqNode.mainEntity.length >= 3)
+  }
 })

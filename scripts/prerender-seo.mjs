@@ -72,11 +72,17 @@ function buildSemanticSnapshot(routeSeo) {
     .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join('')
 
+  const faqsToRender = routeSeo.path === '/' ? HOME_FAQS : routeSeo.faqs || []
+  const faqHeading = routeSeo.countryName
+    ? `Preguntas Frecuentes — ${routeSeo.countryName}`
+    : 'Preguntas Frecuentes sobre Óxida Studio'
   const faqHtml =
-    routeSeo.path === '/'
-      ? `<section aria-label="Preguntas frecuentes"><h2>Preguntas Frecuentes sobre Óxida Studio</h2>${HOME_FAQS.map(
-          (faq) => `<article><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></article>`
-        ).join('')}</section>`
+    faqsToRender.length > 0
+      ? `<section aria-label="Preguntas frecuentes"><h2>${escapeHtml(faqHeading)}</h2>${faqsToRender
+          .map(
+            (faq) => `<article><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></article>`
+          )
+          .join('')}</section>`
       : ''
 
   return `<main data-prerendered-seo="true" style="background:#090a0f;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:0 auto;padding:48px 24px;line-height:1.6">
@@ -95,7 +101,10 @@ function buildSemanticSnapshot(routeSeo) {
         <a href="${SITE_URL}/oxida">Proyectos y Obras</a> ·
         <a href="${SITE_URL}/partner">Tecnología OxI Pro</a> ·
         <a href="${SITE_URL}/quienes-somos">Nosotros</a> ·
-        <a href="${SITE_URL}/contacto">Cotizar Obra</a>
+        <a href="${SITE_URL}/contacto">Cotizar Obra</a> ·
+        <a href="${SITE_URL}/argentina">Argentina</a> ·
+        <a href="${SITE_URL}/chile">Chile</a> ·
+        <a href="${SITE_URL}/paraguay">Paraguay</a>
       </nav>
       <footer>
         <p>Uruguay y Cono Sur · <a href="${WHATSAPP_URL}" style="color:#fb923c">WhatsApp directo (${escapeHtml(CONTACT_PHONE)})</a> · <a href="mailto:${escapeHtml(CONTACT_EMAIL)}" style="color:#cbd5e1">${escapeHtml(CONTACT_EMAIL)}</a></p>

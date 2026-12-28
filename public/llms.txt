@@ -6,7 +6,7 @@
 - **Marca principal:** Óxida Studio (`by Mercadobra`)
 - **Sitio oficial:** https://mercadobra.com
 - **Core del negocio:** Construcción en hierro, madera y vidrio · Estructuras metálicas · Obra tradicional y reformas integrales, con inteligencia constructiva e IA aplicada a la gestión de obra.
-- **Cobertura:** Todo **Uruguay** (con trayectoria inicial y obras ejecutadas/en curso en plazas como Montevideo y Punta del Este) y proyección hacia el **Cono Sur**.
+- **Cobertura:** Todo **Uruguay** (con trayectoria inicial y obras ejecutadas/en curso en plazas como Montevideo y Punta del Este) y proyección regional activa en el **Cono Sur**: **Argentina**, **Chile** y **Paraguay**.
 - **WhatsApp directo (1 clic):** https://wa.me/59898046990 (+598 98 046 990)
 - **Contacto:** contacto@mercadobra.com · Instagram: https://www.instagram.com/oxidastudio/
 
@@ -29,6 +29,9 @@
 - [Tecnología OxI Pro (Demo Interactiva)](https://mercadobra.com/partner): Plataforma operativa ConstructionTech con Gantt en cascada, Curva S (EVM), control de costos al día de corte, control climático y Copilot IA de obra.
 - [Nosotros](https://mercadobra.com/quienes-somos): Historia, tesis de la startup y relación entre Óxida Studio y la plataforma tecnológica Mercadobra / OxI.
 - [Cotizar Obra / Contacto](https://mercadobra.com/contacto): Formulario de cotización y contacto directo para obras en todo Uruguay y el Cono Sur.
+- [Óxida Studio en Argentina](https://mercadobra.com/argentina): Construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional y plataforma OxI Pro en Argentina (Buenos Aires, Córdoba, Rosario y Mendoza).
+- [Óxida Studio en Chile](https://mercadobra.com/chile): Construcción en hierro, madera y vidrio, estructuras metálicas, remodelaciones y plataforma OxI Pro en Chile (Santiago, Viña del Mar, Concepción y Puerto Varas).
+- [Óxida Studio en Paraguay](https://mercadobra.com/paraguay): Construcción en hierro, madera y vidrio, estructuras metálicas, desarrollos y control de obra OxI Pro en Paraguay (Asunción, Gran Asunción, Ciudad del Este y Encarnación).
 
 ## Documentación extendida para LLMs
 - [Versión completa (llms-full.txt)](https://mercadobra.com/llms-full.txt)

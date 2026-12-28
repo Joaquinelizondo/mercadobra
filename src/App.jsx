@@ -11,6 +11,7 @@ const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 const OxidaStudio = lazy(() => import('./pages/OxidaStudio'))
 const OxiPartner = lazy(() => import('./pages/OxiPartner'))
+const RegionalLanding = lazy(() => import('./pages/RegionalLanding'))
 const Catalog = lazy(() => import('./pages/Catalog'))
 const ProductDetail = lazy(() => import('./pages/ProductDetail'))
 const Wishlist = lazy(() => import('./pages/Wishlist'))
@@ -68,6 +69,9 @@ export default function App() {
           <Route path="/quienes-somos" element={<About />} />
           <Route path="/contacto" element={<Contact />} />
           <Route path="/oxida" element={<OxidaStudio />} />
+          <Route path="/argentina" element={<RegionalLanding country="argentina" />} />
+          <Route path="/chile" element={<RegionalLanding country="chile" />} />
+          <Route path="/paraguay" element={<RegionalLanding country="paraguay" />} />
           <Route path="/explorar" element={FEATURES.SHOW_ECOMMERCE_PRODUCTS ? <Catalog /> : <Navigate to="/" replace />} />
           <Route path="/producto/:id" element={FEATURES.SHOW_ECOMMERCE_PRODUCTS ? <ProductDetail /> : <Navigate to="/" replace />} />
           <Route path="/favoritos" element={FEATURES.SHOW_ECOMMERCE_PRODUCTS ? <Wishlist /> : <Navigate to="/" replace />} />

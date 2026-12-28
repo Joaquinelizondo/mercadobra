@@ -2,7 +2,7 @@
 
 Sitio web: https://mercadobra.com
 Idioma principal: Español (es-UY / Latinoamérica Cono Sur)
-Última actualización: 2026-12-27
+Última actualización: 2026-12-28
 
 ---
 
@@ -14,7 +14,7 @@ Idioma principal: Español (es-UY / Latinoamérica Cono Sur)
 - **Plazas con obras ejecutadas y en curso:**
   - **Montevideo** (34.90° S, 56.16° W): centro principal de operaciones para reformas integrales, ampliaciones, locales comerciales, oficinas y estructuras mixtas.
   - **Punta del Este** (34.97° S, 54.95° W): viviendas tradicionales, casas de veraneo, reformas con fecha cerrada y estructuras exteriores adaptadas a clima costero, con seguimiento de avance de obra remoto para propietarios e inversores.
-- **Proyección regional:** Plataforma OxI preparada con arquitectura multi-país para escalar en el **Cono Sur** (Uruguay, Argentina, Chile y región).
+- **Proyección regional activa (Cono Sur):** Plataforma OxI con arquitectura multi-país y landings dedicadas para **Argentina** (https://mercadobra.com/argentina — Buenos Aires, Córdoba, Rosario, Mendoza), **Chile** (https://mercadobra.com/chile — Santiago, Viña del Mar, Concepción, Puerto Varas) y **Paraguay** (https://mercadobra.com/paraguay — Asunción, Gran Asunción, Ciudad del Este, Encarnación).
 
 ## 3. Servicios de Construcción y Desarrollo (Core del Negocio)
 1. **Construcción en Hierro, Madera y Vidrio:** ejecución integral de viviendas, ampliaciones, galerías, pérgolas, escaleras, fachadas, cerramientos vidriados y espacios arquitectónicos combinando acero, madera y vidrio.
@@ -54,4 +54,4 @@ Disponible en https://mercadobra.com/partner y utilizada internamente en todas l
 - **WhatsApp directo (abrir chat):** https://wa.me/59898046990
 - **Teléfono / WhatsApp:** +598 98 046 990 (098 046 990 en Uruguay)
 - **Instagram:** https://www.instagram.com/oxidastudio/
-- **Cobertura:** Todo Uruguay y proyección Cono Sur.
+- **Cobertura:** Uruguay, Argentina, Chile y Paraguay (Cono Sur).

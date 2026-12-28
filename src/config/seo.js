@@ -6,6 +6,8 @@
  * y el pre-renderizador estático de build (scripts/prerender-seo.mjs).
  */
 
+import { REGIONAL_LANDINGS } from './regionalLandings.js'
+
 export const SITE_URL = 'https://mercadobra.com'
 export const SITE_NAME = 'Óxida Studio by Mercadobra'
 export const OG_IMAGE_URL = `${SITE_URL}/og-cover.jpg`
@@ -133,6 +135,66 @@ export const PUBLIC_ROUTES_SEO = {
       'WhatsApp directo: https://wa.me/59898046990 · Email: contacto@mercadobra.com',
     ],
   },
+  '/argentina': {
+    path: '/argentina',
+    title: 'Construcción en Hierro, Madera y Vidrio + Estructuras Metálicas en Argentina | Óxida Studio',
+    description:
+      'Construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional y plataforma OxI Pro con IA en Argentina (Buenos Aires, Córdoba, Rosario y Mendoza).',
+    keywords:
+      'estructuras metálicas Argentina, construcción hierro madera y vidrio Argentina, entrepisos metálicos Buenos Aires, escaleras hierro y madera Argentina, reformas integrales con IA, software gestión de obra Argentina, OxI Pro, Óxida Studio',
+    ogType: 'website',
+    inLanguage: 'es-AR',
+    countryName: 'Argentina',
+    heading: REGIONAL_LANDINGS.argentina.title,
+    lead: REGIONAL_LANDINGS.argentina.subtitle,
+    highlights: [
+      'Estructuras metálicas, entrepisos, escaleras, pérgolas y cerramientos en hierro, madera y vidrio en Argentina',
+      'Obra tradicional, viviendas, ampliaciones y locales comerciales con cómputo previo optimizado',
+      'Plataforma OxI Pro adaptada a Argentina: Gantt en cascada, Curva S (EVM) y control de costos',
+      'Foco en Buenos Aires (CABA y GBA), Córdoba, Rosario y Mendoza · WhatsApp +598 98 046 990',
+    ],
+    faqs: REGIONAL_LANDINGS.argentina.faqs,
+  },
+  '/chile': {
+    path: '/chile',
+    title: 'Construcción en Hierro, Madera y Vidrio + Estructuras Metálicas en Chile | Óxida Studio',
+    description:
+      'Construcción en hierro, madera y vidrio, estructuras metálicas, remodelaciones y plataforma OxI Pro con IA en Chile (Santiago, Viña del Mar, Concepción y Puerto Varas).',
+    keywords:
+      'estructuras metálicas Chile, construcción hierro madera y vidrio Chile, escaleras metálicas Santiago, remodelaciones integrales Chile, software control de obra Chile, Curva S EVM construcción, OxI Pro, Óxida Studio',
+    ogType: 'website',
+    inLanguage: 'es-CL',
+    countryName: 'Chile',
+    heading: REGIONAL_LANDINGS.chile.title,
+    lead: REGIONAL_LANDINGS.chile.subtitle,
+    highlights: [
+      'Estructuras metálicas y sistemas en hierro, madera y vidrio con ingeniería y despiece de precisión en Chile',
+      'Desarrollos tradicionales, viviendas y remodelaciones con trazabilidad técnica y plazos claros',
+      'Plataforma OxI Pro adaptada a Chile: Curva S (EVM), Gantt climático y Portal de avance de obra',
+      'Foco en Santiago (RM), Viña del Mar / Valparaíso, Concepción y Puerto Varas · WhatsApp +598 98 046 990',
+    ],
+    faqs: REGIONAL_LANDINGS.chile.faqs,
+  },
+  '/paraguay': {
+    path: '/paraguay',
+    title: 'Construcción en Hierro, Madera y Vidrio + Estructuras Metálicas en Paraguay | Óxida Studio',
+    description:
+      'Construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional y control de obra OxI Pro con IA en Paraguay (Asunción, Gran Asunción, Ciudad del Este y Encarnación).',
+    keywords:
+      'estructuras metálicas Paraguay, construcción hierro madera y vidrio Paraguay, construcción Asunción, entrepisos metálicos Paraguay, control de obra inversores Paraguay, software construcción Paraguay, OxI Pro, Óxida Studio',
+    ogType: 'website',
+    inLanguage: 'es-PY',
+    countryName: 'Paraguay',
+    heading: REGIONAL_LANDINGS.paraguay.title,
+    lead: REGIONAL_LANDINGS.paraguay.subtitle,
+    highlights: [
+      'Construcción en hierro, madera y vidrio, estructuras metálicas, galerías, entrepisos y cerramientos en Paraguay',
+      'Viviendas llave en mano, locales comerciales y reformas con despiece optimizado y control de sobrecostos',
+      'Plataforma OxI Pro para desarrolladores e inversores en Paraguay: Curva S (EVM), Gantt y avance de obra remoto',
+      'Foco en Asunción, Gran Asunción, Ciudad del Este y Encarnación · WhatsApp +598 98 046 990',
+    ],
+    faqs: REGIONAL_LANDINGS.paraguay.faqs,
+  },
 }
 
 const PRIVATE_ROUTE_PREFIXES = [
@@ -204,7 +266,7 @@ export function buildOrganizationSchema() {
         telephone: CONTACT_PHONE,
         email: CONTACT_EMAIL,
         url: WHATSAPP_URL,
-        areaServed: ['UY', 'AR', 'CL'],
+        areaServed: ['UY', 'AR', 'CL', 'PY'],
         availableLanguage: ['es'],
       },
     ],
@@ -217,6 +279,9 @@ export function buildOrganizationSchema() {
       { '@type': 'City', name: 'Montevideo' },
       { '@type': 'City', name: 'Punta del Este' },
       { '@type': 'Country', name: 'Uruguay' },
+      { '@type': 'Country', name: 'Argentina' },
+      { '@type': 'Country', name: 'Chile' },
+      { '@type': 'Country', name: 'Paraguay' },
       { '@type': 'Place', name: 'Cono Sur' },
     ],
     knowsAbout: [
@@ -251,11 +316,11 @@ export function buildSoftwareSchema() {
   }
 }
 
-export function buildFaqSchema() {
+export function buildFaqSchema(faqs = HOME_FAQS, id = `${SITE_URL}/#faq`) {
   return {
     '@type': 'FAQPage',
-    '@id': `${SITE_URL}/#faq`,
-    mainEntity: HOME_FAQS.map((item) => ({
+    '@id': id,
+    mainEntity: faqs.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -286,7 +351,7 @@ export function buildRouteJsonLd(pathname = '/') {
       url: seo.canonical,
       name: seo.title,
       description: seo.description,
-      inLanguage: 'es-UY',
+      inLanguage: seo.inLanguage || 'es-UY',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
     },
@@ -302,8 +367,19 @@ export function buildRouteJsonLd(pathname = '/') {
       name: 'Construcción en Hierro, Madera y Vidrio, Estructuras Metálicas y Obra Tradicional',
       serviceType: 'Construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional y reformas con inteligencia constructiva',
       provider: { '@id': `${SITE_URL}/#organization` },
-      areaServed: ['Uruguay', 'Cono Sur'],
+      areaServed: ['Uruguay', 'Argentina', 'Chile', 'Paraguay', 'Cono Sur'],
     })
+  } else if (seo.countryName) {
+    graph.push({
+      '@type': 'Service',
+      name: `Construcción en Hierro, Madera y Vidrio y Estructuras Metálicas en ${seo.countryName}`,
+      serviceType: `Construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional y plataforma OxI Pro en ${seo.countryName}`,
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: { '@type': 'Country', name: seo.countryName },
+    })
+    if (Array.isArray(seo.faqs) && seo.faqs.length > 0) {
+      graph.push(buildFaqSchema(seo.faqs, `${seo.canonical}#faq`))
+    }
   }
 
   return {

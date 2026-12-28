@@ -62,6 +62,18 @@
       "destination": "/contacto/index.html"
     },
     {
+      "source": "/argentina",
+      "destination": "/argentina/index.html"
+    },
+    {
+      "source": "/chile",
+      "destination": "/chile/index.html"
+    },
+    {
+      "source": "/paraguay",
+      "destination": "/paraguay/index.html"
+    },
+    {
       "source": "/((?!api/|assets/|.*\\..*).*)",
       "destination": "/index.html"
     }
