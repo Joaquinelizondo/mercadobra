@@ -13,7 +13,7 @@ export default function Contact() {
     email: '',
     phone: '',
     company: '',
-    subject: location.state?.prefillSubject || 'Desarrollo / Obra nueva',
+    subject: location.state?.prefillSubject || 'Construcción en hierro, madera y vidrio / Estructura metálica',
     message: location.state?.prefillMessage || '',
   }))
   const [sending, setSending] = useState(false)
@@ -58,7 +58,7 @@ export default function Contact() {
         projectType: form.subject,
         message: `Motivo: ${form.subject}\n\n${form.message.trim()}`,
       })
-      setForm({ name: '', email: '', phone: '', company: '', subject: 'Desarrollo / Obra nueva', message: '' })
+      setForm({ name: '', email: '', phone: '', company: '', subject: 'Construcción en hierro, madera y vidrio / Estructura metálica', message: '' })
       setFeedback({ type: 'success', message: 'Gracias. Recibimos tu consulta y te responderemos a la brevedad.' })
     } catch (error) {
       setFeedback({ type: 'error', message: error.message || 'No pudimos enviar la consulta. Intentá nuevamente.' })
@@ -73,8 +73,8 @@ export default function Contact() {
       <section className="info-page-card contact-card">
         <div className="contact-intro">
           <p className="info-page-kicker">Cotizar & Contáctenos</p>
-          <h1>Contanos tu obra o desarrollo.</h1>
-          <p>Escribinos para cotizar obras tradicionales, reformas integrales, estructuras mixtas o implementar nuestra plataforma OxI de IA y control de costos.</p>
+          <h1>Cotizá tu construcción en hierro, madera, vidrio o estructura metálica.</h1>
+          <p>Escribinos para cotizar construcción en hierro, madera y vidrio, estructuras metálicas, obra tradicional, reformas integrales o implementar nuestra plataforma OxI de IA y control de costos.</p>
           <div className="info-page-actions">
             <a href="mailto:contacto@mercadobra.com">contacto@mercadobra.com</a>
             <a href={whatsappLink} target="_blank" rel="noreferrer">+598 98 046 990 · Uruguay</a>
@@ -87,8 +87,8 @@ export default function Contact() {
             <label><span>Email *</span><input type="email" name="email" value={form.email} onChange={handleChange} required autoComplete="email" /></label>
             <label><span>Teléfono / WhatsApp *</span><input type="tel" name="phone" value={form.phone} onChange={handleChange} required autoComplete="tel" /></label>
             <label><span>Empresa / Estudio <small>(opcional)</small></span><input name="company" value={form.company} onChange={handleChange} autoComplete="organization" /></label>
-            <label className="is-wide"><span>Tipo de proyecto</span><select name="subject" value={form.subject} onChange={handleChange}><option>Desarrollo / Obra nueva</option><option>Reforma integral</option><option>Estructura o sistema mixto</option><option>Tecnología OxI Pro para empresas</option><option>Optimización de costos / Presupuesto</option><option>Otro</option></select></label>
-            <label className="is-wide"><span>Detalles de la obra *</span><textarea name="message" value={form.message} onChange={handleChange} required rows="6" placeholder="Contanos qué querés construir o reformar, m² aproximados, ubicación, si ya tenés planos o cualquier detalle útil…" /></label>
+            <label className="is-wide"><span>Tipo de proyecto</span><select name="subject" value={form.subject} onChange={handleChange}><option>Construcción en hierro, madera y vidrio / Estructura metálica</option><option>Desarrollo / Obra nueva</option><option>Reforma integral</option><option>Estructura o sistema mixto</option><option>Tecnología OxI Pro para empresas</option><option>Optimización de costos / Presupuesto</option><option>Otro</option></select></label>
+            <label className="is-wide"><span>Detalles de la obra *</span><textarea name="message" value={form.message} onChange={handleChange} required rows="6" placeholder="Contanos qué querés construir (estructura metálica, hierro, madera y vidrio, obra tradicional o reforma), ubicación, si ya tenés planos o cualquier detalle útil…" /></label>
           </div>
           {feedback.message && <p className={`contact-form-feedback is-${feedback.type}`} role="status">{feedback.message}</p>}
           <button type="submit" disabled={sending}>{sending ? 'Enviando…' : 'Enviar consulta'}</button>

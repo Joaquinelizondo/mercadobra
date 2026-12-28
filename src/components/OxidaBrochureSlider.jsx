@@ -17,11 +17,11 @@ const SLIDES = [
   {
     id: 'hero',
     bg: heroImg,
-    eyebrow: 'HIERRO, MADERA Y VIDRIO · ESTRUCTURAS METÁLICAS · OBRA + IA',
+    eyebrow: 'ESTRUCTURAS METÁLICAS · OBRA TRADICIONAL · INTELIGENCIA CONSTRUCTIVA',
     title: (
       <>
-        Construcción real.<br />
-        <span className="ox-accent">Inteligencia artificial.</span>
+        Hierro, madera y vidrio.<br />
+        <span className="ox-accent">Construcción con IA.</span>
       </>
     ),
     description:

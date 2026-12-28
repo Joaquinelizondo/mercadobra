@@ -56,7 +56,7 @@ export default function Footer() {
           </Link>
           <span className="footer-brand-byline">by Mercadobra</span>
           <p className="footer-about-copy">
-            Desarrollos tradicionales potenciados con IA e inteligencia constructiva. Automatizamos procesos para ejecutar mejor y a menor costo.
+            Construcción en hierro, madera y vidrio, estructuras metálicas y obra tradicional potenciadas con IA e inteligencia constructiva.
           </p>
         </section>
 
