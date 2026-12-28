@@ -230,7 +230,8 @@ export default function Storefront() {
       {/* 3b. Demo Interactiva: Simulador de Inteligencia Constructiva */}
       <ConstructionAiSimulator />
 
-      {/* 4. Showcase Visual de Proyectos y Verticales */}
+      {/* 4. Showcase Visual de Proyectos y Verticales (ocultable vía feature flag) */}
+      {FEATURES.SHOW_HOME_PROJECTS_SHOWCASE && (
       <section className="store-showcase" id="proyectos-destacados">
         <div className="store-heading">
           <div>
@@ -273,6 +274,7 @@ export default function Storefront() {
           ))}
         </div>
       </section>
+      )}
 
       {/* 4b. Mapa Interactivo de Obras (Montevideo & Punta del Este) */}
       <UruguayProjectsMap />
